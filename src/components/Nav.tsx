@@ -1,0 +1,23 @@
+import { profile } from '../content/profile'
+import styles from './Nav.module.css'
+
+export function Nav({ items }: { items: { href: string; label: string }[] }) {
+  return (
+    <header className={`page ${styles.bar}`}>
+      <a className={styles.brand} href="#top">
+        {profile.name}
+      </a>
+      <nav aria-label="Sections">
+        <ul className={styles.list} data-count={items.length}>
+          {items.map((it) => (
+            <li key={it.href}>
+              <a className={styles.link} href={it.href}>
+                {it.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  )
+}

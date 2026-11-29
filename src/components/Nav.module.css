@@ -1,0 +1,55 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--nav-height);
+  border-bottom: 1px solid var(--paper-300);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.list {
+  display: flex;
+  gap: clamp(var(--space-2), 2.5vw, var(--space-6));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: var(--space-1);
+  color: var(--ink-700);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link:hover {
+  color: var(--ink-900);
+  text-decoration: underline;
+  text-decoration-color: var(--brass-700);
+  text-decoration-thickness: 2px;
+}
+
+/* Four links and a name do not fit on the smallest phones: the hero says the name. */
+@media (max-width: 400px) {
+  .bar:has(.list[data-count='4']) .brand {
+    display: none;
+  }
+
+  .bar:has(.list[data-count='4']) {
+    justify-content: flex-end;
+  }
+}

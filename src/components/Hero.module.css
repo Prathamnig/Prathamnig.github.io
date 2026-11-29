@@ -1,0 +1,129 @@
+/* Phone and tablet portrait: name first, then the orbit, then the rest. */
+.hero {
+  display: grid;
+  grid-template-areas:
+    'head'
+    'stage'
+    'body';
+  row-gap: var(--space-6);
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.head {
+  grid-area: head;
+}
+
+.stage {
+  grid-area: stage;
+  --stage-max: 36rem;
+}
+
+.body {
+  grid-area: body;
+  display: grid;
+  gap: var(--space-5);
+  max-width: 40rem;
+}
+
+.title {
+  font-size: var(--text-display);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: initial;
+}
+
+.greeting {
+  display: block;
+}
+
+.lead {
+  display: block;
+  margin-top: 0.06em;
+  color: var(--ink-500);
+}
+
+.tileWrap {
+  display: block;
+  font-size: 0.78em;
+  letter-spacing: -0.025em;
+}
+
+.intro {
+  max-width: 38ch;
+  color: var(--ink-700);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--ink-900);
+  color: var(--paper-100);
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 0.15s linear;
+}
+
+.primary:hover {
+  background: var(--ink-700);
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration-color: var(--brass-700);
+  text-decoration-thickness: 2px;
+}
+
+.secondary:hover {
+  text-decoration-color: var(--ink-900);
+}
+
+/* Wide screens, and phones held sideways: text left, orbit right. */
+@media (min-width: 960px), (min-width: 740px) and (orientation: landscape) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'head stage'
+      'body stage';
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: clamp(var(--space-5), 4vw, var(--space-8));
+    row-gap: var(--space-6);
+    min-height: calc(100svh - var(--nav-height));
+    padding-block: var(--space-6) var(--space-7);
+  }
+
+  .head {
+    align-self: end;
+  }
+
+  .body {
+    align-self: start;
+  }
+
+  .stage {
+    align-self: center;
+    --stage-max: max(328px, min(44rem, calc(100svh - var(--nav-height) - 5rem)));
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}

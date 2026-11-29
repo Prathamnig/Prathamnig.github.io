@@ -1,0 +1,119 @@
+.section {
+  padding-block: var(--space-9);
+  background: var(--night-900);
+  color: var(--chalk-100);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.intro {
+  max-width: 44ch;
+  color: var(--chalk-400);
+}
+
+/* Phone: one door per row, door on the left, name beside it. */
+.doors {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--night-700);
+}
+
+.item {
+  border-bottom: 1px solid var(--night-700);
+}
+
+.doorButton,
+.doorStatic {
+  display: grid;
+  grid-template-columns: 4.25rem 1fr;
+  align-items: center;
+  gap: var(--space-5);
+  width: 100%;
+  padding: var(--space-4) 0;
+  text-align: left;
+}
+
+.doorButton {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.door {
+  display: block;
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.note {
+  color: var(--chalk-400);
+  font-size: var(--text-sm);
+}
+
+.doorButton:hover .name {
+  text-decoration: underline;
+  text-decoration-color: var(--brass-500);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.placeholder {
+  margin-top: var(--space-7);
+}
+
+/* Wider screens: the doors stand side by side like the corridor in the reference. */
+@media (min-width: 640px) {
+  .doors {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(var(--space-4), 3vw, var(--space-7));
+    border: 0;
+  }
+
+  .item {
+    border: 0;
+  }
+
+  .doorButton,
+  .doorStatic {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: 0;
+  }
+
+  .door {
+    width: 100%;
+    max-width: 11rem;
+  }
+
+  .name {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (min-width: 1100px) {
+  .name {
+    font-size: var(--text-xl);
+  }
+}

@@ -1,0 +1,19 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--paper-300);
+  color: var(--ink-600);
+  font-size: var(--text-sm);
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink-900);
+  font-weight: 600;
+}
