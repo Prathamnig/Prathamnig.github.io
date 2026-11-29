@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run the site locally",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true },
+      "detail": "Starts the site at http://localhost:5173. Leave it running; the page updates when you save."
+    },
+    {
+      "label": "Build the site",
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": ["$tsc"],
+      "group": "build",
+      "detail": "Makes the finished site in dist/ and reports any errors."
+    },
+    {
+      "label": "Check my content",
+      "type": "npm",
+      "script": "check",
+      "problemMatcher": [],
+      "group": "test",
+      "detail": "Looks for missing files, missing alt text and broken links in src/content/."
+    }
+  ]
+}
