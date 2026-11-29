@@ -15,18 +15,18 @@ const robloxHandle = links.find((l) => l.name === 'Roblox')?.handle ?? ''
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Bricolage Grotesque'; src: url('${file('public/fonts/bricolage-grotesque.woff2')}') format('woff2'); font-weight: 200 800; }
 @font-face { font-family: 'Figtree'; src: url('${file('public/fonts/figtree.woff2')}') format('woff2'); font-weight: 300 900; }
-html, body { margin: 0; width: 1200px; height: 630px; background: #e6e1d7; color: #1c1915; overflow: hidden; }
+html, body { margin: 0; width: 1200px; height: 630px; background: #050505; color: #f2f2f2; overflow: hidden; }
 .wrap { position: relative; width: 1200px; height: 630px; }
 h1 { position: absolute; left: 72px; top: 196px; margin: 0; font: 800 76px/0.98 'Bricolage Grotesque'; letter-spacing: -0.035em; }
-h1 span { display: block; color: #776e62; }
-p { position: absolute; left: 76px; bottom: 70px; margin: 0; font: 500 28px/1.3 'Figtree'; color: #3f3a33; }
+h1 span { display: block; color: #8f8f8f; }
+p { position: absolute; left: 76px; bottom: 70px; margin: 0; font: 500 28px/1.3 'Figtree'; color: #c8c8c8; }
 svg { position: absolute; left: 704px; top: 55px; }
-.arch { position: absolute; left: 856px; top: 162px; width: 216px; height: 306px; box-sizing: border-box; border: 11px solid #c6a04b; border-radius: 108px 108px 6px 6px; overflow: hidden; box-shadow: 0 0 0 1.5px #8c6c2a, 0 26px 40px -20px rgb(28 25 21 / .55); background: #1c1915; }
+.arch { position: absolute; left: 856px; top: 162px; width: 216px; height: 306px; box-sizing: border-box; border: 11px solid #cfcfcf; border-radius: 108px 108px 6px 6px; overflow: hidden; box-shadow: 0 0 0 1.5px #555, 0 26px 40px -20px rgb(0 0 0 / .9); background: #050505; }
 .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
 </style></head><body><div class="wrap">
 <h1>${profile.hero.greeting.replace(/</g, '&lt;')}<span>Roblox developer.</span></h1>
 <p>${robloxHandle} on Roblox</p>
-<svg width="520" height="520" viewBox="0 0 520 520" fill="none" stroke="#8c6c2a" stroke-width="2">
+<svg width="520" height="520" viewBox="0 0 520 520" fill="none" stroke="#9a9a9a" stroke-width="2">
   <ellipse cx="260" cy="260" rx="178" ry="196" transform="rotate(-6 260 260)" />
   <ellipse cx="260" cy="260" rx="222" ry="212" transform="rotate(40 260 260)" />
   <ellipse cx="260" cy="260" rx="240" ry="200" transform="rotate(38 260 260)" />

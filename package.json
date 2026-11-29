@@ -14,7 +14,8 @@
     "share-image": "node scripts/share-image.mjs",
     "shots": "node scripts/shots.mjs",
     "lint": "oxlint",
-    "test:ui": "node scripts/test-ui.mjs"
+    "test:ui": "node scripts/test-ui.mjs",
+    "perf": "node scripts/perf.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

@@ -1,6 +1,6 @@
 # Pratham's portfolio
 
-My personal site: a 3D medallion with my photo, my seven accounts orbiting it on brass rings, and sections for my games, what I do, and how to find me.
+My personal site, in black and white: a 3D medallion with my photo and my seven accounts orbiting it on silver rings. Scrolling takes the camera down a stone shaft past my games, what I do, and how to find me.
 
 Live at **https://prathamnig.github.io**
 
@@ -51,10 +51,12 @@ Open `src/content/profile.ts`. Every piece of text on the page is there, with a 
 Open `src/styles/tokens.css`. Each colour has a name and a comment, for example:
 
 ```css
---brass-500: #c6a04b; /* nameplates, rings, nodes */
+--silver-300: #cfcfcf;
 ```
 
-Change the `#c6a04b` part to any colour code and save. The 3D rings and medallion rim use `--brass-500` too.
+Change the `#cfcfcf` part to any colour code and save. The 3D scene reads `--black` (background and fog), `--stone` (the rocks) and the `--silver-*` shades (medallion rim and rings) when it starts.
+
+The 3D scene only runs on devices with a real graphics chip. Phones and computers without one (and browsers with WebGL turned off) get a still version of the same picture, so the page never stutters.
 
 Keep text readable: dark text on light backgrounds and light text on dark ones. If you're unsure, paste both colours into https://webaim.org/resources/contrastchecker/ and make sure it says **Pass** for "WCAG AA".
 
