@@ -12,26 +12,26 @@ const root = new URL('../', import.meta.url)
 const file = (p) => pathToFileURL(fileURLToPath(new URL(p, root))).href
 const robloxHandle = links.find((l) => l.name === 'Roblox')?.handle ?? ''
 
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Bricolage Grotesque'; src: url('${file('public/fonts/bricolage-grotesque.woff2')}') format('woff2'); font-weight: 200 800; }
 @font-face { font-family: 'Figtree'; src: url('${file('public/fonts/figtree.woff2')}') format('woff2'); font-weight: 300 900; }
-html, body { margin: 0; width: 1200px; height: 630px; background: #050505; color: #f2f2f2; overflow: hidden; }
+html, body { margin: 0; width: 1200px; height: 630px; background: #ecebe7; color: #141414; overflow: hidden; }
 .wrap { position: relative; width: 1200px; height: 630px; }
-h1 { position: absolute; left: 72px; top: 196px; margin: 0; font: 800 76px/0.98 'Bricolage Grotesque'; letter-spacing: -0.035em; }
-h1 span { display: block; color: #8f8f8f; }
-p { position: absolute; left: 76px; bottom: 70px; margin: 0; font: 500 28px/1.3 'Figtree'; color: #c8c8c8; }
-svg { position: absolute; left: 704px; top: 55px; }
-.arch { position: absolute; left: 856px; top: 162px; width: 216px; height: 306px; box-sizing: border-box; border: 11px solid #cfcfcf; border-radius: 108px 108px 6px 6px; overflow: hidden; box-shadow: 0 0 0 1.5px #555, 0 26px 40px -20px rgb(0 0 0 / .9); background: #050505; }
-.arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+h1 { position: absolute; left: 0; right: 0; top: 70px; margin: 0; text-align: center; font: 800 150px/0.84 'Bricolage Grotesque'; letter-spacing: -0.05em; text-transform: uppercase; }
+h1 span { display: block; background: linear-gradient(#141414 8%, #8a8986 52%, rgb(20 20 20 / .08) 96%); -webkit-background-clip: text; color: transparent; }
+img { position: absolute; left: 50%; bottom: -10px; width: 250px; transform: translateX(-50%); filter: grayscale(1) contrast(1.12);
+  -webkit-mask-image: radial-gradient(60% 70% at 50% 36%, #000 72%, transparent 100%), linear-gradient(to top, transparent 8%, #000 50%), linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+p { position: absolute; margin: 0; font: 600 18px/1.4 'Figtree'; letter-spacing: .04em; text-transform: uppercase; color: #3a3a3a; }
+.l { left: 48px; bottom: 44px; } .r { right: 48px; bottom: 44px; text-align: right; }
+.logo { left: 48px; top: 32px; font: 700 22px 'Bricolage Grotesque'; letter-spacing: .02em; }
 </style></head><body><div class="wrap">
-<h1>${profile.hero.greeting.replace(/</g, '&lt;')}<span>Roblox developer.</span></h1>
-<p>${robloxHandle} on Roblox</p>
-<svg width="520" height="520" viewBox="0 0 520 520" fill="none" stroke="#9a9a9a" stroke-width="2">
-  <ellipse cx="260" cy="260" rx="178" ry="196" transform="rotate(-6 260 260)" />
-  <ellipse cx="260" cy="260" rx="222" ry="212" transform="rotate(40 260 260)" />
-  <ellipse cx="260" cy="260" rx="240" ry="200" transform="rotate(38 260 260)" />
-</svg>
-<div class="arch"><img src="${file(`public/${profile.photo.src}`)}" alt=""></div>
+<p class="logo">${esc(profile.logo)} &#9679;</p>
+<h1>${esc(profile.hero.lineOne)}<span>${esc(profile.hero.lineTwo)}</span></h1>
+<img src="${file(`public/${profile.photo.cutout}`)}" alt="">
+<p class="l">${esc(profile.hero.cornerTop)}<br>${esc(profile.hero.cornerBottom)}</p>
+<p class="r">${profile.hero.list.map(esc).join('<br>')}<br>${esc(robloxHandle)} on Roblox</p>
 </div></body></html>`
 
 const browser = await chromium.launch()

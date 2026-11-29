@@ -1,79 +1,59 @@
-/*
-  Design tokens — Eventide warm obsidian palette.
-  Black-body spectrum accents (cream → gold → amber → crimson).
-  Every colour, font and spacing value the site uses.
-*/
+/* Every colour, font, size and spacing on the site lives here.
+   Change a value and the whole site (and the 3D scene) follows.
+
+   The palette was sampled from the reference post: a warm paper white,
+   near-black ink and a soft grey that fades the second headline line. */
 
 @font-face {
   font-family: 'Bricolage Grotesque';
-  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2-variations');
   font-weight: 200 800;
+  font-stretch: 75% 100%;
   font-display: swap;
 }
-
 @font-face {
   font-family: 'Figtree';
-  src: url('/fonts/figtree.woff2') format('woff2');
+  src: url('/fonts/figtree.woff2') format('woff2-variations');
   font-weight: 300 900;
   font-display: swap;
 }
 
 :root {
-  /* ── Backgrounds ─────────────────────────────────────────────────── */
-  --black: #0c0a09;        /* page and the 3D void */
-  --void-deep: #060504;    /* deepest shadow */
-  --gray-950: #171412;     /* raised surfaces: panels, dialogs */
-  --gray-900: #1f1b18;     /* inputs, hover fills */
-  --gray-800: #292420;     /* hairlines */
-  --gray-700: #3a342e;     /* stronger rules, door frames */
+  /* Colours */
+  --paper: #ecebe7; /* page background */
+  --paper-2: #e3e2dd; /* slightly darker panels */
+  --paper-3: #d8d6d0; /* lines on panels, placeholders */
+  --ink: #141414; /* headings and body text */
+  --ink-2: #3a3a3a; /* secondary text */
+  --muted: #5f5e5a; /* small print (passes AA on --paper) */
+  --line: rgb(20 20 20 / 0.14); /* hairlines */
+  --line-strong: rgb(20 20 20 / 0.32);
+  --fade-to: rgb(20 20 20 / 0.08); /* where the faded headline ends */
+  --night: #0f0f0f; /* the dark contact block */
+  --night-text: #ecebe7;
+  --night-muted: #a3a29d;
+  --live: #1f8a4c; /* "open for commissions" dot */
 
-  /* ── Text ────────────────────────────────────────────────────────── */
-  --white: #faf9f7;        /* headings and body */
-  --gray-300: #d4d0cc;     /* secondary text */
-  --gray-400: #b0aaa3;     /* muted labels */
-  --gray-500: #918a82;     /* AA-passing muted text */
+  /* 3D scene (read by the canvas at start) */
+  --scene-ring: #141414;
+  --scene-node: #141414;
 
-  /* ── Black-hole spectrum — the brand palette ─────────────────────── */
-  --accent-cream: #fff3d6;
-  --accent-gold: #f5b544;
-  --accent-amber: #e88a24;
-  --accent-orange: #ff6a1f;
-  --accent-crimson: #f0523a;
-
-  /* ── Metal: medallion rim, rings, link discs ──────────────────────── */
-  --silver-100: #fafaf9;
-  --silver-300: #d6d3d1;
-  --silver-500: #a6a09b;
-  --silver-700: #5c5650;
-
-  /* ── 3D scene stone ──────────────────────────────────────────────── */
-  --stone: #1a1714;
-
-  /* ── Door paint ──────────────────────────────────────────────────── */
-  --door-1: #1e1b18;
-  --door-2: #2a2622;
-  --door-3: #36312c;
-  --door-4: #413b35;
-  --door-5: #161310;
-
-  /* ── Type ─────────────────────────────────────────────────────────── */
-  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  /* Fonts */
+  --font-display: 'Bricolage Grotesque', 'Arial Black', system-ui, sans-serif;
   --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  --text-xs: 0.75rem;    /* 12px */
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 1.0625rem;/* 17px */
-  --text-lg: 1.25rem;    /* 20px */
-  --text-xl: 1.5rem;     /* 24px */
-  --text-2xl: 2rem;      /* 32px */
-  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
-  --text-h2: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
-  --text-display: clamp(3rem, min(1.4rem + 7vw, 0.6rem + 10svh), 7rem);
-  --text-giant: min(23vw, 34svh, 19rem);
-  --text-numeral: clamp(4rem, 2.6rem + 6vw, 6rem);
+  /* Type sizes (fluid between phone and desktop) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-h3: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --text-h2: clamp(2.5rem, 1.2rem + 6vw, 6.5rem);
+  --text-hero: clamp(3.4rem, 0.8rem + 11.2vw, 12.5rem);
 
-  /* ── Spacing ─────────────────────────────────────────────────────── */
+  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -83,28 +63,28 @@
   --space-7: 3rem;
   --space-8: 4.5rem;
   --space-9: 7rem;
-  --space-10: 10rem;
+  --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.75rem);
+  --page-max: 1440px;
 
-  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
-  --page-max: 82rem;
-  --nav-height: 3.5rem;
-
-  /* ── Shape ────────────────────────────────────────────────────────── */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
+  --radius-sm: 8px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
-  /* ── Glass ────────────────────────────────────────────────────────── */
-  --glass-bg: rgb(12 10 9 / 0.6);
-  --glass-border: rgb(255 255 255 / 0.08);
-  --glass-blur: blur(24px) saturate(180%);
-  --glass-shine: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* ── Motion ──────────────────────────────────────────────────────── */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --duration-fast: 0.15s;
-  --duration-normal: 0.3s;
-  --duration-slow: 0.6s;
+  /* Older names still used by the work viewer (lightbox, SFX board). */
+  --white: var(--ink);
+  --black: var(--paper);
+  --gray-300: #3a3a3a;
+  --gray-400: #4a4a4a;
+  --gray-500: var(--muted);
+  --gray-800: var(--paper-3);
+  --gray-950: var(--paper-2);
+  --silver-300: var(--ink-2);
+  --accent-gold: var(--ink);
+  --accent-orange: var(--ink);
+  --accent-cream: var(--ink);
+  --glass-shine: rgb(255 255 255 / 0.5);
+  --glass-border: var(--line);
 }

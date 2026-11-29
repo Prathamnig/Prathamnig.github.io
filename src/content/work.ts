@@ -1,28 +1,24 @@
-// Your crafts (the doors) and the work behind each door.
+// Your crafts (the rows in "What I do") and the work behind each one.
 //
-// A door only opens when it has at least one work item. With no work at all,
-// the doors still show on the live site as a list of what you do.
+// A row opens to show work only when it has at least one work item.
 
-export type CraftId = 'ui' | 'vfx' | 'sfx' | 'video' | 'web'
+export type CraftId = 'ui' | 'game' | 'vfx' | 'sfx' | 'video' | 'web'
 
 export type Craft = {
   id: CraftId
-  // Name under the door.
+  // Name of the row.
   name: string
-  // Words engraved on the brass plate. Keep it short.
-  plate: string
-  // Optional small line under the name. Only true facts.
-  note?: string
-  // Door paint: a colour variable from src/styles/tokens.css.
-  paint: string
+  // One short line under the name. Only true facts.
+  text: string
 }
 
 export const crafts: Craft[] = [
-  { id: 'ui', name: 'UI design', plate: 'UI', paint: 'var(--door-1)' },
-  { id: 'vfx', name: 'VFX', plate: 'VFX', paint: 'var(--door-2)' },
-  { id: 'sfx', name: 'SFX', plate: 'SFX', paint: 'var(--door-3)' },
-  { id: 'video', name: 'Video editing', plate: 'Video', note: '2 years', paint: 'var(--door-4)' },
-  { id: 'web', name: 'Websites', plate: 'Web', note: '1+ year', paint: 'var(--door-5)' },
+  { id: 'ui', name: 'Game UI', text: 'Menus, HUDs, shops and the screens players touch most.' },
+  { id: 'game', name: 'Game design', text: 'Planning games: the loop, the systems and what players do next.' },
+  { id: 'vfx', name: 'VFX', text: 'Effects that make hits, rewards and moments land.' },
+  { id: 'sfx', name: 'SFX', text: 'Sound that makes the game feel right.' },
+  { id: 'video', name: 'Video editing', text: 'Two years of editing video.' },
+  { id: 'web', name: 'Websites', text: 'More than a year of building websites.' },
 ]
 
 // Work items. Each one belongs to a craft (door).

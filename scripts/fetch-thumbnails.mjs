@@ -17,6 +17,10 @@ if (games.length === 0) {
 
 let failed = 0
 for (const g of games) {
+  if (!g.thumbnail) {
+    console.log(`${g.name}: no thumbnail set in games.ts, skipped`)
+    continue
+  }
   const target = new URL(`../public/${g.thumbnail}`, import.meta.url)
   if (existsSync(target)) {
     console.log(`${g.name}: already have ${g.thumbnail}`)

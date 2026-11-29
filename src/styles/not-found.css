@@ -1,72 +1,61 @@
 @import './global.css';
 
-html,
-body {
-  background: var(--black);
-  color: var(--white);
-  color-scheme: dark;
-}
-
-body :focus-visible {
-  outline-color: var(--white);
-}
-
 .nf {
   display: grid;
   align-content: center;
-  justify-items: start;
-  gap: var(--space-7);
+  justify-items: center;
+  gap: var(--space-6);
   min-height: 100svh;
-  max-width: 60rem;
-  margin-inline: auto;
   padding: var(--space-7) var(--gutter);
+  text-align: center;
 }
 
-.nf-door {
-  width: clamp(6rem, 18vw, 9rem);
-  height: auto;
-  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.4));
-}
-
-.nf-plate {
-  fill: var(--black);
+.nf-logo {
+  position: absolute;
+  top: var(--space-5);
+  left: var(--gutter);
   font-family: var(--font-display);
-  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+}
+
+.nf-big {
+  display: grid;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(4rem, 1rem + 15vw, 14rem);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.nf-fade {
+  font-size: 0.42em;
+  background: linear-gradient(to bottom, var(--ink) 8%, #8a8986 52%, var(--fade-to) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .nf-text {
   display: grid;
+  justify-items: center;
   gap: var(--space-4);
 }
 
-.nf h1 {
-  font-size: var(--text-display);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-}
-
-.nf p {
-  max-width: 40ch;
-  color: var(--gray-500);
+.nf-text p {
+  max-width: 36ch;
+  color: var(--ink-2);
   font-size: var(--text-lg);
 }
 
 .nf-home {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  margin-top: var(--space-3);
   padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
-  background: var(--white);
-  color: var(--black);
-  font-weight: 650;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
   text-decoration: none;
-}
-
-.nf-home:hover {
-  background: var(--silver-300);
 }

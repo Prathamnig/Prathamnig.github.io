@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T19:46:00.776Z",
+  "updated": "2026-11-29T20:30:53.070Z",
   "games": {
     "109080781775824": {
       "studio": "Bhondu Community",
@@ -11,9 +11,9 @@
       "maxPlayers": 40,
       "created": "2026-04-13T19:14:38.866Z",
       "updated": "2026-11-26T04:43:29.322Z",
-      "visits": 1989928,
-      "playing": 21,
-      "favorites": 81035,
+      "visits": 1990006,
+      "playing": 18,
+      "favorites": 81036,
       "likes": {
         "up": 791,
         "down": 179
@@ -29,9 +29,9 @@
       "maxPlayers": 60,
       "created": "2026-05-30T18:39:39.649Z",
       "updated": "2026-11-29T16:29:32.477Z",
-      "visits": 898803,
-      "playing": 30,
-      "favorites": 39493,
+      "visits": 898858,
+      "playing": 19,
+      "favorites": 39494,
       "likes": {
         "up": 393,
         "down": 44
@@ -52,6 +52,100 @@
       "likes": {
         "up": 398,
         "down": 69
+      }
+    },
+    "134570873889557": {
+      "studio": "Bhondu Community",
+      "studioType": "Group",
+      "genre": [],
+      "maxPlayers": 50,
+      "created": "2026-08-10T14:34:46.177Z",
+      "updated": "2026-11-17T01:44:05.432Z",
+      "visits": 11314,
+      "playing": 0,
+      "favorites": 62,
+      "likes": {
+        "up": 20,
+        "down": 6
+      }
+    },
+    "135208613536610": {
+      "studio": "Bhondu Community",
+      "studioType": "Group",
+      "genre": [],
+      "maxPlayers": 20,
+      "created": "2026-06-16T10:46:52.343Z",
+      "updated": "2026-11-14T10:55:22.218Z",
+      "visits": 4821,
+      "playing": 0,
+      "favorites": 12,
+      "likes": {
+        "up": 3,
+        "down": 1
+      }
+    },
+    "82584481728653": {
+      "studio": "RICI Productions",
+      "studioType": "Group",
+      "genre": [],
+      "maxPlayers": 50,
+      "created": "2026-02-21T10:12:01.423Z",
+      "updated": "2026-05-01T23:45:45.966Z",
+      "visits": 2420,
+      "playing": 0,
+      "favorites": 258,
+      "likes": {
+        "up": 9,
+        "down": 7
+      }
+    },
+    "129101910421878": {
+      "studio": "Prathamnig",
+      "studioType": "User",
+      "genre": [
+        "Social"
+      ],
+      "maxPlayers": 50,
+      "created": "2025-06-11T11:42:35.383Z",
+      "updated": "2026-03-30T06:25:32.379Z",
+      "visits": 1050,
+      "playing": 0,
+      "favorites": 9,
+      "likes": {
+        "up": 21,
+        "down": 0
+      }
+    },
+    "139820167835049": {
+      "studio": "Prathamnig",
+      "studioType": "User",
+      "genre": [
+        "Social"
+      ],
+      "maxPlayers": 50,
+      "created": "2025-02-16T06:19:57.33Z",
+      "updated": "2025-11-17T02:40:06.08Z",
+      "visits": 520,
+      "playing": 0,
+      "favorites": 25,
+      "likes": {
+        "up": 27,
+        "down": 2
+      }
+    },
+    "79324923710471": {
+      "studio": "Prathamnig",
+      "studioType": "User",
+      "genre": [],
+      "maxPlayers": 50,
+      "created": "2024-11-22T09:23:29.61Z",
+      "updated": "2025-03-05T19:37:49.523Z",
+      "visits": 27,
+      "playing": 0,
+      "favorites": 0,
+      "likes": {
+        "up": 3,
+        "down": 0
       }
     }
   }

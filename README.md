@@ -1,6 +1,6 @@
 # Pratham's portfolio
 
-My personal site, in black and white: a 3D medallion with my photo and my seven accounts orbiting it on silver rings. Scrolling takes the camera down a stone shaft past my games, what I do, and how to find me.
+My personal site: paper white and ink black, a giant "Explore my worlds" headline, and my photo standing in front of it in 3D with my seven accounts orbiting on three rings. A loading screen counts in, then the page shows my games (with live Roblox numbers), what I do, my experience and how to reach me.
 
 Live at **https://prathamnig.github.io**
 
@@ -43,7 +43,8 @@ Grey dashed boxes marked "Placeholder, only shown in npm run dev" show where con
 Open `src/content/profile.ts`. Every piece of text on the page is there, with a short comment above it saying where it shows up. Change the text between the quotes and save.
 
 - If your text has an apostrophe (like `I'm`), keep the double quotes around it: `"I'm"`.
-- The flip tile words are in `hero.tileWords`. The first word is the one shown when motion is paused.
+- The headline is `hero.lineOne` and `hero.lineTwo`. The loading screen words are in `loader.words`.
+- The big numbers under the hero are in `figures`, and the experience rows in `experience.rows`.
 - Only write things that are true. No rounding numbers up.
 
 ## 3. Change colours and fonts
@@ -51,10 +52,10 @@ Open `src/content/profile.ts`. Every piece of text on the page is there, with a 
 Open `src/styles/tokens.css`. Each colour has a name and a comment, for example:
 
 ```css
---silver-300: #cfcfcf;
+--paper: #ecebe7; /* page background */
 ```
 
-Change the `#cfcfcf` part to any colour code and save. The 3D scene reads `--black` (background and fog), `--stone` (the rocks) and the `--silver-*` shades (medallion rim and rings) when it starts.
+Change the `#ecebe7` part to any colour code and save. The 3D scene reads `--scene-ring` (rings and beads) when it starts.
 
 The 3D scene only runs on devices with a real graphics chip. Phones and computers without one (and browsers with WebGL turned off) get a still version of the same picture, so the page never stutters.
 
@@ -62,9 +63,14 @@ Keep text readable: dark text on light backgrounds and light text on dark ones. 
 
 ## 4. Change your photo
 
-1. Crop your photo so it's taller than it is wide (about 3 by 4), with your face in the middle.
-2. Save it as `public/media/portrait.jpg`, replacing the old one.
-3. In `src/content/profile.ts`, update `photo.alt` so it describes the new photo.
+The site uses two versions of your photo:
+
+- `public/media/portrait-cut.webp`: you with the background removed (transparent), head and shoulders, about 344 x 640. This one stands in front of the headline. The site shows it in black and white; pointing at it (or tapping it) shows it in colour.
+- `public/media/portrait.jpg`: the normal photo, used in the About section and the share picture.
+
+1. Replace either file, keeping the same name.
+2. In `src/content/profile.ts`, update `photo.alt` so it describes the new photo.
+3. If your face sits higher or lower in the new cut-out, adjust `FACE` in `src/components/orbit/orbitMath.ts` and run `npm run test:orbit`.
 4. Run `npm run share-image` to remake the preview picture people see when you share the link.
 
 Photos straight from a phone can carry the place they were taken. Before adding one on Windows, right-click the file → **Properties → Details → Remove Properties and Personal Information**, and remove everything.
@@ -79,26 +85,26 @@ After changing ring or angle, run:
 npm run test:orbit
 ```
 
-It checks every point of the orbit to make sure no link covers your face or overlaps another. If it reports a problem, try a different angle.
+It checks every point of the orbit to make sure no link covers your face or falls off the edge. If it reports a problem, try a different angle.
 
 ## 6. Add a game
 
-The "Selected games" section stays hidden on the live site until you add your first game.
+The "Games" section stays hidden on the live site until there is at least one game.
 
 1. Open `src/content/games.ts`.
-2. Copy the example block, remove the `//` at the start of each line, and fill it in. The `placeId` is the number in the game's link: `roblox.com/games/`**`1234567890`**`/...`
-3. Run `npm run games:thumbs` to download the game's thumbnail into `public/games/`.
+2. Copy one game block and change it. The `placeId` is the number in the game's link: `roblox.com/games/`**`1234567890`**`/...` `studioRole` is your role in the group that publishes it (leave it out for your own games). `note` is an optional true line, for example what you made in it.
+3. Set `thumbnail: 'games/<placeId>.webp'` and run `npm run games:thumbs` to download the picture into `public/games/`. If Roblox has no picture yet, leave `thumbnail` out and the card shows the name instead.
 4. Run `npm run check`.
 
-Once you have four or more games, filter buttons ("UI", "VFX", ...) appear, built from the `did` tags.
+On a computer the games show as a list; pointing at a name shows that game large, tilting toward the mouse. On a phone they are cards you swipe sideways. Once you have five or more games from both your account and studios, "Studio games" and "My account" filter buttons appear.
 
 **Player numbers:** each build fetches "Playing now" and "Visits" from Roblox, and the live site refreshes them once a day. "Playing now" is a live count, not your peak CCU, and the site labels it that way. If Roblox can't be reached, the numbers are hidden and the site still goes live.
 
 If someone else owns a game you worked on, ask them before using its thumbnail.
 
-## 7. Add work behind the doors
+## 7. Add work to "What I do"
 
-Open `src/content/work.ts`. Each item belongs to a door (`ui`, `vfx`, `sfx`, `video` or `web`). A door opens only once it has work behind it. There are examples at the bottom of the file:
+Open `src/content/work.ts`. Each item belongs to a craft row (`ui`, `game`, `vfx`, `sfx`, `video` or `web`). A row opens only once it has work in it. There are examples at the bottom of the file:
 
 | Kind | Use it for | Put the file in |
 | --- | --- | --- |
@@ -135,7 +141,7 @@ Other checks (start `npm run dev` first in another terminal):
 
 | Command | What it checks |
 | --- | --- |
-| `npm run test:orbit` | No link covers your face, overlaps another, or falls off the edge |
+| `npm run test:orbit` | No link covers your face or falls off the edge of the stage |
 | `npm run verify:links` | The seven links match the list in your original brief (it will complain after you change a link on purpose; that's expected) |
 | `npm run shots` | Screenshots at six screen sizes, saved in `test-results/shots/` |
 | `npm run test:ui` | Keyboard, touch, reduced motion, and the version without 3D |

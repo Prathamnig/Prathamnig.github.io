@@ -47,6 +47,7 @@ function checkUrl(url, where) {
 
 // Profile
 checkFile(profile.photo.src, 'Your photo (profile.ts, photo.src)')
+checkFile(profile.photo.cutout, 'Your cut-out photo (profile.ts, photo.cutout)')
 checkAlt(profile.photo.alt, 'Your photo (profile.ts, photo.alt)')
 checkUrl(profile.siteUrl, 'Site address (profile.ts, siteUrl)')
 if (!profile.siteUrl.endsWith('/')) problems.push('Site address (profile.ts, siteUrl): end it with a / so share images load.')
@@ -71,10 +72,10 @@ games.forEach((g, i) => {
   const where = `Game ${i + 1} (${g.name || 'no name'}) in games.ts`
   if (!g.name) problems.push(`${where}: the name is empty.`)
   if (!Number.isInteger(g.placeId) || g.placeId <= 0) problems.push(`${where}: placeId should be the number from the game's Roblox link.`)
-  if (!g.role || !g.role.trim()) problems.push(`${where}: say what you did on this game (role).`)
-  if (!Array.isArray(g.did) || g.did.length === 0) problems.push(`${where}: add at least one tag to "did", for example 'UI'.`)
-  checkFile(g.thumbnail, `${where}, thumbnail`)
-  checkAlt(g.thumbnailAlt, `${where}, thumbnail`)
+  if (g.thumbnail) {
+    checkFile(g.thumbnail, `${where}, thumbnail`)
+    checkAlt(g.thumbnailAlt, `${where}, thumbnail`)
+  }
 })
 
 // Work

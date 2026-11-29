@@ -1,90 +1,87 @@
-.stage {
+.wrap {
   position: relative;
-  z-index: 2;
   width: 100%;
+  height: 100%;
 }
 
-.square {
-  position: relative;
-  width: 100%;
-  max-width: var(--stage-max, 44rem);
-  aspect-ratio: 1;
-  margin-inline: auto;
+.stage {
+  position: absolute;
+  inset: 0;
   touch-action: pan-y;
+  cursor: grab;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.stage[data-live='true'] .square {
-  cursor: grab;
-}
-
-.stage[data-live='true'] .square:active {
+.stage:active {
   cursor: grabbing;
 }
 
-.static {
+.still {
   position: absolute;
   inset: 0;
-  transition: opacity 0.5s var(--ease-out);
+  transition: opacity 0.6s;
 }
 
-.static[data-hidden='true'] {
+.stage[data-live='true'] .still {
   opacity: 0;
 }
 
 .rings {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
 }
 
 .rings path {
-  stroke: var(--silver-500);
-  stroke-width: 1.25;
+  fill: none;
+  stroke: var(--scene-ring);
+  stroke-width: 1.6;
 }
 
-.arch {
+.photo {
   position: absolute;
-  border-style: solid;
-  border-color: var(--silver-300);
-  border-bottom-left-radius: 5px;
-  border-bottom-right-radius: 5px;
-  overflow: hidden;
-  background: var(--black);
-  box-shadow:
-    0 0 0 1px var(--silver-700),
-    0 24px 40px -20px rgb(0 0 0 / 0.9);
+  max-width: none;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.12);
+  /* Fade the bottom edge away, as in the reference post. */
+  /* Same soft bust shape as the 3D version. */
+  mask-image: radial-gradient(60% 70% at 50% 36%, #000 72%, transparent 100%),
+    linear-gradient(to top, transparent 8%, #000 50%),
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-image: radial-gradient(60% 70% at 50% 36%, #000 72%, transparent 100%),
+    linear-gradient(to top, transparent 8%, #000 50%),
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  transition: filter 0.6s;
 }
 
-.arch img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.photo[data-colour='true'] {
+  filter: none;
 }
 
-/* Still version: the links sit inside the square. */
+.photoHit {
+  position: absolute;
+  z-index: 5;
+  padding: 0;
+  border: 0;
+  border-radius: 40%;
+  background: transparent;
+  cursor: inherit;
+}
+
+.photoHit:focus-visible {
+  outline-offset: 6px;
+}
+
+/* The seven links. Positioned every frame by OrbitStage.tsx. */
 .nodes {
   position: absolute;
   inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: none;
-}
-
-/* 3D version: a fixed layer over the whole window, following the camera. */
-.nodesLive {
-  position: fixed;
-  inset: 0 0 auto;
-  height: 100lvh;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: none;
-}
-
-.nodesLive[data-faded='true'] .node {
+  z-index: 10;
   pointer-events: none;
 }
 
@@ -92,17 +89,13 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  color: var(--white);
-  text-decoration: none;
+  display: block;
+  width: 46px;
+  height: 46px;
   pointer-events: auto;
-  transition: opacity 0.18s linear;
-  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
   will-change: transform;
+  transition: opacity 0.25s;
 }
 
 .node[data-hidden='true'] {
@@ -110,110 +103,90 @@
   pointer-events: none;
 }
 
-/* Frosted Apple Liquid Glass orbs orbiting the black hole. */
-.disc {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(16 14 12 / 0.62);
-  border: 1px solid rgb(255 255 255 / 0.22);
-  backdrop-filter: blur(22px) saturate(190%);
-  -webkit-backdrop-filter: blur(22px) saturate(190%);
-  color: var(--white);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.26),
-    inset 0 -1px 0 rgb(0 0 0 / 0.3),
-    0 10px 28px -6px rgb(0 0 0 / 0.8);
-  transform: scale(var(--depth, 1));
-  transition:
-    background-color 0.22s var(--ease-out),
-    border-color 0.22s var(--ease-out),
-    color 0.22s var(--ease-out),
-    box-shadow 0.22s var(--ease-out),
-    transform 0.22s var(--ease-out);
+.node[data-hidden='true']:focus-visible {
+  opacity: 1;
 }
 
-.node[data-back='true'] .disc {
-  color: var(--gray-300);
-  background: rgb(20 18 16 / 0.42);
-  border-color: rgb(255 255 255 / 0.1);
+.disc {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.35);
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.3s var(--ease-out);
 }
 
 .node:hover .disc,
 .node:focus-visible .disc,
 .node[data-active='true'] .disc {
+  /* Platform colour on hover and focus only, with an ink ring so pale
+     colours (Snapchat yellow, GitHub grey) never vanish. */
   background: var(--platform);
-  border-color: rgb(255 255 255 / 0.6);
   color: var(--on-platform);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    0 0 24px -2px var(--platform),
-    0 10px 26px -6px rgb(0 0 0 / 0.85);
-  transform: scale(calc(var(--depth, 1) * 1.12));
+  transform: scale(1.12);
 }
 
-/* Frosted glass tooltip pill on hover/focus. */
+.node:focus-visible {
+  outline: none;
+}
+
+.node:focus-visible .disc {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
 .label {
   position: absolute;
-  display: none;
-  gap: 1px;
-  padding: 0.45rem 0.75rem;
-  border-radius: 12px;
-  background: rgb(26 24 22 / 0.78);
-  border: 1px solid rgb(255 255 255 / 0.16);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.12),
-    0 12px 28px -8px rgb(0 0 0 / 0.8);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  color: var(--white);
-  font-size: var(--text-sm);
-  line-height: 1.25;
+  top: 50%;
+  left: calc(100% + 10px);
+  display: grid;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper);
   white-space: nowrap;
+  line-height: 1.25;
+  opacity: 0;
+  transform: translate(-6px, -50%);
   pointer-events: none;
-}
-
-.labelName {
-  font-weight: 650;
-}
-
-.labelHandle {
-  color: var(--gray-500);
-  font-size: 0.8125rem;
+  transition:
+    opacity 0.2s,
+    transform 0.25s var(--ease-out);
 }
 
 .node[data-side='right'] .label {
-  left: calc(100% + 4px);
-  top: 50%;
-  translate: 0 -50%;
-}
-
-.node[data-side='left'] .label {
-  right: calc(100% + 4px);
-  top: 50%;
-  translate: 0 -50%;
-}
-
-.node[data-side='top'] .label {
-  bottom: calc(100% + 4px);
-}
-
-.node[data-side='bottom'] .label {
-  top: calc(100% + 4px);
-}
-
-.node[data-align='start'] .label {
-  left: 0;
-}
-
-.node[data-align='end'] .label {
-  right: 0;
+  left: auto;
+  right: calc(100% + 10px);
+  transform: translate(6px, -50%);
 }
 
 .node:hover .label,
 .node:focus-visible .label,
 .node[data-active='true'] .label {
-  display: grid;
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.labelName {
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.labelHandle {
+  font-size: var(--text-xs);
+  color: var(--night-muted);
+}
+
+@media (max-width: 899px) {
+  .node {
+    width: 44px;
+    height: 44px;
+  }
 }

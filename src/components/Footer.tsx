@@ -3,13 +3,16 @@ import styles from './Footer.module.css'
 
 export function Footer() {
   return (
-    <footer className={`page layer ${styles.footer}`}>
-      <p className={styles.copy}>
-        © {new Date().getFullYear()} {profile.name} · All rights reserved
-      </p>
-      <a href="#top" className={styles.top}>
-        Back to top <span aria-hidden="true">↑</span>
-      </a>
+    <footer className={styles.footer}>
+      <div className={`page ${styles.inner}`}>
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+        <p className={styles.made}>Designed and built in Vite, React and three.js</p>
+        <a className={styles.top} href="#top">
+          Back to top
+        </a>
+      </div>
     </footer>
   )
 }

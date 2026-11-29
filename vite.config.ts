@@ -26,7 +26,7 @@ function contentInHtml(): Plugin {
         .replaceAll('%PAGE_TITLE%', escape(profile.pageTitle))
         .replaceAll('%DESCRIPTION%', escape(profile.description))
         .replaceAll('%SITE_URL%', escape(profile.siteUrl))
-        .replaceAll('%OG_ALT%', escape(`${profile.name}'s photo on a brass medallion, with the words ${profile.hero.greeting}`))
+        .replaceAll('%OG_ALT%', escape(`${profile.name} in front of the words ${profile.hero.lineOne} ${profile.hero.lineTwo}`))
         .replaceAll('%NAME%', escape(profile.name))
         .replaceAll('%NOSCRIPT_LINKS%', linkList)
     },

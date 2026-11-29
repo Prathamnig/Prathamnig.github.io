@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent as ReactPointerEvent } from 'react'
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { games, type Game } from '../content/games'
 import { profile } from '../content/profile'
 import stats from '../content/stats.json'
 import { asset } from '../lib/media'
 import { useReveal } from '../lib/reveal'
-import { useScrollZoom } from '../lib/useScrollZoom'
 import { DevPlaceholder } from './DevPlaceholder'
 import styles from './Games.module.css'
 
-type GameStats = {
+type Stat = {
   studio: string | null
   studioType: string | null
   genre: string[]
@@ -20,269 +19,226 @@ type GameStats = {
   favorites: number | null
   likes: { up: number; down: number } | null
 }
-const data = stats as { updated: string | null; games: Record<string, GameStats> }
 
-const whole = new Intl.NumberFormat('en')
-const month = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' })
+const allStats = (stats as { updated: string | null; games: Record<string, Stat> }).games
+const statsUpdated = (stats as { updated: string | null }).updated
 
 export function hasGames() {
   return games.length > 0
 }
 
-export function Games() {
-  const [activeIdx, setActiveIdx] = useState(0)
-  const [selected, setSelected] = useState<Game | null>(null)
-  const dragStart = useRef<number | null>(null)
-  const head = useReveal<HTMLDivElement>()
-  const zoom = useScrollZoom<HTMLElement>(0.95, 1)
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
+const full = new Intl.NumberFormat('en')
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
-  useEffect(() => {
-    if (!selected) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelected(null)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [selected])
+function statFor(g: Game): Stat | undefined {
+  return allStats[String(g.placeId)]
+}
 
-  if (games.length === 0) {
+function playUrl(g: Game) {
+  return `https://www.roblox.com/games/${g.placeId}`
+}
+
+function credit(g: Game, s?: Stat) {
+  if (g.ownedByMe) return 'My own game'
+  const studio = s?.studio ?? 'a studio'
+  return g.studioRole ? `${studio}, ${g.studioRole.toLowerCase()}` : studio
+}
+
+/** The picture, or the name set large when Roblox has no picture yet. */
+function Thumb({ g, eager = false }: { g: Game; eager?: boolean }) {
+  if (g.thumbnail) {
     return (
-      <section id="games" ref={zoom} className={`layer ${styles.section}`} aria-labelledby="games-title" data-scroll-zoom>
-        <div className="page">
-          <h2 id="games-title" className={styles.title}>
-            {profile.games.heading}
-          </h2>
-          <div className={styles.placeholderWrap}>
-            <DevPlaceholder>
-              This section is hidden on the live site until you add a game to src/content/games.ts.
-            </DevPlaceholder>
-          </div>
+      <img
+        className={styles.img}
+        src={asset(g.thumbnail)}
+        alt={g.thumbnailAlt ?? ''}
+        width={768}
+        height={432}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    )
+  }
+  return (
+    <div className={styles.noImg} role="img" aria-label={`${g.name} has no thumbnail yet`}>
+      <span>{g.name}</span>
+    </div>
+  )
+}
+
+function Facts({ s }: { s?: Stat }) {
+  const rating = s?.likes ? Math.round((s.likes.up / (s.likes.up + s.likes.down)) * 100) : null
+  const rows: [string, string][] = []
+  if (s?.visits != null) rows.push(['Visits', compact.format(s.visits)])
+  if (s?.favorites != null) rows.push(['Favourites', compact.format(s.favorites)])
+  if (rating != null) rows.push(['Liked by', `${rating}%`])
+  if (s?.playing != null) rows.push(['Playing now', full.format(s.playing)])
+  if (!rows.length) return null
+  return (
+    <dl className={styles.facts}>
+      {rows.map(([k, v]) => (
+        <div key={k}>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
         </div>
+      ))}
+    </dl>
+  )
+}
+
+/** A card that leans toward the pointer, like a game cartridge in your hand. */
+function TiltCard({ g, eager }: { g: Game; eager?: boolean }) {
+  const ref = useRef<HTMLElement>(null)
+  const s = statFor(g)
+  const onMove = (e: ReactPointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    const el = ref.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    el.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`)
+    el.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`)
+    el.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`)
+    el.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`)
+  }
+  const onLeave = () => {
+    ref.current?.style.setProperty('--rx', '0deg')
+    ref.current?.style.setProperty('--ry', '0deg')
+  }
+  const genre = s?.genre?.join(', ')
+  return (
+    <article ref={ref} className={styles.card} onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div className={styles.media}>
+        <Thumb g={g} eager={eager} />
+        <span className={styles.shine} aria-hidden="true" />
+      </div>
+      <div className={styles.cardBody}>
+        <p className={styles.credit}>{credit(g, s)}</p>
+        <h3 className={styles.cardTitle}>{g.name}</h3>
+        {(genre || g.note) && (
+          <p className={styles.genre}>
+            {genre}
+            {genre && g.note ? '. ' : ''}
+            {g.note}
+          </p>
+        )}
+        <Facts s={s} />
+        <a className={styles.play} href={playUrl(g)} target="_blank" rel="noopener noreferrer">
+          Play on Roblox
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </article>
+  )
+}
+
+type Filter = 'all' | 'mine' | 'studio'
+
+export function Games() {
+  const { games: copy } = profile
+  const [filter, setFilter] = useState<Filter>('all')
+  const [selected, setSelected] = useState(0)
+  const head = useReveal<HTMLDivElement>()
+
+  if (!hasGames()) {
+    return (
+      <section id="games" className={`page ${styles.section}`}>
+        <DevPlaceholder>No games yet. Add one in src/content/games.ts.</DevPlaceholder>
       </section>
     )
   }
 
-  const activeGame = games[activeIdx]
-  const activeStats = data.games[String(activeGame.placeId)]
-
-  const cycle = (dir: number) => {
-    setActiveIdx((prev) => (prev + dir + games.length) % games.length)
-  }
-
-  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('button, a')) return
-    dragStart.current = e.clientX
-  }
-
-  const onPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (dragStart.current === null) return
-    const dx = e.clientX - dragStart.current
-    dragStart.current = null
-    if (Math.abs(dx) > 40) {
-      cycle(dx < 0 ? 1 : -1)
-    }
-  }
-
-  const likes = activeStats?.likes
-    ? Math.round((activeStats.likes.up / (activeStats.likes.up + activeStats.likes.down)) * 100)
-    : null
-
-  const facts: { label: string; value: string; highlight?: boolean; title?: string }[] = []
-  if (activeStats?.visits != null) facts.push({ label: 'Visits', value: whole.format(activeStats.visits), highlight: true })
-  if (activeStats?.favorites != null) facts.push({ label: 'Favourites', value: whole.format(activeStats.favorites) })
-  if (likes !== null && activeStats?.likes) {
-    facts.push({
-      label: 'Rating',
-      value: `${likes}%`,
-      highlight: true,
-      title: `${whole.format(activeStats.likes.up)} likes, ${whole.format(activeStats.likes.down)} dislikes`,
-    })
-  }
-  if (activeStats?.playing != null) facts.push({ label: 'Playing now', value: whole.format(activeStats.playing) })
-  if (activeStats?.maxPlayers != null) facts.push({ label: 'Server size', value: `${activeStats.maxPlayers}` })
-  if (activeStats?.created) facts.push({ label: 'Released', value: month.format(new Date(activeStats.created)) })
-
-  const url = `https://www.roblox.com/games/${activeGame.placeId}`
+  const mine = games.filter((g) => g.ownedByMe).length
+  const showFilter = mine > 0 && mine < games.length && games.length >= 5
+  const list = games.filter((g) => (filter === 'all' ? true : filter === 'mine' ? g.ownedByMe : !g.ownedByMe))
+  const current = list[Math.min(selected, list.length - 1)]
+  const totalVisits = games.reduce((sum, g) => sum + (statFor(g)?.visits ?? 0), 0)
 
   return (
-    <section id="games" ref={zoom} className={`layer ${styles.section}`} aria-labelledby="games-title" data-scroll-zoom>
+    <section id="games" className={styles.section} aria-labelledby="games-title">
       <div className="page">
-        <div ref={head} className={styles.headerRow} data-reveal>
-          <div className={styles.header}>
-            <p className={styles.eyebrow}>
-              <span className={styles.dot} aria-hidden="true" />
-              Works &apos;26 · Roblox Portfolio
-            </p>
-            <h2 id="games-title" className={styles.title}>
-              {profile.games.heading}
-            </h2>
+        <div ref={head} className={styles.head} data-reveal>
+          <h2 id="games-title" className={styles.title}>
+            {copy.heading}
+            <sup className={styles.count}>{games.length}</sup>
+          </h2>
+          <div className={styles.headSide}>
+            <p className={styles.intro}>{copy.intro}</p>
+            {totalVisits > 0 && (
+              <p className={styles.total}>
+                <strong>{compact.format(totalVisits)}</strong> visits across these games
+              </p>
+            )}
           </div>
-
-          <ul className={styles.indexList} aria-label="Select game">
-            {games.map((g, i) => (
-              <li key={g.placeId}>
-                <button
-                  type="button"
-                  className={styles.indexBtn}
-                  data-active={i === activeIdx ? 'true' : 'false'}
-                  onClick={() => setActiveIdx(i)}
-                >
-                  <span className={styles.indexNum}>{String(i + 1).padStart(2, '0')}</span>
-                  <span>{g.name}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
         </div>
 
-        {/* Interactive 3D Curved Carousel / Drum */}
-        <div
-          className={styles.carouselStage}
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          role="region"
-          aria-label="3D Game Showcase Carousel"
-        >
-          <div className={styles.carouselTrack}>
-            {games.map((g, i) => {
-              // Shortest circular offset (-1, 0, +1)
-              let offset = i - activeIdx
-              if (offset > games.length / 2) offset -= games.length
-              if (offset < -games.length / 2) offset += games.length
-              const isCenter = offset === 0
+        {showFilter && (
+          <div className={styles.filter} role="group" aria-label="Show games">
+            {(
+              [
+                ['all', 'All'],
+                ['studio', 'Studio games'],
+                ['mine', 'My account'],
+              ] as [Filter, string][]
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={filter === id}
+                onClick={() => {
+                  setFilter(id)
+                  setSelected(0)
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
 
+        {/* Desktop: an index of names, with the chosen game shown large. */}
+        <div className={styles.split}>
+          <div className={styles.preview}>{current && <TiltCard key={current.placeId} g={current} eager />}</div>
+          <ol className={styles.index} aria-label="Game list">
+            {list.map((g, i) => {
+              const s = statFor(g)
               return (
-                <button
-                  key={g.placeId}
-                  type="button"
-                  className={styles.drumCard}
-                  data-center={isCenter ? 'true' : 'false'}
-                  onClick={() => (isCenter ? setSelected(g) : setActiveIdx(i))}
-                  aria-label={isCenter ? `Inspect ${g.name} in 3D` : `Bring ${g.name} to center`}
-                  style={
-                    {
-                      '--offset': offset,
-                      '--abs': Math.abs(offset),
-                    } as CSSProperties
-                  }
-                >
-                  <img src={asset(g.thumbnail)} alt={g.thumbnailAlt} width={768} height={432} loading="lazy" />
-                  <div className={styles.drumOverlay}>
-                    <span className={styles.drumIndex}>{String(i + 1).padStart(2, '0')}</span>
-                    <span className={styles.drumTitle}>{g.name}</span>
-                    {isCenter && <span className={styles.drumHint}>Click to inspect 3D ↗</span>}
-                  </div>
-                </button>
+                <li key={g.placeId}>
+                  <button
+                    type="button"
+                    className={styles.row}
+                    aria-pressed={current?.placeId === g.placeId}
+                    onClick={() => setSelected(i)}
+                    onPointerEnter={(e) => e.pointerType === 'mouse' && setSelected(i)}
+                    onFocus={() => setSelected(i)}
+                  >
+                    <span className={styles.rowName}>{g.name}</span>
+                    <span className={styles.rowMeta}>
+                      {s?.visits != null ? `${compact.format(s.visits)} visits` : credit(g, s)}
+                    </span>
+                  </button>
+                </li>
               )
             })}
-          </div>
-
-          <div className={styles.carouselControls}>
-            <button type="button" className={styles.cycleBtn} onClick={() => cycle(-1)} aria-label="Previous game">
-              ←
-            </button>
-            <span className={styles.cyclePill}>Drag or click to cycle · {activeIdx + 1} / {games.length}</span>
-            <button type="button" className={styles.cycleBtn} onClick={() => cycle(1)} aria-label="Next game">
-              →
-            </button>
-          </div>
+          </ol>
         </div>
 
-        {/* Active Game Detail Panel */}
-        <div className={styles.detailPanel}>
-          <div className={styles.detailMain}>
-            <div className={styles.metaTop}>
-              <span className={styles.index}>{String(activeIdx + 1).padStart(2, '0')}</span>
-              {activeStats?.studio && (
-                <span className={styles.studio}>
-                  {activeStats.studioType === 'Group' ? `${activeStats.studio} Group` : activeStats.studio}
-                </span>
-              )}
-              {activeStats?.genre?.length ? <span className={styles.genre}>{activeStats.genre.join(' · ')}</span> : null}
-            </div>
+        {/* Phone and tablet: every game as a card, swiped sideways. */}
+        <ul className={styles.rail} aria-label="Games">
+          {list.map((g) => (
+            <li key={g.placeId}>
+              <TiltCard g={g} />
+            </li>
+          ))}
+        </ul>
 
-            <h3 className={styles.name}>{activeGame.name}</h3>
-
-            {activeGame.did && activeGame.did.length > 0 && (
-              <ul className={styles.tags} aria-label="Roles">
-                {activeGame.did.map((tag) => (
-                  <li key={tag} className={styles.tag}>
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {activeGame.role && <p className={styles.role}>{activeGame.role}</p>}
-
-            <div className={styles.cardActions}>
-              <a className={styles.play} href={url} target="_blank" rel="noopener noreferrer">
-                Play on Roblox <span aria-hidden="true">↗</span>
-              </a>
-              <button type="button" className={styles.inspectBtn} onClick={() => setSelected(activeGame)}>
-                Inspect in 3D
-              </button>
-            </div>
-          </div>
-
-          {facts.length > 0 && (
-            <dl className={styles.facts}>
-              {facts.map((f) => (
-                <div key={f.label} className={f.highlight ? styles.factHighlight : undefined}>
-                  <dt>{f.label}</dt>
-                  <dd title={f.title}>{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </div>
+        <p className={styles.footnote}>
+          {copy.footnote}
+          {statsUpdated && <> Numbers last updated {dateFmt.format(new Date(statsUpdated))}.</>}
+        </p>
       </div>
-
-      {selected && <GameModal game={selected} onClose={() => setSelected(null)} />}
     </section>
-  )
-}
-
-function GameModal({ game: g, onClose }: { game: Game; onClose: () => void }) {
-  const s = data.games[String(g.placeId)]
-  const url = `https://www.roblox.com/games/${g.placeId}`
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    const x = (e.clientX - r.left) / r.width
-    const y = (e.clientY - r.top) / r.height
-    setTilt({ rx: (0.5 - y) * 9, ry: (x - 0.5) * 11 })
-  }
-
-  return (
-    <div className={styles.modalBackdrop} role="dialog" aria-modal="true" aria-labelledby="modal-game-title" onClick={onClose}>
-      <div
-        className={styles.modalCard}
-        onClick={(e) => e.stopPropagation()}
-        onMouseMove={onMove}
-        onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-        style={{ '--mrx': `${tilt.rx.toFixed(2)}deg`, '--mry': `${tilt.ry.toFixed(2)}deg` } as CSSProperties}
-      >
-        <button type="button" className={styles.modalClose} onClick={onClose} aria-label="Close preview">
-          ✕
-        </button>
-        <div className={styles.modalMedia}>
-          <img src={asset(g.thumbnail)} alt={g.thumbnailAlt} width={768} height={432} />
-        </div>
-        <div className={styles.modalBody}>
-          <div className={styles.modalHead}>
-            <div>
-              {s?.studio && <p className={styles.modalStudio}>{s.studio} {s.studioType === 'Group' ? 'Group' : ''}</p>}
-              <h3 id="modal-game-title" className={styles.modalTitle}>{g.name}</h3>
-            </div>
-            <a className={styles.play} href={url} target="_blank" rel="noopener noreferrer">
-              Play on Roblox <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          {g.role && <p className={styles.role}>{g.role}</p>}
-        </div>
-      </div>
-    </div>
   )
 }

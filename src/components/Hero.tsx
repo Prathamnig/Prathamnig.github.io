@@ -1,147 +1,103 @@
-import { useState, type CSSProperties } from 'react'
-import { games } from '../content/games'
-import { links } from '../content/links'
+import { useEffect, useRef, useState } from 'react'
 import { profile } from '../content/profile'
-import stats from '../content/stats.json'
 import { useMotion } from '../lib/motion'
-import { BrandIcon, inkFor } from './BrandIcon'
 import { OrbitStage } from './orbit/OrbitStage'
 import styles from './Hero.module.css'
 
-const TICKS = 32
-
-type GameStats = { visits: number | null }
-const allStats = (stats as { games: Record<string, GameStats> }).games
-
-function totalVisitsLabel(): string {
-  let sum = 0
-  for (const g of games) {
-    const v = allStats[String(g.placeId)]?.visits
-    if (typeof v !== 'number') return '3M+'
-    sum += v
-  }
-  if (sum >= 1_000_000) return `${(Math.floor(sum / 100_000) / 10).toFixed(1)}M+`
-  if (sum >= 1_000) return `${Math.floor(sum / 100) / 10}K+`
-  return String(sum)
+/** Splits a line into letters that rise in one after another. */
+function Letters({ text, delay = 0 }: { text: string; delay?: number }) {
+  return (
+    <span className={styles.mask} aria-hidden="true">
+      {[...text].map((ch, i) => (
+        <span
+          key={i}
+          className={styles.letter}
+          style={{ transitionDelay: `${delay + i * 0.035}s` }}
+        >
+          {ch === ' ' ? ' ' : ch}
+        </span>
+      ))}
+    </span>
+  )
 }
 
-/** Redesigned Hero: Clean asymmetric editorial left column + unobstructed
- *  3D raymarched black hole stage on the right, with a docked Apple Glass
- *  social bar and pinned dive scroll. */
 export function Hero() {
   const { hero } = profile
-  const { paused, setPaused } = useMotion()
-  const [live, setLive] = useState(false)
-  const visits = totalVisitsLabel()
+  const { paused, setPaused, reduced } = useMotion()
+  const [touch, setTouch] = useState(false)
+  const section = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    setTouch(window.matchMedia('(hover: none)').matches)
+  }, [])
+
+  // Scroll: the headline drifts up and the stage sinks a little.
+  useEffect(() => {
+    if (reduced) return
+    const el = section.current
+    if (!el) return
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, window.innerHeight)
+        el.style.setProperty('--scroll', String(y / window.innerHeight))
+      })
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [reduced])
 
   return (
-    <section id="hero" className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.pin}>
-        <div className={`page ${styles.layout}`}>
-          <div className={styles.editorial}>
-            <div className={styles.badges}>
-              <span className={styles.eyebrow}>
-                <span className={styles.statusDot} aria-hidden="true" />
-                {hero.eyebrow}
-              </span>
-              <span className={styles.readoutPill} aria-hidden="true">
-                r = <span id="horizon-readout">5.12</span> {hero.readoutUnit}
-              </span>
-            </div>
+    <section ref={section} id="top" className={styles.hero} aria-labelledby="hero-title">
+      <h1 id="hero-title" className={styles.title}>
+        <span className="visually-hidden">
+          {hero.lineOne} {hero.lineTwo}. {profile.name}, {hero.cornerTop.toLowerCase()}.
+        </span>
+        <span className={styles.lineOne}>
+          <Letters text={hero.lineOne} delay={0.1} />
+        </span>
+        <span className={styles.lineTwo}>
+          <Letters text={hero.lineTwo} delay={0.35} />
+        </span>
+      </h1>
 
-            <h1 id="hero-title" className={styles.greeting}>
-              Pratham Anand
-            </h1>
+      <div className={styles.stage}>
+        <OrbitStage />
+      </div>
 
-            <p className={styles.tagline}>
-              Crafting <span className={styles.accent}>high-impact Roblox worlds</span>, tactile UI,
-              VFX, SFX &amp; modern web experiences.
-            </p>
-
-            <div className={styles.glassCard}>
-              <div className={styles.metrics} aria-label="Highlights">
-                <div className={styles.metric}>
-                  <span className={styles.metricValue}>{visits}</span>
-                  <span className={styles.metricLabel}>Total Visits</span>
-                </div>
-                <div className={styles.metric}>
-                  <span className={styles.metricValue}>1,000+</span>
-                  <span className={styles.metricLabel}>Peak CCU</span>
-                </div>
-                <div className={styles.metric}>
-                  <span className={styles.metricValue}>4+ yrs</span>
-                  <span className={styles.metricLabel}>Experience</span>
-                </div>
-              </div>
-
-              <div className={styles.actions}>
-                <a className={styles.primary} href="#games">
-                  {hero.secondaryAction}
-                  <span aria-hidden="true"> →</span>
-                </a>
-                <a className={styles.secondary} href="#contact">
-                  {hero.primaryAction}
-                  <span aria-hidden="true"> ↗</span>
-                </a>
-                <button
-                  type="button"
-                  className={styles.pause}
-                  onClick={() => setPaused(!paused)}
-                  aria-label={paused ? 'Play 3D motion' : 'Pause 3D motion'}
-                  title={paused ? 'Play 3D motion' : 'Pause 3D motion'}
-                >
-                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-                    {paused ? (
-                      <path d="M4.5 2.8v10.4L13 8z" fill="currentColor" />
-                    ) : (
-                      <>
-                        <rect x="3.5" y="2.8" width="3" height="10.4" rx="0.6" fill="currentColor" />
-                        <rect x="9.5" y="2.8" width="3" height="10.4" rx="0.6" fill="currentColor" />
-                      </>
-                    )}
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <nav className={styles.dock} aria-label="Social links">
-              {links.map((l) => (
-                <a
-                  key={l.name}
-                  className={styles.dockItem}
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${l.name}: ${l.handle}`}
-                  title={`${l.name} (${l.handle})`}
-                  style={{ '--platform': l.color, '--on-platform': inkFor(l.color) } as CSSProperties}
-                >
-                  <BrandIcon path={l.icon} size={17} />
-                </a>
-              ))}
-              <span className={styles.dockHint}>
-                {live ? '3D Orbit Live' : 'Interactive Links'}
-              </span>
-            </nav>
-          </div>
-
-          <div className={styles.stageWrap}>
-            <div className={styles.stage}>
-              <OrbitStage onLiveChange={setLive} />
-            </div>
-          </div>
-        </div>
-
-        <svg className={styles.ruler} viewBox={`0 0 12 ${TICKS * 10}`} preserveAspectRatio="none" aria-hidden="true">
-          {Array.from({ length: TICKS + 1 }, (_, i) => (
-            <line key={i} x1={i % 5 === 0 ? 0 : 6} x2="12" y1={i * 10} y2={i * 10} />
-          ))}
-        </svg>
-
-        <p className={styles.scroll} aria-hidden="true">
-          <span>Scroll to dive</span>
-          <span className={styles.scrollLine} />
+      <div className={styles.cornerLeft}>
+        <p className={styles.cornerText}>
+          {hero.cornerTop}
+          <br />
+          {hero.cornerBottom}
         </p>
+        <a className={styles.down} href="#games" aria-label="Scroll to my games">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M6 6l12 12M18 9v9H9" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+        </a>
+      </div>
+
+      <div className={styles.cornerRight}>
+        <p className={styles.blurb}>{hero.blurb}</p>
+        <ul className={styles.list}>
+          {hero.list.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={styles.motion}>
+        <button type="button" className={styles.pause} aria-pressed={paused} onClick={() => setPaused(!paused)}>
+          <span className={styles.pauseIcon} data-paused={paused ? 'true' : 'false'} aria-hidden="true" />
+          {paused ? 'Play motion' : 'Pause motion'}
+        </button>
+        <p className={styles.hint}>{touch ? hero.orbitHintTouch : hero.orbitHintPointer}</p>
       </div>
     </section>
   )

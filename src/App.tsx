@@ -1,6 +1,7 @@
-import { Story } from './components/Story'
+import { About } from './components/About'
+import { Band } from './components/Band'
 import { Contact } from './components/Contact'
-import { Craft } from './components/craft/Craft'
+import { Craft } from './components/Craft'
 import { Footer } from './components/Footer'
 import { Games, hasGames } from './components/Games'
 import { Hero } from './components/Hero'
@@ -24,19 +25,13 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <div id="top" />
       <Nav items={navItems} />
-      {/* Void scanline: a faint sweep that crawls over the page. */}
-      <div className="void-scanline" aria-hidden="true" />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <hr className="section-divider" aria-hidden="true" />
+        <Band />
         {showGames && <Games />}
-        {showGames && <hr className="section-divider" aria-hidden="true" />}
         <Craft />
-        <hr className="section-divider" aria-hidden="true" />
-        <Story />
-        <hr className="section-divider" aria-hidden="true" />
+        <About />
         <Contact />
       </main>
       <Footer />
