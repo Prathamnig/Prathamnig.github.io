@@ -18,11 +18,11 @@ export type Craft = {
 }
 
 export const crafts: Craft[] = [
-  { id: 'ui', name: 'UI design', plate: 'UI', paint: 'var(--door-blue)' },
-  { id: 'vfx', name: 'VFX', plate: 'VFX', paint: 'var(--door-mauve)' },
-  { id: 'sfx', name: 'SFX', plate: 'SFX', paint: 'var(--door-sage)' },
-  { id: 'video', name: 'Video editing', plate: 'Video', note: '2 years', paint: 'var(--door-rust)' },
-  { id: 'web', name: 'Websites', plate: 'Web', note: '1+ year', paint: 'var(--door-oxblood)' },
+  { id: 'ui', name: 'UI design', plate: 'UI', paint: 'var(--door-1)' },
+  { id: 'vfx', name: 'VFX', plate: 'VFX', paint: 'var(--door-2)' },
+  { id: 'sfx', name: 'SFX', plate: 'SFX', paint: 'var(--door-3)' },
+  { id: 'video', name: 'Video editing', plate: 'Video', note: '2 years', paint: 'var(--door-4)' },
+  { id: 'web', name: 'Websites', plate: 'Web', note: '1+ year', paint: 'var(--door-5)' },
 ]
 
 // Work items. Each one belongs to a craft (door).

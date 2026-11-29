@@ -4,7 +4,7 @@ import styles from './About.module.css'
 export function About() {
   const { about } = profile
   return (
-    <section id="about" className={`on-dark ${styles.section}`} aria-labelledby="about-title">
+    <section id="about" className={`layer ${styles.section}`} aria-labelledby="about-title">
       <div className={`page ${styles.grid}`}>
         <div className={styles.intro}>
           <h2 id="about-title" className={styles.title}>

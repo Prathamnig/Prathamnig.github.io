@@ -4,12 +4,12 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
-  background: var(--night-900);
-  color: var(--chalk-100);
+  background: var(--gray-950);
+  color: var(--white);
 }
 
 .dialog::backdrop {
-  background: rgb(14 16 15 / 0.86);
+  background: rgb(5 5 5 / 0.9);
 }
 
 .inner {
@@ -23,7 +23,7 @@
   height: 100%;
   max-height: calc(100svh - 8rem);
   object-fit: contain;
-  background: #0e100f;
+  background: var(--gray-950);
 }
 
 .bar {
@@ -36,11 +36,11 @@
 }
 
 .text {
-  color: var(--chalk-400);
+  color: var(--gray-500);
 }
 
 .text strong {
-  color: var(--chalk-100);
+  color: var(--white);
 }
 
 .count {
@@ -55,14 +55,14 @@
 .buttons button {
   min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1.5px solid var(--chalk-400);
+  border: 1.5px solid var(--gray-500);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--chalk-100);
+  color: var(--white);
   font-weight: 600;
   cursor: pointer;
 }
 
 .buttons button:hover {
-  border-color: var(--chalk-100);
+  border-color: var(--white);
 }

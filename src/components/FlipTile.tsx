@@ -46,7 +46,8 @@ export function FlipTile({ words }: { words: string[] }) {
 
   return (
     <span ref={ref} className={styles.tile} aria-hidden="true">
-      <span className={styles.face}>
+      {/* The hard bottom edge is the tile's thickness, on purpose. */}
+      <span className={styles.face} data-impeccable-ignore="hard-offset-shadow">
         {/* Every word sits in the same cell so the tile is always as wide as the longest. */}
         {words.map((w, i) => (
           <span

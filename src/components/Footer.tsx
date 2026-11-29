@@ -3,7 +3,7 @@ import styles from './Footer.module.css'
 
 export function Footer() {
   return (
-    <footer className={`page ${styles.footer}`}>
+    <footer className={`page layer ${styles.footer}`}>
       <p>
         © {new Date().getFullYear()} {profile.name}
       </p>

@@ -3,7 +3,7 @@ import styles from './Nav.module.css'
 
 export function Nav({ items }: { items: { href: string; label: string }[] }) {
   return (
-    <header className={`page ${styles.bar}`}>
+    <header className={`page layer ${styles.bar}`}>
       <a className={styles.brand} href="#top">
         {profile.name}
       </a>

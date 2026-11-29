@@ -9,9 +9,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-height) + var(--space-4));
-  color-scheme: light;
-  background: var(--paper-200);
+  scroll-padding-top: var(--space-6);
+  color-scheme: dark;
+  background: var(--black);
+  scrollbar-color: var(--gray-700) var(--black);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -24,8 +25,8 @@ body {
   margin: 0;
   min-width: 320px;
   overflow-x: clip;
-  background: var(--paper-200);
-  color: var(--ink-900);
+  background: var(--black);
+  color: var(--white);
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.55;
@@ -70,22 +71,14 @@ button {
 }
 
 ::selection {
-  background: var(--brass-300);
-  color: var(--ink-900);
+  background: var(--white);
+  color: var(--black);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink-900);
+  outline: 2px solid var(--white);
   outline-offset: 3px;
   border-radius: 2px;
-}
-
-.on-dark :focus-visible {
-  outline-color: var(--brass-300);
-}
-
-html {
-  scrollbar-color: var(--ink-500) var(--paper-200);
 }
 
 .visually-hidden {
@@ -106,8 +99,8 @@ html {
   top: -4rem;
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background: var(--ink-900);
-  color: var(--paper-100);
+  background: var(--white);
+  color: var(--black);
   border-radius: var(--radius-sm);
   text-decoration: none;
 }
@@ -121,4 +114,10 @@ html {
   max-width: var(--page-max);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* Page content sits above the fixed 3D scene. */
+.layer {
+  position: relative;
+  z-index: 2;
 }

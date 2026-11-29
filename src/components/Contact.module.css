@@ -21,7 +21,7 @@
 
 .lede {
   max-width: 32ch;
-  color: var(--ink-700);
+  color: var(--gray-300);
   font-size: var(--text-lg);
 }
 
@@ -31,7 +31,7 @@
   justify-self: start;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border: 1.5px solid var(--ink-900);
+  border: 1.5px solid var(--white);
   border-radius: var(--radius-sm);
   font-weight: 600;
 }
@@ -41,12 +41,12 @@
   height: 10px;
   flex: none;
   border-radius: 50%;
-  background: var(--door-sage);
-  box-shadow: 0 0 0 1.5px var(--ink-900);
+  background: var(--white);
+  box-shadow: 0 0 0 1.5px var(--white);
 }
 
 .commission[data-open='false'] .dot {
-  background: var(--door-rust);
+  background: var(--black);
 }
 
 .list {
@@ -54,7 +54,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--paper-300);
+  border-top: 1px solid var(--gray-800);
 }
 
 .row {
@@ -62,7 +62,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--paper-300);
+  border-bottom: 1px solid var(--gray-800);
 }
 
 .link {
@@ -87,9 +87,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--paper-100);
-  color: var(--ink-900);
-  box-shadow: 0 0 0 1.5px var(--ink-900);
+  background: var(--black);
+  color: var(--white);
+  box-shadow: 0 0 0 1.5px var(--silver-500);
   transition:
     background-color 0.15s linear,
     color 0.15s linear;
@@ -112,14 +112,14 @@
 .handle {
   min-width: 0;
   overflow-wrap: anywhere;
-  color: var(--ink-600);
+  color: var(--gray-500);
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
 
 .link:hover .name {
   text-decoration: underline;
-  text-decoration-color: var(--brass-700);
+  text-decoration-color: var(--gray-500);
   text-decoration-thickness: 2px;
 }
 
@@ -133,7 +133,7 @@
 .copy {
   min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1.5px solid var(--ink-900);
+  border: 1.5px solid var(--white);
   border-radius: var(--radius-pill);
   background: transparent;
   font-size: 0.9375rem;
@@ -142,18 +142,18 @@
 }
 
 .copy:hover {
-  background: var(--ink-900);
-  color: var(--paper-100);
+  background: var(--white);
+  color: var(--black);
 }
 
 .copy[data-status='copied'] {
-  background: var(--ink-900);
-  color: var(--paper-100);
+  background: var(--white);
+  color: var(--black);
 }
 
 .copyStatus {
   max-width: 28ch;
-  color: var(--ink-600);
+  color: var(--gray-500);
   font-size: var(--text-sm);
   text-align: right;
 }

@@ -26,33 +26,33 @@
 
 .coil path {
   fill: none;
-  stroke: var(--ink-700);
+  stroke: var(--silver-300);
   stroke-width: 1.7;
   stroke-linecap: round;
 }
 
 .hole {
-  fill: var(--ink-700);
+  fill: var(--black);
 }
 
 .face {
   display: grid;
   padding: 0.24em 0.42em 0.14em;
   border-radius: 0.12em;
-  background: var(--paper-100);
-  color: var(--ink-900);
+  background: var(--white);
+  color: var(--black);
   box-shadow:
-    inset 0 -0.05em 0 var(--paper-300),
-    0 0.06em 0 var(--paper-300),
-    0 0.09em 0 #c4bcae,
-    var(--shadow-tile);
+    inset 0 -0.05em 0 #d4d4d4,
+    0 0.06em 0 #bdbdbd,
+    0 0.09em 0 #8a8a8a,
+    0 0.5em 1em -0.4em rgb(0 0 0 / 0.9);
 }
 
 .word {
   grid-area: 1 / 1;
   white-space: nowrap;
   visibility: hidden;
-  background: var(--paper-100);
+  background: var(--white);
   transform-origin: 50% -0.24em;
 }
 

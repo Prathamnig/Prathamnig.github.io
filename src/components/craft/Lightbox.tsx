@@ -22,7 +22,7 @@ export function Lightbox({ images, start, onClose }: { images: Img[]; start: num
   return (
     <dialog
       ref={ref}
-      className={`on-dark ${styles.dialog}`}
+      className={styles.dialog}
       aria-label={img.title}
       onClose={onClose}
       onKeyDown={(e) => {

@@ -31,31 +31,31 @@
   gap: var(--space-2);
   min-height: 48px;
   padding: 0 var(--space-5) 0 var(--space-4);
-  border: 1.5px solid var(--brass-500);
+  border: 1.5px solid var(--silver-300);
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--chalk-100);
+  color: var(--white);
   font-weight: 600;
   cursor: pointer;
 }
 
 .play:hover {
-  background: rgb(198 160 75 / 0.12);
+  background: rgb(255 255 255 / 0.06);
 }
 
 .play[data-on='true'] {
-  background: var(--brass-500);
-  color: var(--ink-900);
+  background: var(--silver-300);
+  color: var(--black);
 }
 
 .caption {
   padding-left: var(--space-1);
-  color: var(--chalk-400);
+  color: var(--gray-500);
   font-size: var(--text-sm);
 }
 
 .status {
   min-height: 1.5em;
-  color: var(--chalk-400);
+  color: var(--gray-500);
   font-size: var(--text-sm);
 }

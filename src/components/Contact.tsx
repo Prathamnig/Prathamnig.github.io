@@ -7,7 +7,7 @@ import styles from './Contact.module.css'
 export function Contact() {
   const { contact, commissions } = profile
   return (
-    <section id="contact" className={styles.section} aria-labelledby="contact-title">
+    <section id="contact" className={`layer ${styles.section}`} aria-labelledby="contact-title">
       <div className={`page ${styles.grid}`}>
         <div className={styles.intro}>
           <h2 id="contact-title" className={styles.title}>

@@ -1,7 +1,7 @@
 .section {
   padding-block: var(--space-9);
-  background: var(--night-900);
-  color: var(--chalk-100);
+  background: transparent;
+  color: var(--white);
 }
 
 .header {
@@ -16,7 +16,7 @@
 
 .intro {
   max-width: 44ch;
-  color: var(--chalk-400);
+  color: var(--gray-500);
 }
 
 /* Phone: one door per row, door on the left, name beside it. */
@@ -25,11 +25,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--night-700);
+  border-top: 1px solid var(--gray-800);
 }
 
 .item {
-  border-bottom: 1px solid var(--night-700);
+  border-bottom: 1px solid var(--gray-800);
 }
 
 .doorButton,
@@ -68,13 +68,13 @@
 }
 
 .note {
-  color: var(--chalk-400);
+  color: var(--gray-500);
   font-size: var(--text-sm);
 }
 
 .doorButton:hover .name {
   text-decoration: underline;
-  text-decoration-color: var(--brass-500);
+  text-decoration-color: var(--silver-300);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }

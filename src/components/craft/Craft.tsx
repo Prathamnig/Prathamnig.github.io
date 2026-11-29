@@ -13,7 +13,7 @@ export function Craft() {
   const openCraft = crafts.find((c) => c.id === open)
 
   return (
-    <section id="craft" className={`on-dark ${styles.section}`} aria-labelledby="craft-title">
+    <section id="craft" className={`layer ${styles.section}`} aria-labelledby="craft-title">
       <div className="page">
         <div className={styles.header}>
           <h2 id="craft-title" className={styles.title}>

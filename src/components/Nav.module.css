@@ -4,7 +4,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   min-height: var(--nav-height);
-  border-bottom: 1px solid var(--paper-300);
+  border-bottom: 1px solid var(--gray-800);
 }
 
 .brand {
@@ -29,7 +29,7 @@
   align-items: center;
   min-height: 44px;
   padding-inline: var(--space-1);
-  color: var(--ink-700);
+  color: var(--gray-300);
   font-size: 0.9375rem;
   font-weight: 550;
   text-decoration: none;
@@ -37,9 +37,9 @@
 }
 
 .link:hover {
-  color: var(--ink-900);
+  color: var(--white);
   text-decoration: underline;
-  text-decoration-color: var(--brass-700);
+  text-decoration-color: var(--gray-500);
   text-decoration-thickness: 2px;
 }
 

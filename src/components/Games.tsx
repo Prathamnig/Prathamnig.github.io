@@ -29,7 +29,7 @@ export function Games() {
 
   if (games.length === 0) {
     return (
-      <section id="games" className={styles.section} aria-labelledby="games-title">
+      <section id="games" className={`layer ${styles.section}`} aria-labelledby="games-title">
         <div className="page">
           <h2 id="games-title" className={styles.title}>
             Selected games
@@ -46,7 +46,7 @@ export function Games() {
   }
 
   return (
-    <section id="games" className={styles.section} aria-labelledby="games-title">
+    <section id="games" className={`layer ${styles.section}`} aria-labelledby="games-title">
       <div className="page">
         <div className={styles.header}>
           <h2 id="games-title" className={styles.title}>
