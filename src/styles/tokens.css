@@ -1,0 +1,94 @@
+/*
+  Design tokens: every colour, font and spacing value the site uses.
+  Change a value here and it changes everywhere, including the 3D scene
+  (it reads --brass-* and --ink-900 when it starts).
+
+  Colours were sampled from the reference reel, then corrected for the
+  warm cast of the camera that filmed it.
+*/
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  /* Light surfaces (hero, contact) */
+  --paper-200: #e6e1d7; /* page background: warm plaster */
+  --paper-100: #f3efe8; /* raised surface: the flip tile */
+  --paper-300: #d6cfc2; /* hairlines and tile shadow edge */
+
+  /* Ink on light surfaces */
+  --ink-900: #1c1915; /* headings and body */
+  --ink-700: #3f3a33; /* body copy */
+  --ink-600: #5c554b; /* muted copy, passes AA on paper */
+  --ink-500: #776e62; /* large grey display text only */
+
+  /* Dark surfaces (craft, about) */
+  --night-900: #191c1a; /* craft section */
+  --night-800: #222620; /* about section */
+  --night-700: #343a32; /* rules on dark */
+
+  /* Text on dark surfaces */
+  --chalk-100: #ece8df;
+  --chalk-400: #aca697; /* muted, passes AA on night */
+
+  /* Brass: nameplates, rings, nodes, the medallion rim */
+  --brass-300: #e7cd88;
+  --brass-500: #c6a04b;
+  --brass-700: #8c6c2a;
+
+  /* Door paint, one per craft */
+  --door-blue: #2f4c6e;
+  --door-mauve: #5e5662;
+  --door-sage: #7e966f;
+  --door-rust: #a55a2b;
+  --door-oxblood: #6d2f2c;
+
+  /* Type */
+  --font-display: 'Bricolage Grotesque', 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1.125rem; /* 18px */
+  --text-lg: 1.3125rem; /* 21px */
+  --text-xl: 1.5rem; /* 24px */
+  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+  --text-h2: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  /* Also limited by screen height, so a phone held sideways still sees the orbit. */
+  --text-display: clamp(2.5rem, min(1.4rem + 6vw, 0.6rem + 9.5svh), 6rem);
+  --text-numeral: clamp(4rem, 2.6rem + 6vw, 6rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --page-max: 82rem;
+  --nav-height: 3.75rem;
+
+  /* Shape and depth */
+  --radius-sm: 0.375rem;
+  --radius-pill: 999px;
+  --shadow-tile: 0 1px 0 var(--paper-300), 0 10px 18px -8px rgb(28 25 21 / 0.35),
+    0 22px 40px -24px rgb(28 25 21 / 0.4);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
