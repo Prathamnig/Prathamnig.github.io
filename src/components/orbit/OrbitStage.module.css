@@ -1,6 +1,6 @@
 .stage {
-  display: grid;
-  gap: var(--space-4);
+  position: relative;
+  z-index: 2;
   width: 100%;
 }
 
@@ -10,13 +10,6 @@
   max-width: var(--stage-max, 44rem);
   aspect-ratio: 1;
   margin-inline: auto;
-  /* The rings never reach the top 8% or bottom 14% of the square (see
-     orbitMath.ts), so let neighbouring content come closer. 26px keeps room
-     for a node and its focus ring. Pure CSS (margin % is of the column
-     width, which is the square's width) so nothing shifts after load. */
-  --side: min(100%, var(--stage-max, 44rem));
-  margin-top: calc(-1 * max(0px, var(--side) * 0.083 - 26px));
-  margin-bottom: calc(-1 * max(0px, var(--side) * 0.142 - 26px));
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -30,27 +23,14 @@
   cursor: grabbing;
 }
 
-.static,
-.canvas {
+.static {
   position: absolute;
   inset: 0;
-}
-
-.static {
   transition: opacity 0.5s var(--ease-out);
 }
 
 .static[data-hidden='true'] {
   opacity: 0;
-}
-
-.canvas {
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-out);
-}
-
-.canvas[data-ready='true'] {
-  opacity: 1;
 }
 
 .rings {
@@ -60,21 +40,21 @@
 }
 
 .rings path {
-  stroke: var(--brass-700);
+  stroke: var(--silver-500);
   stroke-width: 1.25;
 }
 
 .arch {
   position: absolute;
   border-style: solid;
-  border-color: var(--brass-500);
+  border-color: var(--silver-300);
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
   overflow: hidden;
-  background: var(--ink-900);
+  background: var(--black);
   box-shadow:
-    0 0 0 1px var(--brass-700),
-    0 22px 34px -18px rgb(28 25 21 / 0.55);
+    0 0 0 1px var(--silver-700),
+    0 24px 40px -20px rgb(0 0 0 / 0.9);
 }
 
 .arch img {
@@ -83,12 +63,28 @@
   object-fit: cover;
 }
 
+/* Still version: the links sit inside the square. */
 .nodes {
   position: absolute;
   inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  pointer-events: none;
+}
+
+/* 3D version: a fixed layer over the whole window, following the camera. */
+.nodesLive {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.nodesLive[data-faded='true'] .node {
   pointer-events: none;
 }
 
@@ -101,11 +97,12 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  color: var(--ink-900);
+  color: var(--white);
   text-decoration: none;
   pointer-events: auto;
   transition: opacity 0.18s linear;
   -webkit-tap-highlight-color: transparent;
+  will-change: transform;
 }
 
 .node[data-hidden='true'] {
@@ -113,19 +110,19 @@
   pointer-events: none;
 }
 
+/* Black disc, white icon, white edge: readable over the giant white name
+   and over the black page alike. */
 .disc {
   width: 36px;
   height: 36px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--brass-500);
-  color: var(--ink-900);
+  background: var(--black);
+  color: var(--white);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    inset 0 -2px 0 rgb(28 25 21 / 0.2),
-    0 0 0 1.5px var(--ink-900),
-    0 7px 12px -6px rgb(28 25 21 / 0.55);
+    0 0 0 1.5px var(--silver-300),
+    0 8px 16px -6px rgb(0 0 0 / 0.8);
   transform: scale(var(--depth, 1));
   transition:
     background-color 0.15s linear,
@@ -133,7 +130,10 @@
 }
 
 .node[data-back='true'] .disc {
-  background: var(--brass-700);
+  color: var(--gray-300);
+  box-shadow:
+    0 0 0 1.5px var(--silver-700),
+    0 8px 16px -6px rgb(0 0 0 / 0.8);
 }
 
 .node:hover .disc,
@@ -141,6 +141,9 @@
 .node[data-active='true'] .disc {
   background: var(--platform);
   color: var(--on-platform);
+  box-shadow:
+    0 0 0 1.5px var(--white),
+    0 8px 16px -6px rgb(0 0 0 / 0.8);
 }
 
 /* Hidden labels take no space, so they can never widen the page. */
@@ -150,8 +153,8 @@
   gap: 1px;
   padding: 0.4rem 0.65rem;
   border-radius: var(--radius-sm);
-  background: var(--ink-900);
-  color: var(--paper-100);
+  background: var(--white);
+  color: var(--black);
   font-size: var(--text-sm);
   line-height: 1.25;
   white-space: nowrap;
@@ -163,7 +166,7 @@
 }
 
 .labelHandle {
-  color: var(--chalk-400);
+  color: #4a4a4a;
   font-size: 0.8125rem;
 }
 
@@ -199,63 +202,4 @@
 .node:focus-visible .label,
 .node[data-active='true'] .label {
   display: grid;
-}
-
-/* Sits above the canvas: the square's negative bottom margin tucks the
-   controls into its empty lower strip, where no ring or node ever goes. */
-.controls {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-5);
-  width: 100%;
-  max-width: var(--stage-max, 44rem);
-  margin-inline: auto;
-}
-
-.hint {
-  max-width: 36ch;
-  color: var(--ink-600);
-  font-size: var(--text-sm);
-  line-height: 1.45;
-}
-
-.hintTouch {
-  display: none;
-}
-
-@media (hover: none), (pointer: coarse) {
-  .hintPointer {
-    display: none;
-  }
-
-  .hintTouch {
-    display: inline;
-  }
-}
-
-.pause {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border: 1.5px solid var(--ink-900);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--ink-900);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background-color 0.15s linear,
-    color 0.15s linear;
-}
-
-.pause:hover {
-  background: var(--ink-900);
-  color: var(--paper-100);
 }

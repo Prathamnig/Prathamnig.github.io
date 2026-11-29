@@ -1,59 +1,83 @@
-/* Phone and tablet portrait: name first, then the orbit, then the rest. */
+/* No z-index here on purpose: the giant name must stay below the 3D layer,
+   while the stage and the bottom bar lift themselves above it. */
 .hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--nav-height));
+  padding-bottom: var(--space-6);
+  --stage-max: max(328px, min(40rem, calc(100svh - 19rem)));
+  /* The stage's real size, so the name and the text can be placed against it. */
+  --s: min(100vw - 2 * var(--gutter), var(--stage-max));
+}
+
+.centre {
+  position: relative;
+  flex: 1;
   display: grid;
-  grid-template-areas:
-    'head'
-    'stage'
-    'body';
-  row-gap: var(--space-6);
-  padding-block: var(--space-5) var(--space-8);
+  place-items: center;
+  padding: var(--space-3) var(--gutter) 0;
 }
 
-.head {
-  grid-area: head;
-}
-
-.stage {
-  grid-area: stage;
-  --stage-max: 36rem;
-}
-
-.body {
-  grid-area: body;
-  display: grid;
-  gap: var(--space-5);
-  max-width: 40rem;
-}
-
-.title {
-  font-size: var(--text-display);
+/* The giant name stands just above the medallion, which rises in front of
+   its lower edge (the medallion's top sits 19% of the stage above centre).
+   The still version's arch overlaps it the same way. */
+.giant {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 0.19 * var(--s));
+  z-index: 0;
+  translate: -50% -76%;
+  margin: 0;
+  color: var(--white);
+  font-size: var(--text-giant);
   font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  text-wrap: initial;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
 }
 
-.greeting {
-  display: block;
-}
-
-.lead {
-  display: block;
-  margin-top: 0.06em;
-  color: var(--ink-500);
-}
-
-.tileWrap {
-  display: block;
-  font-size: 0.78em;
-  letter-spacing: -0.025em;
+/* Tucks up into the stage's empty lower strip: the rings never reach the
+   bottom 14% of the square, so nothing here can sit on a link. */
+.bottom {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: var(--space-6);
+  margin-top: calc(-1 * max(0px, 0.13 * var(--s) - 34px));
 }
 
 .intro {
-  max-width: 38ch;
-  color: var(--ink-700);
-  font-size: var(--text-lg);
-  line-height: 1.5;
+  display: grid;
+  gap: var(--space-4);
+  max-width: 36rem;
+}
+
+.role {
+  color: var(--gray-300);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.lead {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.leadWords {
+  color: var(--gray-500);
+}
+
+.text {
+  max-width: 40ch;
+  color: var(--gray-300);
+  font-size: var(--text-base);
+  line-height: 1.55;
 }
 
 .actions {
@@ -61,6 +85,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-2);
 }
 
 .primary {
@@ -69,15 +94,15 @@
   min-height: 48px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
-  background: var(--ink-900);
-  color: var(--paper-100);
+  background: var(--white);
+  color: var(--black);
   font-weight: 650;
   text-decoration: none;
   transition: background-color 0.15s linear;
 }
 
 .primary:hover {
-  background: var(--ink-700);
+  background: var(--silver-300);
 }
 
 .secondary {
@@ -85,45 +110,125 @@
   align-items: center;
   min-height: 44px;
   font-weight: 600;
-  text-decoration-color: var(--brass-700);
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--gray-500);
+  text-decoration-thickness: 1.5px;
 }
 
 .secondary:hover {
-  text-decoration-color: var(--ink-900);
+  text-decoration-color: var(--white);
 }
 
-/* Wide screens, and phones held sideways: text left, orbit right. */
-@media (min-width: 960px), (min-width: 740px) and (orientation: landscape) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'head stage'
-      'body stage';
-    grid-template-rows: auto auto;
-    align-content: center;
-    column-gap: clamp(var(--space-5), 4vw, var(--space-8));
-    row-gap: var(--space-6);
-    min-height: calc(100svh - var(--nav-height));
-    padding-block: var(--space-6) var(--space-7);
+.controls {
+  display: grid;
+  align-content: end;
+  gap: var(--space-3);
+}
+
+.hint {
+  max-width: 32ch;
+  color: var(--gray-500);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.hintTouch {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .hintPointer {
+    display: none;
   }
 
-  .head {
-    align-self: end;
-  }
-
-  .body {
-    align-self: start;
-  }
-
-  .stage {
-    align-self: center;
-    --stage-max: max(328px, min(44rem, calc(100svh - var(--nav-height) - 5rem)));
+  .hintTouch {
+    display: inline;
   }
 }
 
-@media (min-width: 1200px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+.controlRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.pause {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--gray-700);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s linear;
+}
+
+.pause:hover {
+  border-color: var(--white);
+}
+
+.scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--gray-300);
+  font-size: var(--text-sm);
+}
+
+.scrollLine {
+  width: 1px;
+  height: 28px;
+  background: var(--gray-500);
+}
+
+/* Wide screens: intro bottom-left, controls bottom-right. */
+@media (min-width: 900px) {
+  .bottom {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  /* The intro spreads into two short columns so the first screen fits. */
+  .intro {
+    grid-template-columns: auto minmax(0, 30rem);
+    column-gap: var(--space-7);
+    row-gap: var(--space-3);
+    align-items: end;
+    max-width: none;
+  }
+
+  .role {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lead {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .text {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .actions {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+  }
+
+  .controls {
+    justify-items: end;
+    text-align: right;
+  }
+
+  .controlRow {
+    justify-content: flex-end;
   }
 }

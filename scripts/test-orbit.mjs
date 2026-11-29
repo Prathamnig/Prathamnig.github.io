@@ -7,7 +7,7 @@
 
 import { links } from '../src/content/links.ts'
 import { NODE, insideMedallion, nodePosition, project } from '../src/components/orbit/orbitMath.ts'
-import { allVisiblePhase, placeNodes } from '../src/components/orbit/orbitLayout.ts'
+import { allVisiblePhase, placeNodes, squareFrame } from '../src/components/orbit/orbitLayout.ts'
 
 const nodes = links.map((l) => ({ ring: l.ring, startAngle: l.startAngle }))
 // 328px is the stage on a 360px-wide phone; 720px is the largest desktop stage.
@@ -17,7 +17,7 @@ const problems = []
 for (const size of sizes) {
   let minGap = Infinity
   for (let phase = 0; phase < 360; phase += 0.5) {
-    const placed = placeNodes(nodes, phase, size)
+    const placed = placeNodes(nodes, phase, squareFrame(size))
     const visible = []
     placed.forEach((p, i) => {
       if (p.hidden) return
@@ -42,7 +42,7 @@ for (const size of sizes) {
     }
   }
   const rest = allVisiblePhase(nodes, size, 0)
-  const restHidden = placeNodes(nodes, rest, size).filter((p) => p.hidden).length
+  const restHidden = placeNodes(nodes, rest, squareFrame(size)).filter((p) => p.hidden).length
   if (restHidden) problems.push(`${size}px: ${restHidden} link(s) hidden at the resting position`)
   console.log(`${size}px stage: closest two visible links ${minGap.toFixed(0)}px apart (need ${NODE.minGap}), resting at ${rest} deg`)
 }

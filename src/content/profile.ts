@@ -14,8 +14,12 @@ export const profile = {
     'Roblox developer for 4+ years. I make games, game UI, VFX and SFX, edit video and build websites.',
 
   hero: {
-    // First line of the big headline.
+    // The giant word behind the medallion. Short words fit best.
+    giant: 'Pratham',
+    // Used in the share picture and for screen readers.
     greeting: "Hi, I'm Pratham.",
+    // Small line above the flip tile.
+    role: 'Roblox developer',
     // Grey words before the flip tile.
     lead: 'I make',
     // Words on the flip tile, shown one after another. The first one shows
@@ -32,6 +36,8 @@ export const profile = {
     orbitHintPointer: 'Drag to spin the rings. Point at a link to see where it goes.',
     orbitHintStill: 'Point at a link to see where it goes.',
     orbitHintTouch: 'Tap a link once to see where it goes, tap again to open it.',
+    // Bottom-right of the first screen, next to the pause button.
+    scrollHint: 'Scroll to drop in',
   },
 
   craft: {

@@ -69,8 +69,10 @@ export function project(p: Vec3, size: number) {
   }
 }
 
+export type Rect = { left: number; top: number; right: number; bottom: number }
+
 /** Screen rectangle covered by the medallion in a square view of `size` px. */
-export function medallionRect(size: number, pad = 0) {
+export function medallionRect(size: number, pad = 0): Rect {
   const hw = MEDALLION.width / 2
   const hh = MEDALLION.height / 2
   const z = MEDALLION.depth / 2
@@ -79,16 +81,19 @@ export function medallionRect(size: number, pad = 0) {
   return { left: tl.x - pad, top: tl.y - pad, right: br.x + pad, bottom: br.y + pad }
 }
 
-/** True when a screen point falls on the medallion's arched outline (with padding). */
-export function insideMedallion(px: number, py: number, size: number, pad = 0) {
-  const r = medallionRect(size, pad)
+/** True when a screen point falls on an arch-shaped outline (with padding). */
+export function insideArch(px: number, py: number, rect: Rect, pad = 0) {
+  const r = { left: rect.left - pad, top: rect.top - pad, right: rect.right + pad, bottom: rect.bottom + pad }
   if (px < r.left || px > r.right || py < r.top || py > r.bottom) return false
   // The top is a semicircle: check the corners against it.
   const cx = (r.left + r.right) / 2
   const radius = (r.right - r.left) / 2
   const archCenterY = r.top + radius
-  if (py < archCenterY) {
-    return Math.hypot(px - cx, py - archCenterY) <= radius
-  }
+  if (py < archCenterY) return Math.hypot(px - cx, py - archCenterY) <= radius
   return true
+}
+
+/** True when a screen point falls on the medallion in a square view of `size` px. */
+export function insideMedallion(px: number, py: number, size: number, pad = 0) {
+  return insideArch(px, py, medallionRect(size), pad)
 }

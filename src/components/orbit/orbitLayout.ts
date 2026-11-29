@@ -1,7 +1,17 @@
-// The .ts extension lets Node run this file directly in the layout test.
-import { NODE, insideMedallion, nodePosition, project } from './orbitMath.ts'
+// The .ts extensions let Node run this file directly in the layout test.
+import { NODE, insideArch, medallionRect, nodePosition, project, type Rect, type Vec3 } from './orbitMath.ts'
 
 export type OrbitNode = { ring: number; startAngle: number }
+
+/** How the orbit maps onto the screen right now: a projection, where the
+ * medallion is, and how far labels may reach before leaving the screen.
+ * The still version uses a square view; the 3D scene uses its real camera. */
+export type Frame = {
+  project: (p: Vec3) => { x: number; y: number; scale: number }
+  medallion: Rect
+  center: { x: number; y: number }
+  bounds: { minX: number; maxX: number }
+}
 
 export type NodePlacement = {
   x: number
@@ -11,28 +21,40 @@ export type NodePlacement = {
   hidden: boolean
 }
 
-/** Where every node sits for a given orbit phase in a square view of `size` px. */
-export function placeNodes(nodes: OrbitNode[], phase: number, size: number): NodePlacement[] {
+/** The still version's frame: a square view of `size` px. */
+export function squareFrame(size: number, room = { left: 0, right: 0 }): Frame {
+  return {
+    project: (p) => project(p, size),
+    medallion: medallionRect(size),
+    center: { x: size / 2, y: size / 2 },
+    bounds: { minX: -room.left, maxX: size + room.right },
+  }
+}
+
+/** Where every node sits for a given orbit phase. */
+export function placeNodes(nodes: OrbitNode[], phase: number, frame: Frame): NodePlacement[] {
   return nodes.map((n) => {
     const p = nodePosition(n.ring, n.startAngle + phase)
-    const s = project(p, size)
+    const s = frame.project(p)
     // Behind the medallion and over its outline: hidden, and not clickable.
-    const hidden = p.z < 0 && insideMedallion(s.x, s.y, size, NODE.hidePad)
+    const hidden = p.z < 0 && insideArch(s.x, s.y, frame.medallion, NODE.hidePad)
     return { x: s.x, y: s.y, z: p.z, scale: s.scale, hidden }
   })
 }
 
-/** Phase that puts node `index` at the front of its ring, where it is always visible. */
+/** Phase that puts a node at the front of its ring, where it is always visible. */
 export function frontPhase(node: OrbitNode): number {
   return 90 - node.startAngle
 }
 
-/** First phase (searching from `from`) where every node is visible. Used for the
- * resting layout, so the static version and the first 3D frame show all links. */
+/** First phase (searching from `from`) where every node is visible in a
+ * square view. Used for the resting layout, so the still version and the
+ * first 3D frame show all links. */
 export function allVisiblePhase(nodes: OrbitNode[], size: number, from = 0): number {
+  const frame = squareFrame(size)
   for (let i = 0; i < 360; i++) {
     const phase = from + i
-    if (placeNodes(nodes, phase, size).every((p) => !p.hidden)) return phase
+    if (placeNodes(nodes, phase, frame).every((p) => !p.hidden)) return phase
   }
   return from
 }
@@ -42,16 +64,12 @@ export function angleDelta(a: number, b: number): number {
   return ((((b - a) % 360) + 540) % 360) - 180
 }
 
-/** Free space beside the square stage, so labels can stay on screen. */
-export type Room = { left: number; right: number }
-
 /** Writes placements straight to the link elements (no React re-render). */
 export function applyPlacements(
   els: (HTMLElement | null)[],
   placements: NodePlacement[],
-  size: number,
   active: number,
-  room: Room = { left: 0, right: 0 },
+  frame: Frame,
 ) {
   placements.forEach((p, i) => {
     const el = els[i]
@@ -64,7 +82,7 @@ export function applyPlacements(
     el.dataset.back = p.z < 0 ? 'true' : 'false'
     // Labels open away from the medallion so they cover as little of the photo
     // as possible, and never past the edge of the screen.
-    const [side, align] = labelSide(p, size, room)
+    const [side, align] = labelSide(p, frame)
     el.dataset.side = side
     el.dataset.align = align
   })
@@ -72,14 +90,14 @@ export function applyPlacements(
 
 const LABEL_WIDTH = 180 // widest label ("YouTube @prathamanand4362") plus a margin
 
-function labelSide(p: NodePlacement, size: number, room: Room): [string, string] {
+function labelSide(p: NodePlacement, frame: Frame): [string, string] {
   const half = NODE.size / 2
-  const spaceRight = size - p.x - half + room.right
-  const spaceLeft = p.x - half + room.left
-  const onRight = p.x >= size / 2
+  const spaceRight = frame.bounds.maxX - p.x - half
+  const spaceLeft = p.x - half - frame.bounds.minX
+  const onRight = p.x >= frame.center.x
   if (onRight && spaceRight >= LABEL_WIDTH) return ['right', 'center']
   if (!onRight && spaceLeft >= LABEL_WIDTH) return ['left', 'center']
   // Above or below, lined up with the node's outer edge so it stays on screen.
-  const vertical = p.y < size / 2 ? 'top' : 'bottom'
+  const vertical = p.y < frame.center.y ? 'top' : 'bottom'
   return [vertical, onRight ? 'end' : 'start']
 }

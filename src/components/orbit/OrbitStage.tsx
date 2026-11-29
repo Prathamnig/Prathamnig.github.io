@@ -7,19 +7,23 @@ import { asset } from '../../lib/media'
 import { useMotion } from '../../lib/motion'
 import { BrandIcon, inkFor } from '../BrandIcon'
 import { MEDALLION, RINGS, medallionRect, nodePosition, project } from './orbitMath'
-import { allVisiblePhase, applyPlacements, frontPhase, placeNodes } from './orbitLayout'
-import type { OrbitState } from './OrbitScene'
+import { allVisiblePhase, applyPlacements, frontPhase, placeNodes, squareFrame } from './orbitLayout'
+import type { OrbitState } from './World'
 import styles from './OrbitStage.module.css'
 
-const OrbitScene = lazy(() => import('./OrbitScene'))
+const World = lazy(() => import('./World'))
 
 type GL = 'checking' | 'ok' | 'none' | 'lost'
 
 const nodes = links.map((l) => ({ ring: l.ring, startAngle: l.startAngle }))
 
-export function OrbitStage() {
-  const { paused, setPaused } = useMotion()
+/** The medallion, its rings and the seven links. Draws a designed still
+ * version first, then hands over to the full-screen 3D world when the device
+ * has a real graphics chip. */
+export function OrbitStage({ onLiveChange }: { onLiveChange?: (live: boolean) => void }) {
+  const { paused, reduced } = useMotion()
   const squareRef = useRef<HTMLDivElement>(null)
+  const nodeLayer = useRef<HTMLUListElement>(null)
   const nodeEls = useRef<(HTMLElement | null)[]>([])
   const [size, setSize] = useState(0)
   const [gl, setGl] = useState<GL>('checking')
@@ -27,11 +31,11 @@ export function OrbitStage() {
   const [ready3d, setReady3d] = useState(false)
   const [active, setActive] = useState(-1)
   const [armed, setArmed] = useState(-1)
-  const [onScreen, setOnScreen] = useState(true)
   const [tabVisible, setTabVisible] = useState(true)
   const lastPointer = useRef('mouse')
   const pointerDownAt = useRef(-Infinity)
   const drag = useRef<{ x: number; id: number } | null>(null)
+  const room = useRef({ left: 0, right: 0 })
 
   const state = useRef<OrbitState>({
     phase: 0,
@@ -41,37 +45,41 @@ export function OrbitStage() {
     dragging: false,
     pointer: { x: 0, y: 0 },
     tiltEnabled: false,
-    size: 0,
-    room: { left: 0, right: 0 },
+    stage: { cx: 0, cy: 0, size: 0 },
     wake: () => {},
   })
 
   const restPhase = useMemo(() => (size ? allVisiblePhase(nodes, size, 0) : 0), [size])
 
-  // Measure the square stage.
+  // Measure the stage: its size, and where its centre sits on the page.
   useLayoutEffect(() => {
     const el = squareRef.current
     if (!el) return
-    const measureRoom = () => {
+    const measure = () => {
       const r = el.getBoundingClientRect()
-      state.current.room = { left: r.left, right: document.documentElement.clientWidth - r.right }
+      room.current = { left: r.left, right: document.documentElement.clientWidth - r.right }
+      state.current.stage = {
+        cx: r.left + window.scrollX + r.width / 2,
+        cy: r.top + window.scrollY + r.height / 2,
+        size: r.width,
+      }
+      state.current.wake()
     }
     const ro = new ResizeObserver(([entry]) => {
-      const next = Math.round(entry.contentRect.width)
-      measureRoom()
-      // Update the render loop's copy right away so it never draws with a stale size.
-      state.current.size = next
-      setSize(next)
+      measure()
+      setSize(Math.round(entry.contentRect.width))
     })
     ro.observe(el)
-    window.addEventListener('resize', measureRoom)
+    window.addEventListener('resize', measure)
+    // Text above the stage can change height when the fonts arrive.
+    document.fonts?.ready.then(measure)
     return () => {
       ro.disconnect()
-      window.removeEventListener('resize', measureRoom)
+      window.removeEventListener('resize', measure)
     }
   }, [])
 
-  // Start the 3D scene once the page has painted its text, and only on a
+  // Start the 3D world once the page has painted its text, and only on a
   // real graphics chip (checked off the main thread).
   useEffect(() => {
     let cancelled = false
@@ -80,7 +88,6 @@ export function OrbitStage() {
       if (cancelled) return
       setGl(ok ? 'ok' : 'none')
       if (!ok) return
-      // A short pause, then wait for an idle moment (or at most 1.2 s).
       timer = window.setTimeout(() => {
         const start = () => !cancelled && setLoad3d(true)
         if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(start, { timeout: 1200 })
@@ -93,66 +100,59 @@ export function OrbitStage() {
     }
   }, [])
 
-  // Pause rendering when the stage is off screen or the tab is hidden.
+  // Stop drawing while the tab is hidden.
   useEffect(() => {
-    const el = squareRef.current
-    if (!el) return
-    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting), { rootMargin: '80px' })
-    io.observe(el)
     const onVis = () => setTabVisible(document.visibilityState === 'visible')
     document.addEventListener('visibilitychange', onVis)
-    return () => {
-      io.disconnect()
-      document.removeEventListener('visibilitychange', onVis)
-    }
+    return () => document.removeEventListener('visibilitychange', onVis)
   }, [])
 
   const show3d = gl === 'ok' && load3d
   const live = show3d && ready3d
 
+  useEffect(() => {
+    onLiveChange?.(live)
+  }, [live, onLiveChange])
+
   // Keep the shared state in step with React state (before paint, so the
   // render loop never sees an old value).
   useLayoutEffect(() => {
     const s = state.current
-    s.size = size
     s.active = active >= 0 ? active : armed
     s.autoRotate = !paused
     s.tiltEnabled = !paused && window.matchMedia('(hover: hover) and (pointer: fine)').matches
     s.wake()
-  }, [size, active, armed, paused])
+  }, [active, armed, paused])
 
-  // Without a running 3D scene, place the nodes once at the resting phase.
+  // Without the 3D world, place the links once at the resting phase.
   useLayoutEffect(() => {
-    if (!size) return
-    if (!live) state.current.phase = restPhase
-    applyPlacements(
-      nodeEls.current,
-      placeNodes(nodes, state.current.phase, size),
-      size,
-      active >= 0 ? active : armed,
-      state.current.room,
-    )
+    if (!size || live) return
+    state.current.phase = restPhase
+    const frame = squareFrame(size, room.current)
+    applyPlacements(nodeEls.current, placeNodes(nodes, restPhase, frame), active >= 0 ? active : armed, frame)
+    const layer = nodeLayer.current
+    if (layer) {
+      layer.style.opacity = ''
+      layer.dataset.faded = 'false'
+    }
   }, [size, live, restPhase, active, armed])
 
-  // Tilt toward the mouse.
+  // Tilt toward the mouse while the hero is on screen.
   useEffect(() => {
     if (!live) return
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
-      const el = squareRef.current
-      if (!el) return
-      const r = el.getBoundingClientRect()
-      const x = ((e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2))
-      const y = ((e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2))
-      state.current.pointer.x = Math.max(-1, Math.min(1, x))
-      state.current.pointer.y = Math.max(-1, Math.min(1, y))
-      if (state.current.tiltEnabled) state.current.wake()
+      const s = state.current
+      const cy = s.stage.cy - window.scrollY
+      s.pointer.x = Math.max(-1, Math.min(1, (e.clientX - s.stage.cx) / (window.innerWidth / 2)))
+      s.pointer.y = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight / 2)))
+      if (s.tiltEnabled && window.scrollY < window.innerHeight) s.wake()
     }
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
   }, [live])
 
-  // A tap anywhere else disarms a node that was tapped once.
+  // A tap anywhere else disarms a link that was tapped once.
   useEffect(() => {
     if (armed < 0) return
     const onDown = (e: PointerEvent) => {
@@ -166,7 +166,7 @@ export function OrbitStage() {
   const bringToFront = useCallback(
     (i: number) => {
       if (!size) return
-      const p = placeNodes(nodes, state.current.phase, size)[i]
+      const p = placeNodes(nodes, state.current.phase, squareFrame(size))[i]
       if (p.hidden || p.z < -0.6) {
         state.current.targetPhase = frontPhase(nodes[i])
         state.current.wake()
@@ -210,27 +210,13 @@ export function OrbitStage() {
       >
         {size > 0 && <StaticArt size={size} hidden={live} />}
 
-        {show3d && size > 0 && (
-          <div className={styles.canvas} data-ready={ready3d ? 'true' : 'false'}>
-            <Suspense fallback={null}>
-              <OrbitScene
-                nodes={nodes}
-                nodeEls={nodeEls}
-                state={state}
-                photoUrl={asset(profile.photo.src)}
-                running={onScreen && tabVisible}
-                size={size}
-                onReady={() => setReady3d(true)}
-                onContextLost={() => {
-                  setReady3d(false)
-                  setGl('lost')
-                }}
-              />
-            </Suspense>
-          </div>
-        )}
-
-        <ul className={styles.nodes} aria-label="My accounts">
+        {/* Inside the square for the still version; a fixed full-screen layer
+            that follows the 3D camera once the world is running. */}
+        <ul
+          ref={nodeLayer}
+          className={live ? styles.nodesLive : styles.nodes}
+          aria-label="My accounts"
+        >
           {links.map((l, i) => {
             const isActive = active === i || armed === i
             return (
@@ -259,9 +245,13 @@ export function OrbitStage() {
                   }}
                   onFocus={() => {
                     setActive(i)
-                    // Keyboard focus swings a hidden link round to the front. A tap or
-                    // click never moves the orbit, so the link stays under the finger.
-                    if (performance.now() - pointerDownAt.current > 600) bringToFront(i)
+                    // Keyboard focus: bring the hero back into view, and swing a hidden
+                    // link round to the front. A tap or click never moves the orbit, so
+                    // the link stays under the finger.
+                    if (performance.now() - pointerDownAt.current > 600) {
+                      if (live && window.scrollY > 8) window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+                      bringToFront(i)
+                    }
                   }}
                   onBlur={() => setActive((a) => (a === i ? -1 : a))}
                   onClick={(e) => {
@@ -288,39 +278,30 @@ export function OrbitStage() {
         </ul>
       </div>
 
-      <div className={styles.controls}>
-        <p className={styles.hint}>
-          <span className={styles.hintPointer}>
-            {live ? profile.hero.orbitHintPointer : profile.hero.orbitHintStill}
-          </span>
-          <span className={styles.hintTouch}>{profile.hero.orbitHintTouch}</span>
-        </p>
-        <button type="button" className={styles.pause} onClick={() => setPaused(!paused)}>
-          <PauseGlyph paused={paused} />
-          {paused ? 'Play motion' : 'Pause motion'}
-        </button>
-      </div>
+      {show3d && (
+        <Suspense fallback={null}>
+          <World
+            nodes={nodes}
+            nodeEls={nodeEls}
+            nodeLayer={nodeLayer}
+            state={state}
+            photoUrl={asset(profile.photo.src)}
+            running={tabVisible}
+            reduced={reduced}
+            onReady={() => setReady3d(true)}
+            onContextLost={() => {
+              setReady3d(false)
+              setGl('lost')
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }
 
-function PauseGlyph({ paused }: { paused: boolean }) {
-  return (
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
-      {paused ? (
-        <path d="M4.5 2.8v10.4L13 8z" fill="currentColor" />
-      ) : (
-        <>
-          <rect x="3.5" y="2.8" width="3" height="10.4" rx="0.6" fill="currentColor" />
-          <rect x="9.5" y="2.8" width="3" height="10.4" rx="0.6" fill="currentColor" />
-        </>
-      )}
-    </svg>
-  )
-}
-
 /** The designed still version: drawn rings and the arched photo. Shown before
- * the 3D scene is ready, and instead of it when WebGL is missing or lost. */
+ * the 3D world is ready, and instead of it when WebGL is missing or lost. */
 function StaticArt({ size, hidden }: { size: number; hidden: boolean }) {
   const rect = medallionRect(size)
   const w = rect.right - rect.left
@@ -343,7 +324,6 @@ function StaticArt({ size, hidden }: { size: number; hidden: boolean }) {
   return (
     <div className={styles.static} data-hidden={hidden ? 'true' : 'false'}>
       <svg className={styles.rings} viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden="true">
-
         {ringPaths.map((d, i) => (
           <path key={i} d={d} fill="none" />
         ))}
