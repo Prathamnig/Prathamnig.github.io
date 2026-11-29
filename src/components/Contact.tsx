@@ -10,6 +10,10 @@ export function Contact() {
     <section id="contact" className={`layer ${styles.section}`} aria-labelledby="contact-title">
       <div className={`page ${styles.grid}`}>
         <div className={styles.intro}>
+          <p className={styles.eyebrow}>
+            <span className={styles.eyebrowDot} aria-hidden="true" />
+            Connect
+          </p>
           <h2 id="contact-title" className={styles.title}>
             {contact.heading}
           </h2>
@@ -37,6 +41,7 @@ export function Contact() {
                   <span className={styles.name}>{l.name}</span>
                   <span className={styles.handle}>{l.handle}</span>
                 </span>
+                <span className={styles.arrow} aria-hidden="true">↗</span>
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
               {l.name === 'Discord' && <CopyButton value={l.handle} what="Discord ID" />}

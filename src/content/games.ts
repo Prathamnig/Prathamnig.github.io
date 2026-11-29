@@ -1,41 +1,47 @@
 // Your games. The "Selected games" section stays hidden on the live site
 // until this list has at least one game in it.
 //
-// To add a game:
-//   1. Copy the example below, remove the // in front of each line and fill it in.
-//   2. Run `npm run games:thumbs` to download its thumbnail into public/games/.
-//   3. Run `npm run check` to make sure nothing is missing.
-//
-// name: the game's name as players know it
-// placeId: the number in the game's link, roblox.com/games/<placeId>/...
-// role: what you did on it, in your own words
-// did: short tags used by the filter buttons (only shown once you have 4+ games)
-// genre: optional, for example 'Hangout' or 'Fighting'
-// thumbnail: file in public/games/, filled in by `npm run games:thumbs`
-// thumbnailAlt: describe the thumbnail for screen readers
-// ownedByMe: true if your own account or group publishes it. If not, make
-//            sure the owner is fine with you using the thumbnail.
+// Everything about a game's numbers (studio, genre, visits, favourites,
+// likes, server size, dates) is fetched from Roblox when the site builds, so
+// you only write what Roblox can't know: the name you want shown and what
+// you did on it.
 
 export type Game = {
   name: string
   placeId: number
-  role: string
-  did: string[]
-  genre?: string
+  role?: string
+  did?: string[]
   thumbnail: string
   thumbnailAlt: string
   ownedByMe: boolean
 }
 
 export const games: Game[] = [
-  // {
-  //   name: 'Game name',
-  //   placeId: 1234567890,
-  //   role: 'Made the UI and the sound effects.',
-  //   did: ['UI', 'SFX'],
-  //   genre: 'Hangout',
-  //   thumbnail: 'games/1234567890.webp',
-  //   thumbnailAlt: 'Players dancing on a neon stage.',
-  //   ownedByMe: true,
-  // },
+  {
+    name: 'Guess Indian Songs',
+    placeId: 109080781775824,
+    role: 'Lead UI Designer & Game Developer — built the entire game interface, designed interactive UI elements, and implemented core gameplay mechanics.',
+    did: ['UI', 'Game Design', 'Scripting'],
+    thumbnail: 'games/109080781775824.webp',
+    thumbnailAlt: 'A vibrant music quiz game with Bollywood song guessing.',
+    ownedByMe: false,
+  },
+  {
+    name: 'Garba Nights: Indian Karaoke RP',
+    placeId: 80968788477163,
+    role: 'UI/UX Designer & VFX Artist — designed the full user interface, created particle effects for the stage and dance floor, and produced promotional materials.',
+    did: ['UI', 'VFX', 'Game Design'],
+    thumbnail: 'games/80968788477163.webp',
+    thumbnailAlt: 'A colorful Garba dance and karaoke roleplay game.',
+    ownedByMe: false,
+  },
+  {
+    name: 'Chatpate Vibes: Indian Karaoke',
+    placeId: 80079030804356,
+    role: 'Game Designer & UI Developer — created the game concept, designed all menus and HUD elements, and handled SFX integration.',
+    did: ['UI', 'Game Design', 'SFX'],
+    thumbnail: 'games/80079030804356.webp',
+    thumbnailAlt: 'An Indian karaoke party game with chat features.',
+    ownedByMe: false,
+  },
 ]

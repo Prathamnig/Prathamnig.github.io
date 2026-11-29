@@ -110,51 +110,65 @@
   pointer-events: none;
 }
 
-/* Black disc, white icon, white edge: readable over the giant white name
-   and over the black page alike. */
+/* Frosted Apple Liquid Glass orbs orbiting the black hole. */
 .disc {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--black);
+  background: rgb(16 14 12 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
   color: var(--white);
   box-shadow:
-    0 0 0 1.5px var(--silver-300),
-    0 8px 16px -6px rgb(0 0 0 / 0.8);
+    inset 0 1px 0 rgb(255 255 255 / 0.26),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3),
+    0 10px 28px -6px rgb(0 0 0 / 0.8);
   transform: scale(var(--depth, 1));
   transition:
-    background-color 0.15s linear,
-    color 0.15s linear;
+    background-color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out),
+    color 0.22s var(--ease-out),
+    box-shadow 0.22s var(--ease-out),
+    transform 0.22s var(--ease-out);
 }
 
 .node[data-back='true'] .disc {
   color: var(--gray-300);
-  box-shadow:
-    0 0 0 1.5px var(--silver-700),
-    0 8px 16px -6px rgb(0 0 0 / 0.8);
+  background: rgb(20 18 16 / 0.42);
+  border-color: rgb(255 255 255 / 0.1);
 }
 
 .node:hover .disc,
 .node:focus-visible .disc,
 .node[data-active='true'] .disc {
   background: var(--platform);
+  border-color: rgb(255 255 255 / 0.6);
   color: var(--on-platform);
   box-shadow:
-    0 0 0 1.5px var(--white),
-    0 8px 16px -6px rgb(0 0 0 / 0.8);
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    0 0 24px -2px var(--platform),
+    0 10px 26px -6px rgb(0 0 0 / 0.85);
+  transform: scale(calc(var(--depth, 1) * 1.12));
 }
 
-/* Hidden labels take no space, so they can never widen the page. */
+/* Frosted glass tooltip pill on hover/focus. */
 .label {
   position: absolute;
   display: none;
   gap: 1px;
-  padding: 0.4rem 0.65rem;
-  border-radius: var(--radius-sm);
-  background: var(--white);
-  color: var(--black);
+  padding: 0.45rem 0.75rem;
+  border-radius: 12px;
+  background: rgb(26 24 22 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 12px 28px -8px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: var(--white);
   font-size: var(--text-sm);
   line-height: 1.25;
   white-space: nowrap;
@@ -166,7 +180,7 @@
 }
 
 .labelHandle {
-  color: #4a4a4a;
+  color: var(--gray-500);
   font-size: 0.8125rem;
 }
 

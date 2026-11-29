@@ -1,4 +1,58 @@
 {
-  "updated": null,
-  "games": {}
+  "updated": "2026-11-29T19:46:00.776Z",
+  "games": {
+    "109080781775824": {
+      "studio": "Bhondu Community",
+      "studioType": "Group",
+      "genre": [
+        "Party & Casual",
+        "Quiz"
+      ],
+      "maxPlayers": 40,
+      "created": "2026-04-13T19:14:38.866Z",
+      "updated": "2026-11-26T04:43:29.322Z",
+      "visits": 1989928,
+      "playing": 21,
+      "favorites": 81035,
+      "likes": {
+        "up": 791,
+        "down": 179
+      }
+    },
+    "80968788477163": {
+      "studio": "Bhondu Community",
+      "studioType": "Group",
+      "genre": [
+        "Entertainment",
+        "Music & Audio"
+      ],
+      "maxPlayers": 60,
+      "created": "2026-05-30T18:39:39.649Z",
+      "updated": "2026-11-29T16:29:32.477Z",
+      "visits": 898803,
+      "playing": 30,
+      "favorites": 39493,
+      "likes": {
+        "up": 393,
+        "down": 44
+      }
+    },
+    "80079030804356": {
+      "studio": "Chatpata Studios",
+      "studioType": "Group",
+      "genre": [
+        "Social"
+      ],
+      "maxPlayers": 49,
+      "created": "2025-09-10T07:50:18.677Z",
+      "updated": "2026-10-29T13:55:51.126Z",
+      "visits": 214574,
+      "playing": 0,
+      "favorites": 4864,
+      "likes": {
+        "up": 398,
+        "down": 69
+      }
+    }
+  }
 }

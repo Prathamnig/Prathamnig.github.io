@@ -50,7 +50,6 @@ checkFile(profile.photo.src, 'Your photo (profile.ts, photo.src)')
 checkAlt(profile.photo.alt, 'Your photo (profile.ts, photo.alt)')
 checkUrl(profile.siteUrl, 'Site address (profile.ts, siteUrl)')
 if (!profile.siteUrl.endsWith('/')) problems.push('Site address (profile.ts, siteUrl): end it with a / so share images load.')
-if (profile.hero.tileWords.length === 0) problems.push('The flip tile (profile.ts, hero.tileWords) needs at least one word.')
 if (!existsSync(pub('og.png'))) problems.push('The share image public/og.png is missing. Run: npm run share-image')
 
 // Links

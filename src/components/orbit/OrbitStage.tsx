@@ -6,7 +6,7 @@ import { hasGpuWebGL } from '../../lib/gpuCheck'
 import { asset } from '../../lib/media'
 import { useMotion } from '../../lib/motion'
 import { BrandIcon, inkFor } from '../BrandIcon'
-import { MEDALLION, RINGS, medallionRect, nodePosition, project } from './orbitMath'
+import { RINGS, nodePosition, project } from './orbitMath'
 import { allVisiblePhase, applyPlacements, frontPhase, placeNodes, squareFrame } from './orbitLayout'
 import type { OrbitState } from './World'
 import styles from './OrbitStage.module.css'
@@ -45,24 +45,20 @@ export function OrbitStage({ onLiveChange }: { onLiveChange?: (live: boolean) =>
     dragging: false,
     pointer: { x: 0, y: 0 },
     tiltEnabled: false,
-    stage: { cx: 0, cy: 0, size: 0 },
+    squareEl: null,
     wake: () => {},
   })
 
   const restPhase = useMemo(() => (size ? allVisiblePhase(nodes, size, 0) : 0), [size])
 
-  // Measure the stage: its size, and where its centre sits on the page.
+  // Measure the stage. The 3D camera reads the square's position itself.
   useLayoutEffect(() => {
     const el = squareRef.current
     if (!el) return
+    state.current.squareEl = el
     const measure = () => {
       const r = el.getBoundingClientRect()
       room.current = { left: r.left, right: document.documentElement.clientWidth - r.right }
-      state.current.stage = {
-        cx: r.left + window.scrollX + r.width / 2,
-        cy: r.top + window.scrollY + r.height / 2,
-        size: r.width,
-      }
       state.current.wake()
     }
     const ro = new ResizeObserver(([entry]) => {
@@ -143,10 +139,11 @@ export function OrbitStage({ onLiveChange }: { onLiveChange?: (live: boolean) =>
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
       const s = state.current
-      const cy = s.stage.cy - window.scrollY
-      s.pointer.x = Math.max(-1, Math.min(1, (e.clientX - s.stage.cx) / (window.innerWidth / 2)))
-      s.pointer.y = Math.max(-1, Math.min(1, (e.clientY - cy) / (window.innerHeight / 2)))
-      if (s.tiltEnabled && window.scrollY < window.innerHeight) s.wake()
+      const r = s.squareEl?.getBoundingClientRect()
+      if (!r) return
+      s.pointer.x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2)))
+      s.pointer.y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)))
+      if (s.tiltEnabled && r.bottom > 0) s.wake()
     }
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
@@ -300,14 +297,9 @@ export function OrbitStage({ onLiveChange }: { onLiveChange?: (live: boolean) =>
   )
 }
 
-/** The designed still version: drawn rings and the arched photo. Shown before
+/** The designed still version: drawn orbital rings. Shown before
  * the 3D world is ready, and instead of it when WebGL is missing or lost. */
 function StaticArt({ size, hidden }: { size: number; hidden: boolean }) {
-  const rect = medallionRect(size)
-  const w = rect.right - rect.left
-  const h = rect.bottom - rect.top
-  const rim = Math.max(3, (0.09 / MEDALLION.width) * w)
-
   const ringPaths = useMemo(
     () =>
       RINGS.map((_, ri) => {
@@ -328,20 +320,6 @@ function StaticArt({ size, hidden }: { size: number; hidden: boolean }) {
           <path key={i} d={d} fill="none" />
         ))}
       </svg>
-      <div
-        className={styles.arch}
-        style={{
-          left: rect.left,
-          top: rect.top,
-          width: w,
-          height: h,
-          borderWidth: rim,
-          borderTopLeftRadius: w / 2,
-          borderTopRightRadius: w / 2,
-        }}
-      >
-        <img src={asset(profile.photo.src)} alt={profile.photo.alt} width={344} height={471} decoding="async" />
-      </div>
     </div>
   )
 }

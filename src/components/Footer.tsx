@@ -4,11 +4,11 @@ import styles from './Footer.module.css'
 export function Footer() {
   return (
     <footer className={`page layer ${styles.footer}`}>
-      <p>
-        © {new Date().getFullYear()} {profile.name}
+      <p className={styles.copy}>
+        © {new Date().getFullYear()} {profile.name} · All rights reserved
       </p>
       <a href="#top" className={styles.top}>
-        Back to top
+        Back to top <span aria-hidden="true">↑</span>
       </a>
     </footer>
   )

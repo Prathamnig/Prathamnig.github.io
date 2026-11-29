@@ -1,12 +1,13 @@
-// Fetches "playing now" and visit counts for the games in games.ts and saves
-// them to src/content/stats.json. Runs before every build, and the deploy
-// workflow also runs it on a schedule.
+// Fetches each game's public details from Roblox (studio, genre, server size,
+// dates, visits, players right now, favourites and likes) and saves them to
+// src/content/stats.json. Runs before every build, and the deploy workflow
+// also runs it every day.
 //
 // Roblox does not allow these calls from a browser (no CORS headers), which
 // is why this happens at build time. If Roblox can't be reached, the numbers
 // are simply left out and the build carries on.
 //
-// Note: "playing now" is a live count, not your game's peak CCU.
+// Note: "playing now" is a live count, not a game's peak CCU.
 
 import { readFileSync, writeFileSync } from 'node:fs'
 import { games } from '../src/content/games.ts'
@@ -37,6 +38,9 @@ function save(data) {
   if (prev !== next) writeFileSync(out, next)
 }
 
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null)
+const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null)
+
 if (games.length === 0) {
   save({ updated: null, games: {} })
   console.log('No games in games.ts, so there are no stats to fetch.')
@@ -50,16 +54,32 @@ try {
     if (r && r.universeId) universes[g.placeId] = r.universeId
   }
   const ids = Object.values(universes)
-  const details = ids.length
-    ? await getJson(`https://games.roblox.com/v1/games?universeIds=${ids.join(',')}`)
-    : { data: [] }
+  const [details, votes] = ids.length
+    ? await Promise.all([
+        getJson(`https://games.roblox.com/v1/games?universeIds=${ids.join(',')}`),
+        getJson(`https://games.roblox.com/v1/games/votes?universeIds=${ids.join(',')}`).catch(() => ({ data: [] })),
+      ])
+    : [{ data: [] }, { data: [] }]
   const byUniverse = Object.fromEntries((details.data || []).map((d) => [d.id, d]))
+  const votesBy = Object.fromEntries((votes.data || []).map((v) => [v.id, v]))
   const result = {}
   for (const g of games) {
-    const d = byUniverse[universes[g.placeId]]
+    const u = universes[g.placeId]
+    const d = byUniverse[u]
+    const v = votesBy[u]
+    const up = num(v?.upVotes)
+    const down = num(v?.downVotes)
     result[g.placeId] = {
-      playing: typeof d?.playing === 'number' ? d.playing : null,
-      visits: typeof d?.visits === 'number' ? d.visits : null,
+      studio: str(d?.creator?.name),
+      studioType: str(d?.creator?.type),
+      genre: [str(d?.genre_l1), str(d?.genre_l2)].filter(Boolean),
+      maxPlayers: num(d?.maxPlayers),
+      created: str(d?.created),
+      updated: str(d?.updated),
+      visits: num(d?.visits),
+      playing: num(d?.playing),
+      favorites: num(d?.favoritedCount),
+      likes: up !== null && down !== null && up + down > 0 ? { up, down } : null,
     }
   }
   save({ updated: new Date().toISOString(), games: result })

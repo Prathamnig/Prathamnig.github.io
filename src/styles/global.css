@@ -121,3 +121,105 @@ button {
   position: relative;
   z-index: 2;
 }
+
+/* Film grain over everything, like old stock: a small noise tile that jumps
+   a few pixels each frame. Cheap: the browser only moves one layer. */
+.grain {
+  position: fixed;
+  inset: -100px;
+  z-index: 60;
+  background: url('/media/grain.png');
+  opacity: 0.07;
+  pointer-events: none;
+  animation: grain 0.6s steps(5) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-37px, 22px); }
+  40% { transform: translate(19px, -41px); }
+  60% { transform: translate(-13px, 31px); }
+  80% { transform: translate(41px, 7px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Void scan-line: a faint horizontal sweep that crawls down the page. */
+.void-scanline {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255 255 255 / 0.015) 50%,
+    transparent 100%
+  );
+  background-size: 100% 6px;
+  animation: scanline-crawl 8s linear infinite;
+}
+
+@keyframes scanline-crawl {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+/* Scroll-zoom sections: scale is driven by --sz from useScrollZoom. */
+[data-scroll-zoom] {
+  transform: scale(var(--sz, 1));
+  transform-origin: center top;
+  will-change: transform;
+}
+
+/* Parallax float: drift is driven by --px from useParallax. */
+[data-parallax] {
+  transform: translateY(var(--px, 0));
+  will-change: transform;
+}
+
+/* Section divider: a faint horizontal glow between sections. */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--gray-700) 20%,
+    var(--gray-500) 50%,
+    var(--gray-700) 80%,
+    transparent
+  );
+  opacity: 0.5;
+  margin: 0;
+}
+
+/* Sharpen in from a blur, once, when scrolled into view (see lib/reveal.ts). */
+[data-reveal] {
+  opacity: 0;
+  filter: blur(14px);
+  translate: 0 14px;
+  transition:
+    opacity 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out),
+    translate 0.9s var(--ease-out);
+}
+
+[data-reveal][data-shown='true'] {
+  opacity: 1;
+  filter: none;
+  translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    filter: none;
+    translate: none;
+    transition: none;
+  }
+}
