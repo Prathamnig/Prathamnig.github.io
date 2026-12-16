@@ -4,11 +4,12 @@ import { Contact } from '../../components/content/Contact'
 import { ProjectThumb } from '../../components/content/ProjectThumb'
 import { Timeline } from '../../components/content/Timeline'
 import { DetailSheet, useDetail } from '../../components/DetailSheet'
-import { Marigold } from '../../components/Marigold'
 import { profile } from '../../content/profile'
 import { hashFor } from '../../lib/modes'
+import { useMotion } from '../../lib/motion'
+import type { FingerId, Gesture } from '../../three/hand'
+import { webglAvailable } from '../../three/webgl'
 import { projects } from '../../lib/projects'
-import { FINGERS, Hand, type FingerId, type Gesture } from './Hand'
 import styles from './HandView.module.css'
 
 /** Each section is a finger and a gesture. The gestures carry meaning where
@@ -26,35 +27,35 @@ const SECTIONS: {
     finger: 'thumb',
     label: profile.about.heading,
     gestureName: 'Thumbs up',
-    gesture: { extend: [1, 0, 0, 0, 0], spread: [-14, 0, 0, 0, 0], wrist: 30 },
+    gesture: { extend: [1, 0, 0, 0, 0], spread: [-10, 0, 0, 0, 0], wrist: 34, turn: -28 },
   },
   {
     id: 'projects',
     finger: 'index',
     label: profile.projects.heading,
     gestureName: 'Pointing',
-    gesture: { extend: [0.1, 1, 0, 0, 0], spread: [0, 4, 0, 0, 0], wrist: 16 },
+    gesture: { extend: [0.15, 1, 0, 0, 0], spread: [0, 4, 0, 0, 0], wrist: 18, turn: 22 },
   },
   {
     id: 'craft',
     finger: 'middle',
     label: 'Craft',
     gestureName: 'Open hand',
-    gesture: { extend: [1, 1, 1, 1, 1], spread: [-6, -9, -3, 4, 11], wrist: 0 },
+    gesture: { extend: [1, 1, 1, 1, 1], spread: [-8, -10, -3, 5, 13], wrist: -4, turn: -10 },
   },
   {
     id: 'experience',
     finger: 'ring',
     label: profile.experience.heading,
     gestureName: 'Four fingers, for 4+ years',
-    gesture: { extend: [0, 1, 1, 1, 1], spread: [0, -3, -1, 1, 3], wrist: 3 },
+    gesture: { extend: [0, 1, 1, 1, 1], spread: [0, -3, -1, 1, 3], wrist: 3, turn: 8 },
   },
   {
     id: 'contact',
     finger: 'pinky',
     label: 'Contact',
     gestureName: 'Call me',
-    gesture: { extend: [1, 0, 0, 0, 1], spread: [-8, 0, 0, 0, 10], wrist: -14 },
+    gesture: { extend: [1, 0, 0, 0, 1], spread: [-12, 0, 0, 0, 14], wrist: -16, turn: -18 },
   },
 ]
 
@@ -68,12 +69,55 @@ export default function HandView() {
 
   useEffect(() => title.current?.focus({ preventScroll: true }), [])
 
+  // The 3D glove. three.js loads after the page paints.
+  const { paused, reduced } = useMotion()
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const scene = useRef<{ setGesture: (g: Gesture, f: FingerId) => void; setPaused: (p: boolean, r: boolean) => void; dispose: () => void } | null>(null)
+  const [webgl, setWebgl] = useState(webglAvailable)
+  const latest = useRef({ index, paused, reduced })
+  useEffect(() => {
+    latest.current = { index, paused, reduced }
+  })
+  useEffect(() => {
+    if (!webgl || !canvas.current) return
+    const el = canvas.current
+    let cancelled = false
+    void import('../../three/handScene').then(({ mountHandScene }) => {
+      if (cancelled) return
+      const s = SECTIONS[latest.current.index]
+      try {
+        scene.current = mountHandScene(el, {
+          gesture: s.gesture,
+          active: s.finger,
+          reduced: latest.current.reduced,
+          onFinger: (f) => goRef.current(SECTIONS.findIndex((x) => x.finger === f)),
+          onContextLost: () => setWebgl(false),
+        })
+        scene.current.setPaused(latest.current.paused, latest.current.reduced)
+      } catch {
+        setWebgl(false)
+      }
+    })
+    return () => {
+      cancelled = true
+      scene.current?.dispose()
+      scene.current = null
+    }
+  }, [webgl])
+  useEffect(() => scene.current?.setGesture(section.gesture, section.finger), [section])
+  useEffect(() => scene.current?.setPaused(paused, reduced), [paused, reduced])
+
   const go = (next: number, focus = false) => {
     const n = (next + SECTIONS.length) % SECTIONS.length
     setDir(n > index || (index === SECTIONS.length - 1 && n === 0) ? 1 : -1)
     setIndex(n)
     if (focus) tabs.current[n]?.focus()
   }
+  // The scene calls the latest go() when a finger is tapped.
+  const goRef = useRef(go)
+  useEffect(() => {
+    goRef.current = go
+  })
 
   // Arrow keys move between tabs (and open them), Home / End jump.
   const onKey = (e: React.KeyboardEvent) => {
@@ -101,13 +145,10 @@ export default function HandView() {
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) go(index + (dx < 0 ? 1 : -1))
   }
 
-  const labels = Object.fromEntries(SECTIONS.map((s) => [s.finger, s.label])) as Record<FingerId, string>
-
   return (
     <main id="main" className={styles.view}>
       <header className={styles.top}>
         <h1 ref={title} tabIndex={-1} className={styles.brand}>
-          <Marigold size={22} />
           {profile.name}
           <span className="visually-hidden">: dynamic hand view</span>
         </h1>
@@ -118,12 +159,10 @@ export default function HandView() {
 
       <div className={styles.layout}>
         <div className={styles.left}>
-          <Hand
-            gesture={section.gesture}
-            activeFinger={section.finger}
-            labels={labels}
-            onFinger={(f) => go(FINGERS.indexOf(f) >= 0 ? SECTIONS.findIndex((s) => s.finger === f) : index)}
-          />
+          <div className={styles.handStage} aria-hidden="true">
+            {webgl ? <canvas ref={canvas} className={styles.handCanvas} /> : <span className={styles.handNote}>{section.gestureName}</span>}
+            <span className={styles.fingerLabel}>{section.label}</span>
+          </div>
           <p className={styles.gesture} aria-live="polite">
             {section.gestureName}
           </p>

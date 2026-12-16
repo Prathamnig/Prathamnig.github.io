@@ -9,7 +9,7 @@ import { hashFor } from '../../lib/modes'
 import { useMotion } from '../../lib/motion'
 import { findProject, projects } from '../../lib/projects'
 import type { SceneApi } from './scene'
-import { webglAvailable } from './webgl'
+import { webglAvailable } from '../../three/webgl'
 import styles from './SpaceView.module.css'
 
 const cards = projects.map((p) => ({
@@ -132,7 +132,6 @@ export default function SpaceView() {
 
       <header className={styles.top}>
         <h1 ref={title} tabIndex={-1} className={styles.brand}>
-          <Marigold size={22} />
           {profile.name}
           <span className="visually-hidden">: zero gravity view, with {profile.space.characterName} and my projects in orbit</span>
         </h1>

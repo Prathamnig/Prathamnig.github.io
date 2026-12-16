@@ -3,7 +3,7 @@ import { About, CraftList, Figures } from '../../components/content/Blocks'
 import { Contact } from '../../components/content/Contact'
 import { ProjectThumb } from '../../components/content/ProjectThumb'
 import { Timeline } from '../../components/content/Timeline'
-import { Marigold } from '../../components/Marigold'
+import { Emblem } from '../../components/Emblem'
 import { profile } from '../../content/profile'
 import { formatMonth, projects, statsUpdated, type Project } from '../../lib/projects'
 import styles from './Classic.module.css'
@@ -36,7 +36,6 @@ export default function Classic() {
       <header className={styles.bar}>
         <div className={`page ${styles.barInner}`}>
           <p className={styles.brand}>
-            <Marigold size={24} />
             {profile.name}
           </p>
           <nav aria-label="Sections">
@@ -58,6 +57,7 @@ export default function Classic() {
           <h1 id="classic-title" ref={title} tabIndex={-1} className={styles.heroTitle}>
             {profile.intro}
           </h1>
+          <Emblem className={styles.emblem} />
           <Figures figures={profile.figures} />
         </section>
 

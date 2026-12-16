@@ -1,55 +1,62 @@
 .list {
   display: grid;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--white);
-  box-shadow: var(--shadow-1);
-}
-.list li + li .row::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: calc(var(--space-4) + var(--thumb) + var(--space-4));
-  border-top: 1px solid var(--line);
+  gap: 6px;
 }
 
 .row {
-  --thumb: clamp(76px, 18vw, 112px);
   position: relative;
   display: grid;
-  grid-template-columns: var(--thumb) 1fr auto;
+  grid-template-columns: 44px 1fr 40px;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  min-height: 76px;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow-1);
   text-decoration: none;
-  transition: background var(--dur-quick) var(--ease-out);
+  transition:
+    background var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--spring),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.row:hover,
+.row[data-preview='true'] {
+  background: var(--glass-strong);
 }
 .row:hover {
-  background: var(--porcelain);
+  translate: -4px 0;
 }
 .row:active {
-  background: var(--porcelain-2);
+  translate: -2px 0;
+  scale: 0.99;
 }
 .row:focus-visible {
-  outline-offset: -4px;
-  box-shadow: inset 0 0 0 6px var(--marigold);
-  border-radius: var(--radius-lg);
+  outline-offset: 3px;
+  border-radius: var(--radius-md);
 }
 .row[aria-current='page'] {
-  background: var(--marigold-soft);
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: transparent;
 }
 
-.thumb {
-  display: block;
-  aspect-ratio: 4 / 3;
-  transition: scale 380ms var(--spring);
-}
-.row:hover .thumb {
-  scale: 1.05;
-}
-.row:active .thumb {
-  scale: 0.97;
+/* The glyph sits in a small chrome well. */
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--chrome);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 rgb(14 18 21 / 0.25),
+    0 4px 10px -6px rgb(14 18 21 / 0.6);
 }
 
 .text {
@@ -62,46 +69,59 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
   line-height: 1.15;
 }
 .badge {
-  padding: 2px 9px;
+  padding: 1px 9px;
   border-radius: var(--radius-pill);
-  background: var(--marigold);
-  color: var(--on-marigold);
-  font-family: var(--font-body);
+  border: 1px solid currentColor;
   font-size: var(--text-xs);
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: 0;
+  opacity: 0.8;
 }
 .desc {
-  color: var(--slate);
   font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.35;
   text-wrap: pretty;
 }
-.chevron {
-  color: var(--porcelain-3);
-  transition: translate var(--dur-base) var(--spring);
-}
-.row:hover .chevron {
-  translate: 3px 0;
-  color: var(--slate);
+.row[aria-current='page'] .desc {
+  color: var(--dusk-muted);
 }
 
-/* Entrance after the loading screen: rows rise in on a spring, in order. */
+.go {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  transition:
+    background var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    rotate var(--dur-base) var(--spring);
+}
+.row:hover .go,
+.row[data-preview='true'] .go {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: transparent;
+  rotate: -45deg;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .list[data-entrance='true'] li {
-    animation: rise 640ms var(--spring) both;
-    animation-delay: calc(120ms + var(--i) * 70ms);
+    animation: rise 720ms var(--spring) both;
+    animation-delay: calc(160ms + var(--i) * 70ms);
   }
 }
 @keyframes rise {
   from {
     opacity: 0;
-    translate: 0 26px;
+    translate: 0 28px;
   }
 }

@@ -2,67 +2,64 @@
   position: fixed;
   inset: 0;
   z-index: 500;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: var(--space-6);
-  padding: var(--gutter);
-  background: var(--porcelain);
+  background: linear-gradient(180deg, var(--fog-hi) 0%, var(--fog) 50%, var(--fog-lo) 100%);
   transition:
-    opacity 520ms var(--ease-out) 100ms,
-    visibility 0s linear 620ms;
+    opacity 560ms var(--ease-out) 160ms,
+    visibility 0s linear 720ms;
 }
 
-.flowerWrap {
-  width: min(62vmin, 320px);
-  aspect-ratio: 1;
-}
-
-.flower {
+.canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  transition: transform 620ms var(--ease-in);
 }
 
+/* Name bottom-left, count bottom-right: a film-slate corner layout. */
 .text {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-1);
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
   transition:
-    opacity 260ms var(--ease-out),
-    transform 260ms var(--ease-out);
+    opacity 300ms var(--ease-out),
+    translate 300ms var(--ease-out);
 }
 
 .name {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-size: clamp(3rem, 1.6rem + 6vw, 7.5rem);
+  font-weight: 480;
+  letter-spacing: -0.055em;
+  line-height: 0.82;
 }
 
 .status {
-  display: flex;
-  gap: var(--space-2);
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
   font-size: var(--text-sm);
-  color: var(--slate);
+  color: var(--muted);
 }
 
 .pct {
+  font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
+  font-weight: 380;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
   font-variant-numeric: tabular-nums;
-  min-width: 4ch;
-  color: var(--graphite);
+  color: var(--ink);
+  white-space: pre;
 }
 
-/* Exit: the flower turns a quarter along its own spiral and shrinks away. */
 .loader[data-leaving='true'] {
   opacity: 0;
   visibility: hidden;
 }
-.loader[data-leaving='true'] .flower {
-  transform: rotate(-80deg) scale(0.35);
-}
 .loader[data-leaving='true'] .text {
   opacity: 0;
-  transform: translateY(8px);
+  translate: 0 12px;
 }

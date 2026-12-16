@@ -3,7 +3,7 @@
   gap: var(--space-6);
   margin-top: var(--space-7);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--porcelain-3);
+  border-top: 1px solid var(--fog-deep);
 }
 
 .top {
@@ -24,13 +24,13 @@
   border: 1.5px solid var(--muted);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--graphite);
+  color: var(--ink);
   font-weight: 600;
   cursor: pointer;
 }
 
 .close:hover {
-  border-color: var(--graphite);
+  border-color: var(--ink);
 }
 
 .grid {
@@ -59,7 +59,7 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--radius-sm);
-  outline: 1px solid var(--porcelain-3);
+  outline: 1px solid var(--fog-deep);
 }
 
 .thumbTitle {
@@ -68,7 +68,7 @@
 
 .thumb:hover .thumbTitle {
   text-decoration: underline;
-  text-decoration-color: var(--graphite-2);
+  text-decoration-color: var(--ink-2);
 }
 
 .piece {
@@ -83,15 +83,15 @@
 }
 
 .caption strong {
-  color: var(--graphite);
-  font-weight: 650;
+  color: var(--ink);
+  font-weight: 560;
 }
 
 .media {
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-sm);
-  background: var(--porcelain-2);
+  background: var(--fog-lo);
   aspect-ratio: 16 / 9;
 }
 
@@ -112,7 +112,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: rgb(5 5 5 / 0.82);
-  color: var(--graphite);
+  color: var(--ink);
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
@@ -126,9 +126,9 @@
   width: 100%;
   height: 100%;
   border: 0;
-  background: var(--porcelain-2);
-  color: var(--graphite);
-  font-weight: 650;
+  background: var(--fog-lo);
+  color: var(--ink);
+  font-weight: 560;
   cursor: pointer;
 }
 
@@ -138,8 +138,8 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--graphite-2);
-  color: var(--white);
+  background: var(--ink-2);
+  color: var(--fog-hi);
 }
 
 .youtubeNote {

@@ -17,9 +17,9 @@
   animation: arrive 700ms var(--spring) 200ms both;
 }
 .pill[data-tone='night'] {
-  background: var(--glass-night);
-  border-color: var(--glass-night-edge);
-  color: var(--night-text);
+  background: var(--glass-dusk);
+  border-color: var(--dusk-line);
+  color: var(--dusk-text);
 }
 @keyframes arrive {
   from {
@@ -42,9 +42,26 @@
 .views {
   gap: var(--space-2);
   padding: 0 var(--space-4) 0 var(--space-3);
-  font-weight: 650;
+  font-weight: 560;
   font-size: var(--text-sm);
   white-space: nowrap;
+}
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--chrome);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 rgb(14 18 21 / 0.25);
+}
+.glyph svg {
+  width: 17px;
+  height: 17px;
 }
 .label {
   font-weight: 450;
@@ -107,7 +124,24 @@
 }
 
 @media (max-width: 380px) {
-  .label {
+  .glyph {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--chrome);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 rgb(14 18 21 / 0.25);
+}
+.glyph svg {
+  width: 17px;
+  height: 17px;
+}
+.label {
     display: none;
   }
 }

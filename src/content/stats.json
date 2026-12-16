@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:10:36.359Z",
+  "updated": "2026-12-16T13:08:03.925Z",
   "games": {
     "109080781775824": {
       "studio": "Bhondu Community",
@@ -11,9 +11,9 @@
       "maxPlayers": 40,
       "created": "2026-04-13T19:14:38.866Z",
       "updated": "2026-11-26T04:43:29.322Z",
-      "visits": 2045903,
-      "playing": 25,
-      "favorites": 83205,
+      "visits": 2046070,
+      "playing": 28,
+      "favorites": 83211,
       "likes": {
         "up": 801,
         "down": 182
@@ -29,11 +29,11 @@
       "maxPlayers": 60,
       "created": "2026-05-30T18:39:39.649Z",
       "updated": "2026-12-12T14:17:41.134Z",
-      "visits": 970666,
-      "playing": 41,
-      "favorites": 42488,
+      "visits": 970858,
+      "playing": 43,
+      "favorites": 42490,
       "likes": {
-        "up": 402,
+        "up": 403,
         "down": 45
       }
     },

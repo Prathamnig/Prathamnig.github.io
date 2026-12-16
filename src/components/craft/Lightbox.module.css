@@ -4,8 +4,8 @@
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
-  background: var(--porcelain-2);
-  color: var(--graphite);
+  background: var(--fog-lo);
+  color: var(--ink);
 }
 
 .dialog::backdrop {
@@ -23,7 +23,7 @@
   height: 100%;
   max-height: calc(100svh - 8rem);
   object-fit: contain;
-  background: var(--porcelain-2);
+  background: var(--fog-lo);
 }
 
 .bar {
@@ -40,7 +40,7 @@
 }
 
 .text strong {
-  color: var(--graphite);
+  color: var(--ink);
 }
 
 .count {
@@ -58,11 +58,11 @@
   border: 1.5px solid var(--muted);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--graphite);
+  color: var(--ink);
   font-weight: 600;
   cursor: pointer;
 }
 
 .buttons button:hover {
-  border-color: var(--graphite);
+  border-color: var(--ink);
 }

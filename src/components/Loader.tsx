@@ -1,10 +1,10 @@
-import { memo, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { profile } from '../content/profile'
 import { useMotion } from '../lib/motion'
-import { Marigold } from './Marigold'
+import { webglAvailable } from '../three/webgl'
 import styles from './Loader.module.css'
 
-const FLORETS = 160
+const BLOCKS = 96
 
 type Props = {
   /** Work the page needs before it can show (fonts, images, the first view's code). */
@@ -12,19 +12,13 @@ type Props = {
   onDone: () => void
 }
 
-// Drawn once; the loop below switches florets on by touching the DOM
-// directly, so React isn't re-rendering 160 shapes every frame.
-const Flower = memo(function Flower() {
-  return <Marigold count={FLORETS} shown={0} size={320} className={styles.flower} />
-})
-
-/** First-visit loading screen. Real progress fills the marigold; the count
- * is eased so even a fast load shows the flower forming. */
+/** First-visit loading screen. Real progress winds a chrome spiral up block by
+ * block; the count is eased so even a fast load shows the spiral forming. */
 export function Loader({ tasks, onDone }: Props) {
   const { reduced } = useMotion()
   const [pct, setPct] = useState(0)
   const [leaving, setLeaving] = useState(false)
-  const wrap = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
   const done = useRef(onDone)
   useEffect(() => {
     done.current = onDone
@@ -33,45 +27,58 @@ export function Loader({ tasks, onDone }: Props) {
   useEffect(() => {
     let progress = 0
     let finished = 0
-    const total = Math.max(1, tasks.length)
-    for (const t of tasks) {
-      // A failed task still counts: the page shows without it.
-      void t.catch(() => undefined).then(() => {
-        finished += 1
-        progress = finished / total
-      })
+    const total = Math.max(1, tasks.length + 1)
+    const tick1 = () => {
+      finished += 1
+      progress = finished / total
     }
-    // Never hold visitors longer than 6 seconds.
-    const cap = window.setTimeout(() => (progress = 1), 6000)
-    const florets = Array.from(wrap.current?.querySelectorAll<SVGRectElement>('rect') ?? [])
+    for (const t of tasks) void t.catch(() => undefined).then(tick1)
 
+    // The 3D spiral is one of the things being loaded.
+    let scene: { show: (n: number) => void; leave: () => void; dispose: () => void } | null = null
+    let cancelled = false
+    if (canvas.current && webglAvailable()) {
+      const el = canvas.current
+      void import('../three/loaderScene')
+        .then(({ mountLoaderScene }) => {
+          if (!cancelled) scene = mountLoaderScene(el, reduced)
+        })
+        .catch(() => undefined)
+        .finally(tick1)
+    } else tick1()
+
+    // Never hold visitors longer than 7 seconds.
+    const cap = window.setTimeout(() => (progress = 1), 7000)
     let raf = 0
     let last = performance.now()
     let count = 0
-    let lit = 0
     let exitAt = 0
     let exitTimer = 0
-    const rate = reduced ? 4000 : 110 // florets per second, so it never pops in at once
+    const rate = reduced ? 4000 : 64 // blocks per second, so it never pops in at once
     const tick = (now: number) => {
       const dt = (now - last) / 1000
       last = now
-      count = Math.min(progress * FLORETS, count + rate * dt)
+      count = Math.min(progress * BLOCKS, count + rate * dt)
       const n = Math.floor(count)
-      while (lit < n) florets[lit++]?.setAttribute('data-on', 'true')
-      setPct(Math.round((n / FLORETS) * 100))
-      if (n >= FLORETS && !exitAt) exitAt = now + (reduced ? 0 : 280)
+      scene?.show(n)
+      setPct(Math.round((n / BLOCKS) * 100))
+      if (n >= BLOCKS && !exitAt) exitAt = now + (reduced ? 0 : 420)
       if (exitAt && now >= exitAt) {
         setLeaving(true)
-        exitTimer = window.setTimeout(() => done.current(), reduced ? 0 : 620)
+        scene?.leave()
+        exitTimer = window.setTimeout(() => done.current(), reduced ? 0 : 720)
         return
       }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => {
+      cancelled = true
       cancelAnimationFrame(raf)
       clearTimeout(cap)
       clearTimeout(exitTimer)
+      // Let the exit finish drawing before the GPU memory goes.
+      window.setTimeout(() => scene?.dispose(), 50)
     }
     // tasks are created once by the parent; reduced only changes the pace.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -82,9 +89,7 @@ export function Loader({ tasks, onDone }: Props) {
 
   return (
     <div className={styles.loader} data-leaving={leaving ? 'true' : 'false'}>
-      <div ref={wrap} className={styles.flowerWrap}>
-        <Flower />
-      </div>
+      <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
       <div className={styles.text}>
         <p className={styles.name}>{profile.name}</p>
         <p
@@ -97,7 +102,7 @@ export function Loader({ tasks, onDone }: Props) {
           aria-valuetext={`${word}, ${pct}%`}
         >
           <span>{word}</span>
-          <span className={styles.pct}>{pct}%</span>
+          <span className={styles.pct}>{String(pct).padStart(3, ' ')}</span>
         </p>
       </div>
     </div>

@@ -9,7 +9,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--graphite);
+  color: var(--ink);
   display: none;
   overscroll-behavior: contain;
 }
@@ -20,7 +20,7 @@
 }
 
 .dialog::backdrop {
-  background: rgb(21 25 27 / 0.32);
+  background: rgb(38 46 51 / 0.38);
   opacity: 0;
   transition: opacity var(--dur-base) var(--ease-out);
 }
@@ -76,9 +76,9 @@
 }
 
 .title {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--text-h3);
-  font-weight: 700;
+  font-weight: 560;
   letter-spacing: -0.025em;
   line-height: 1.1;
 }
@@ -111,11 +111,11 @@
 
 /* Night tone (zero gravity) */
 .dialog[data-tone='night'] {
-  color: var(--night-text);
+  color: var(--dusk-text);
 }
 .dialog[data-tone='night'] .panel {
-  background: rgb(19 29 49 / 0.88);
-  border-color: var(--glass-night-edge);
+  background: rgb(38 45 51 / 0.9);
+  border-color: var(--dusk-line);
 }
 .dialog[data-tone='night'] .handle {
   background: rgb(233 238 240 / 0.3);

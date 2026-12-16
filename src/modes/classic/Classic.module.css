@@ -23,8 +23,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font);
+  font-weight: 560;
   font-size: var(--text-lg);
   letter-spacing: -0.02em;
 }
@@ -69,13 +69,29 @@
 }
 .heroTitle {
   max-width: 17ch;
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: clamp(2.4rem, 1.2rem + 4.6vw, 5.5rem);
-  font-weight: 750;
-  font-stretch: 92%;
-  letter-spacing: -0.035em;
+  font-weight: 430;
+  letter-spacing: -0.05em;
   line-height: 1;
   text-wrap: balance;
+}
+.emblem {
+  display: none;
+}
+@media (min-width: 960px) {
+  .hero {
+    position: relative;
+  }
+  .emblem {
+    display: block;
+    position: absolute;
+    top: var(--space-6);
+    right: var(--gutter);
+    width: min(36vw, 460px);
+    aspect-ratio: 1;
+    pointer-events: none;
+  }
 }
 .heroTitle:focus {
   outline: none;
@@ -93,10 +109,10 @@
   gap: var(--space-3);
 }
 .sectionTitle {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--text-h2);
-  font-weight: 750;
-  letter-spacing: -0.045em;
+  font-weight: 420;
+  letter-spacing: -0.055em;
   line-height: 0.95;
 }
 .sectionTitle:focus {
@@ -104,7 +120,7 @@
 }
 .sectionIntro {
   max-width: 58ch;
-  color: var(--graphite-2);
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 @media (min-width: 960px) {
@@ -146,21 +162,21 @@
   gap: var(--space-2);
 }
 .entryTitle {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--text-h3);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   line-height: 1.05;
 }
 .entryMeta {
   font-size: var(--text-xs);
-  font-weight: 650;
-  color: var(--slate);
+  font-weight: 560;
+  color: var(--muted);
 }
 .entrySummary {
   max-width: 58ch;
   font-size: var(--text-sm);
-  color: var(--graphite-2);
+  color: var(--ink-2);
   text-wrap: pretty;
 }
 .entryFacts {
@@ -170,14 +186,14 @@
 }
 .entryFacts dt {
   font-size: var(--text-xs);
-  color: var(--slate);
+  color: var(--muted);
 }
 .entryFacts dd {
-  font-weight: 650;
+  font-weight: 560;
 }
 .entryStack {
   font-size: var(--text-xs);
-  color: var(--slate);
+  color: var(--muted);
 }
 .entryLinks {
   display: flex;
@@ -190,15 +206,16 @@
   min-height: 44px;
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
-  background: var(--marigold);
-  color: var(--on-marigold);
+  background: var(--ink);
+  color: var(--on-ink);
   font-size: var(--text-sm);
-  font-weight: 650;
+  font-weight: 560;
   text-decoration: none;
   transition: scale var(--dur-quick) var(--spring);
 }
 .entryLinks li + li a {
-  background: var(--white);
+  background: var(--fog-hi);
+  color: var(--ink);
   border: 1px solid var(--line);
 }
 .entryLinks a:hover {
@@ -209,12 +226,12 @@
 }
 .footnote {
   font-size: var(--text-xs);
-  color: var(--slate);
+  color: var(--muted);
 }
 
 .footer {
   padding-top: var(--space-6);
   border-top: 1px solid var(--line);
   font-size: var(--text-sm);
-  color: var(--slate);
+  color: var(--muted);
 }

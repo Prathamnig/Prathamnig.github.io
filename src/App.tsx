@@ -59,7 +59,7 @@ export default function App() {
     if (viewFromHash() !== view) history.replaceState(null, '', hashFor(view))
     if (view !== 'picker') saveMode(view)
     document.title = view === 'picker' ? profile.pageTitle : `${profile.modes[view].name} | ${profile.name}`
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', view === 'space' ? '#0b1220' : '#e8ecec')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', view === 'space' ? '#384249' : '#abb3b7')
     document.documentElement.dataset.view = view
   }, [view])
 
@@ -116,7 +116,7 @@ function ViewFallback({ night }: { night: boolean }) {
         minHeight: '100dvh',
         display: 'grid',
         placeItems: 'center',
-        background: night ? 'var(--void)' : 'var(--porcelain)',
+        background: night ? 'var(--dusk-2)' : 'transparent',
       }}
     >
       <Marigold size={40} />

@@ -2,11 +2,9 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
-  color: var(--night-text);
+  color: var(--dusk-text);
   /* Deep navy, lighter where the sun is, never purple. */
-  background:
-    radial-gradient(120% 80% at 18% 0%, #1a2742 0%, transparent 60%),
-    var(--void);
+  background: linear-gradient(180deg, #56626a 0%, var(--dusk) 38%, var(--dusk-2) 100%);
 }
 
 .canvas {
@@ -62,16 +60,16 @@
   min-height: 44px;
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
-  background: var(--glass-night);
+  background: var(--glass-dusk);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-night-edge);
-  color: var(--night-text);
+  border: 1px solid var(--dusk-line);
+  color: var(--dusk-text);
 }
 .brand {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 560;
   letter-spacing: -0.02em;
   padding-left: var(--space-3);
 }
@@ -92,7 +90,7 @@
     background var(--dur-quick) var(--ease-out);
 }
 .chip:hover {
-  background: rgb(35 49 77 / 0.75);
+  background: rgb(64 75 83 / 0.75);
 }
 .chip:active {
   scale: 0.95;
@@ -104,11 +102,11 @@
   height: 1.6em;
   padding: 0 0.4em;
   border-radius: var(--radius-pill);
-  background: var(--marigold);
-  color: var(--on-marigold);
-  font-family: var(--font-body);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font);
   font-size: var(--text-xs);
-  font-weight: 700;
+  font-weight: 560;
   letter-spacing: 0;
 }
 
@@ -125,19 +123,19 @@
   width: 300px;
   padding: var(--space-4) var(--space-3) var(--space-3);
   border-radius: var(--radius-lg);
-  background: var(--glass-night);
+  background: var(--glass-dusk);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-night-edge);
+  border: 1px solid var(--dusk-line);
 }
 .panelTitle {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   padding-inline: var(--space-2);
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--text-lg);
-  font-weight: 700;
+  font-weight: 560;
   letter-spacing: -0.02em;
 }
 .panel .list {
@@ -185,7 +183,7 @@
 }
 .itemMeta {
   font-size: var(--text-xs);
-  color: var(--night-muted);
+  color: var(--dusk-muted);
 }
 
 .listButton {
@@ -226,7 +224,7 @@
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   background: rgb(233 238 240 / 0.92);
-  color: var(--void);
+  color: var(--dusk-2);
   font-size: var(--text-xs);
   font-weight: 600;
   text-align: center;
@@ -267,13 +265,13 @@
   justify-items: start;
   gap: var(--space-3);
   width: min(560px, calc(100% - 2 * var(--space-4)));
-  color: var(--night-muted);
+  color: var(--dusk-muted);
 }
 .fallbackTitle {
-  font-family: var(--font-display);
+  font-family: var(--font);
   font-size: var(--text-h3);
-  font-weight: 700;
-  color: var(--night-text);
+  font-weight: 560;
+  color: var(--dusk-text);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }

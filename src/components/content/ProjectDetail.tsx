@@ -43,7 +43,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         {project.links.map((l, i) => (
           <li key={l.url}>
             <a
-              className={i === 0 ? styles.primary : styles.secondary}
+              className={i === 0 ? 'btn-chrome' : styles.secondary}
               href={l.url}
               target="_blank"
               rel="noopener noreferrer"

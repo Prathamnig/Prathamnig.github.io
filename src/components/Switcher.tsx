@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { profile } from '../content/profile'
 import type { Mode } from '../lib/modes'
 import { useMotion } from '../lib/motion'
-import { Marigold } from './Marigold'
+import { ModeGlyph } from './picker/ModeGlyph'
 import { ModeList } from './picker/ModeList'
 import { Sheet } from './Sheet'
 import styles from './Switcher.module.css'
@@ -17,7 +17,9 @@ export function Switcher({ mode, tone = 'day' }: { mode: Mode; tone?: 'day' | 'n
     <>
       <nav className={styles.pill} data-tone={tone} aria-label="Views">
         <button type="button" className={styles.views} onClick={() => setOpen(true)} aria-haspopup="dialog">
-          <Marigold size={22} />
+          <span className={styles.glyph}>
+            <ModeGlyph mode={mode} />
+          </span>
           <span>
             <span className={styles.label}>View: </span>
             {profile.modes[mode].name}

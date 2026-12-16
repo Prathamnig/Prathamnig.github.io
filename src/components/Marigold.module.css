@@ -8,13 +8,13 @@
   transition: transform 520ms var(--spring);
 }
 .floret[data-band='deep'] {
-  fill: var(--marigold-deep);
+  fill: var(--ink-2);
 }
 .floret[data-band='mid'] {
-  fill: var(--marigold);
+  fill: var(--ink);
 }
 .floret[data-band='rim'] {
-  fill: var(--marigold-light);
+  fill: var(--ink-2);
 }
 .floret[data-on='false'] {
   transform: scale(0);
