@@ -1,0 +1,279 @@
+.space {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--night-text);
+  /* Deep navy, lighter where the sun is, never purple. */
+  background:
+    radial-gradient(120% 80% at 18% 0%, #1a2742 0%, transparent 60%),
+    var(--void);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+.canvas[data-ready='true'] {
+  opacity: 1;
+}
+.starting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.starting svg {
+  animation: turn 2.4s linear infinite;
+}
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* ---------- Chrome ---------- */
+.top {
+  position: absolute;
+  top: calc(var(--space-3) + env(safe-area-inset-top));
+  left: var(--space-3);
+  right: var(--space-3);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+.top > * {
+  pointer-events: auto;
+}
+.brand,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--glass-night);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-night-edge);
+  color: var(--night-text);
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding-left: var(--space-3);
+}
+.brand:focus {
+  outline: none;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.chip {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    scale var(--dur-quick) var(--spring),
+    background var(--dur-quick) var(--ease-out);
+}
+.chip:hover {
+  background: rgb(35 49 77 / 0.75);
+}
+.chip:active {
+  scale: 0.95;
+}
+.count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  padding: 0 0.4em;
+  border-radius: var(--radius-pill);
+  background: var(--marigold);
+  color: var(--on-marigold);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ---------- Project list ---------- */
+.panel {
+  position: absolute;
+  left: var(--space-4);
+  top: calc(5.5rem + env(safe-area-inset-top));
+  bottom: calc(6rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 300px;
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--glass-night);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-night-edge);
+}
+.panelTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.panel .list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(233 238 240 / 0.2) transparent;
+}
+.list {
+  display: grid;
+  gap: 2px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  transition: background var(--dur-quick) var(--ease-out);
+}
+.item:hover,
+.item[data-active='true'] {
+  background: rgb(233 238 240 / 0.09);
+}
+.item:focus-visible {
+  outline-offset: -2px;
+}
+.itemThumb {
+  border-radius: 8px;
+}
+.itemText {
+  display: grid;
+  min-width: 0;
+}
+.itemTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.itemMeta {
+  font-size: var(--text-xs);
+  color: var(--night-muted);
+}
+
+.listButton {
+  position: absolute;
+  left: 50%;
+  bottom: calc(5.4rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .panel {
+    display: flex;
+  }
+  .listButton {
+    display: none;
+  }
+}
+/* Without 3D the list is the main content, on every screen size. */
+.panel[data-fallback='true'] {
+  display: flex;
+  left: 50%;
+  translate: -50% 0;
+  top: calc(16rem + env(safe-area-inset-top));
+  width: min(560px, calc(100% - 2 * var(--space-4)));
+}
+.panel[data-fallback='true'] ~ .listButton {
+  display: none;
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(9.2rem + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  max-width: calc(100% - 2rem);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgb(233 238 240 / 0.92);
+  color: var(--void);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    translate var(--dur-base) var(--spring);
+}
+.caption[data-show='false'] {
+  opacity: 0;
+  translate: -50% 8px;
+}
+@media (min-width: 960px) {
+  .caption {
+    bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Short screens (phones held sideways): move the list button to the left
+   of the view switcher and drop the hint. */
+@media (max-height: 520px) and (max-width: 959px) {
+  .listButton {
+    left: var(--space-3);
+    bottom: calc(var(--space-4) + 5px + env(safe-area-inset-bottom));
+    translate: 0 0;
+  }
+  .caption {
+    display: none;
+  }
+}
+
+.fallback {
+  position: absolute;
+  left: 50%;
+  top: calc(5.5rem + env(safe-area-inset-top));
+  translate: -50% 0;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  width: min(560px, calc(100% - 2 * var(--space-4)));
+  color: var(--night-muted);
+}
+.fallbackTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--night-text);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
