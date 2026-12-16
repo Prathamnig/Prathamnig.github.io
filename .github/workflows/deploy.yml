@@ -36,9 +36,8 @@ jobs:
 
       - run: npm ci
 
-      # Stops the deploy if a content file has a mistake or the orbit layout breaks.
+      # Stops the deploy if a content file has a mistake.
       - run: npm run check
-      - run: npm run test:orbit
 
       # Fetches fresh game stats (hidden if Roblox can't be reached), then builds.
       - run: npm run build

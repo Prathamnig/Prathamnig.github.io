@@ -1,199 +1,162 @@
 # Pratham's portfolio
 
-My personal site: paper white and ink black, a giant "Explore my worlds" headline, and my photo standing in front of it in 3D with my seven accounts orbiting on three rings. A loading screen counts in, then the page shows my games (with live Roblox numbers), what I do, my experience and how to reach me.
+My personal site. A marigold fills in while it loads, then you pick how to look around:
+
+| View | What it is |
+| --- | --- |
+| **Infinite gallery** | An endless wall of my games, numbers and crafts. Drag, scroll or use the arrow keys; it wraps forever in every direction. |
+| **Dynamic hand** | A blocky glove. Each section is a gesture: thumbs up for About, pointing at Projects, an open hand for Craft, four fingers for 4+ years of Experience, "call me" for Contact. |
+| **Zero gravity** | A blocky astronaut floats in space on a spiral tether while my projects orbit it. Drag to spin the orbit, tap a card to open it. |
+| **Classic** | One calm page to scroll and read. The best view for screen readers and keyboard users. |
+
+The site remembers the last view you picked, and the button at the bottom of every view switches to another. Each view has its own address, so you can link straight to one: `/#/gallery`, `/#/hand`, `/#/space`, `/#/classic` (`/#/` is the picker).
 
 Live at **https://prathamnig.github.io**
 
-Everything you'd normally want to change lives in three places:
+Everything you'd normally change lives in three places:
 
 | What | Where |
 | --- | --- |
-| Words, games, work, links | `src/content/` |
-| Colours, fonts, spacing | `src/styles/tokens.css` |
-| Photo, thumbnails, screenshots, sounds | `public/` |
+| Words, games, projects, work, links | `src/content/` |
+| Colours, fonts, spacing, motion | `src/styles/tokens.css` |
+| Thumbnails, screenshots, sounds, 3D model | `public/` |
 
-You never need to open the files in `src/components/` to update the site.
+You never need to open `src/components/` or `src/modes/` to update the site.
 
 ---
 
-## 1. Run the site on your computer
+## 1. Run it on your computer
 
-You need **Node.js** (the "LTS" version from https://nodejs.org) and **Git**.
+You need **Node.js 22.18 or newer** (the LTS from https://nodejs.org) and **Git**.
 
-The first time, open this folder in VS Code, open the terminal (**Terminal → New Terminal**) and run:
+The first time, open this folder in VS Code, open the terminal (**Terminal > New Terminal**) and run:
 
 ```
 npm install
 ```
 
-Then, every time you want to work on the site:
+Then, every time:
 
 ```
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser. Leave the terminal running: the page updates by itself every time you save a file. Press `Ctrl + C` in the terminal to stop it.
+Open **http://localhost:5173**. The page updates when you save a file. Press `Ctrl + C` in the terminal to stop.
 
-In VS Code you can also use **Terminal → Run Task → Run the site locally**.
+To see the loading screen again, open the browser's developer tools, then **Application > Local storage**, and delete `pratham.seen` (or use a private window).
 
-Grey dashed boxes marked "Placeholder, only shown in npm run dev" show where content is still missing. They never appear on the live site.
+VS Code tasks (**Terminal > Run Task**) do the same: *Run the site locally*, *Build the site*, *Check my content*.
 
-## 2. Change the words
+## 2. Change text
 
-Open `src/content/profile.ts`. Every piece of text on the page is there, with a short comment above it saying where it shows up. Change the text between the quotes and save.
+All words are in `src/content/profile.ts`: your intro line, the picker, the four view names, the big numbers, About, Experience and Contact. Each field has a comment saying where it shows.
 
-- If your text has an apostrophe (like `I'm`), keep the double quotes around it: `"I'm"`.
-- The headline is `hero.lineOne` and `hero.lineTwo`. The loading screen words are in `loader.words`.
-- The big numbers under the hero are in `figures`, and the experience rows in `experience.rows`.
-- Only write things that are true. No rounding numbers up.
+Only write things that are true. The numbers in `figures` and the experience lanes come from your brief: keep them as they are unless they change.
 
 ## 3. Change colours and fonts
 
-Open `src/styles/tokens.css`. Each colour has a name and a comment, for example:
+Open `src/styles/tokens.css`. Every colour has a name and a comment. Change a hex value, save, and every view follows, including the 3D scene (`--scene-*`).
 
-```css
---paper: #ecebe7; /* page background */
+Marigold is only ever a fill behind dark text. Don't use it for text on the light background: it fails contrast.
+
+## 4. Add or change projects
+
+**A Roblox game:** add a block to `src/content/games.ts`:
+
+```ts
+{
+  name: 'My New Game',
+  placeId: 1234567890,   // the number in roblox.com/games/<this>/...
+  ownedByMe: true,       // false for group games, and add studioRole: 'Admin'
+},
 ```
 
-Change the `#ecebe7` part to any colour code and save. The 3D scene reads `--scene-ring` (rings and beads) when it starts.
+Then run `npm run games:thumbs` to download its thumbnail into `public/games/` and add `thumbnail` and `thumbnailAlt` to the block. Genre, visits, favourites, server size and the created date are fetched from Roblox on every build. `featured: true` moves a game to the front.
 
-The 3D scene only runs on devices with a real graphics chip. Phones and computers without one (and browsers with WebGL turned off) get a still version of the same picture, so the page never stutters.
+**Anything else (a website, a tool):** add a block to `src/content/projects.ts` with a title, a one-line summary, what it's built with, links and an optional picture in `public/projects/`.
 
-Keep text readable: dark text on light backgrounds and light text on dark ones. If you're unsure, paste both colours into https://webaim.org/resources/contrastchecker/ and make sure it says **Pass** for "WCAG AA".
+## 5. Add work samples and sounds
 
-## 4. Change your photo
+`src/content/work.ts` has commented examples for screenshots, short VFX loops, YouTube videos (loaded only when someone presses play), before/after pairs and sounds. Put the files in `public/work/` or `public/sfx/`. A craft only opens to show work once it has at least one item.
 
-The site uses two versions of your photo:
+## 6. Use your own 3D character in Zero gravity
 
-- `public/media/portrait-cut.webp`: you with the background removed (transparent), head and shoulders, about 344 x 640. This one stands in front of the headline. The site shows it in black and white; pointing at it (or tapping it) shows it in colour.
-- `public/media/portrait.jpg`: the normal photo, used in the About section and the share picture.
+The astronaut is drawn in code, so nothing needs downloading. To use your own model instead, export it as a `.glb` (Blender: **File > Export > glTF 2.0**, format *glTF Binary*), keep it under about 3 MB, put it in `public/models/`, and set `space.characterModel` in `profile.ts` to `'models/your-file.glb'`. It is scaled to fit automatically.
 
-1. Replace either file, keeping the same name.
-2. In `src/content/profile.ts`, update `photo.alt` so it describes the new photo.
-3. If your face sits higher or lower in the new cut-out, adjust `FACE` in `src/components/orbit/orbitMath.ts` and run `npm run test:orbit`.
-4. Run `npm run share-image` to remake the preview picture people see when you share the link.
-
-Photos straight from a phone can carry the place they were taken. Before adding one on Windows, right-click the file → **Properties → Details → Remove Properties and Personal Information**, and remove everything.
-
-## 5. Change your links
-
-Open `src/content/links.ts`. Each link has a name, handle, address (`url`), colour, ring (1 = inner, 3 = outer) and starting angle.
-
-After changing ring or angle, run:
-
-```
-npm run test:orbit
-```
-
-It checks every point of the orbit to make sure no link covers your face or falls off the edge. If it reports a problem, try a different angle.
-
-## 6. Add a game
-
-The "Games" section stays hidden on the live site until there is at least one game.
-
-1. Open `src/content/games.ts`.
-2. Copy one game block and change it. The `placeId` is the number in the game's link: `roblox.com/games/`**`1234567890`**`/...` `studioRole` is your role in the group that publishes it (leave it out for your own games). `note` is an optional true line, for example what you made in it.
-3. Set `thumbnail: 'games/<placeId>.webp'` and run `npm run games:thumbs` to download the picture into `public/games/`. If Roblox has no picture yet, leave `thumbnail` out and the card shows the name instead.
-4. Run `npm run check`.
-
-On a computer the games show as a list; pointing at a name shows that game large, tilting toward the mouse. On a phone they are cards you swipe sideways. Once you have five or more games from both your account and studios, "Studio games" and "My account" filter buttons appear.
-
-**Player numbers:** each build fetches "Playing now" and "Visits" from Roblox, and the live site refreshes them once a day. "Playing now" is a live count, not your peak CCU, and the site labels it that way. If Roblox can't be reached, the numbers are hidden and the site still goes live.
-
-If someone else owns a game you worked on, ask them before using its thumbnail.
-
-## 7. Add work to "What I do"
-
-Open `src/content/work.ts`. Each item belongs to a craft row (`ui`, `game`, `vfx`, `sfx`, `video` or `web`). A row opens only once it has work in it. There are examples at the bottom of the file:
-
-| Kind | Use it for | Put the file in |
-| --- | --- | --- |
-| `image` | UI screenshots (open full size, arrow keys to move) | `public/work/` |
-| `loop` | Short silent VFX clips, `.mp4`, under about 4 MB, plus a still `poster` image | `public/work/` |
-| `youtube` | Video edits on YouTube; nothing loads until someone clicks play | (none) |
-| `compare` | Before and after pairs with a slider | `public/work/` |
-| `sound` | Your own sound effects, `.mp3` or `.ogg` | `public/sfx/` |
-
-Keep images small: export screenshots as `.webp` or `.jpg`, about 1600 pixels wide.
-
-## 8. Commission notice
-
-In `src/content/profile.ts`, under `commissions`:
-
-- `show: true` shows the notice in the contact section (`false` hides it; it starts hidden).
-- `open: true` says you're taking commissions, `false` says you're not.
-
-## 9. Check your changes
+## 7. Check your work
 
 ```
 npm run check
 ```
 
-This lists anything wrong in plain English: missing files, empty alt text, broken links. Fix what it says, then:
+Reports missing files, missing alt text and badly formed links in plain English. The deploy stops if this fails, so a typo never goes live.
 
-```
-npm run build
-```
+With `npm run dev` (or `npm run preview`) running, in a second terminal:
 
-If both finish without errors, you're ready to publish.
-
-Other checks (start `npm run dev` first in another terminal):
-
-| Command | What it checks |
+| Command | What it does |
 | --- | --- |
-| `npm run test:orbit` | No link covers your face or falls off the edge of the stage |
-| `npm run verify:links` | The seven links match the list in your original brief (it will complain after you change a link on purpose; that's expected) |
-| `npm run shots` | Screenshots at six screen sizes, saved in `test-results/shots/` |
-| `npm run test:ui` | Keyboard, touch, reduced motion, and the version without 3D |
+| `npm run test:ui` | Clicks through all views like a visitor: loading screen, remembering the view, gallery drag, hand keyboard tabs, zero gravity list, no-WebGL fallback, reduced motion, Discord copy, link safety. |
+| `npm run shots` | Screenshots every view at 360, 390, 844 (landscape), 768, 1440 and 1920 px wide into `test-results/shots/`, and reports any sideways scrolling or console errors. |
+| `npm run share-image` | Remakes `public/og.png` (the link preview) and `public/projects/portfolio.webp` from the view picker. |
+| `npm run verify:links` | Compares the seven links with your private brief. |
 
-## 10. Publish (deploy)
+## 8. Publish
 
-The site publishes itself with GitHub Actions every time you push to `main`.
-
-**First time only, on github.com:**
-
-1. Create a public repository named exactly **`Prathamnig.github.io`** (no README, no licence; this folder already has everything).
-2. In the repository, open **Settings → Pages**. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Push this folder (the commands GitHub shows under "push an existing repository").
-
-**Every time after that:**
+Every push to `main` builds and publishes the site with GitHub Actions (`.github/workflows/deploy.yml`). It also rebuilds once a day at 03:17 UTC so the Roblox numbers stay fresh.
 
 ```
 git add -A
-git commit -m "Say what you changed"
+git commit -m "Describe what you changed"
 git push
 ```
 
-Watch it publish on the repository's **Actions** tab. It takes about two minutes. A green tick means it's live.
+Watch it on the **Actions** tab of the repository; the site updates a minute or two after it turns green.
 
-**Daily stats refresh:** GitHub turns off scheduled workflows in public repositories that have had no activity for 60 days. If the player numbers stop updating, open the **Actions** tab, click **Deploy to GitHub Pages** on the left, and press **Enable workflow**. Any push also counts as activity.
+One-time GitHub setting (already done for this repo): **Settings > Pages > Build and deployment > Source: GitHub Actions**.
 
-## 11. Undo a bad change
+GitHub turns off scheduled workflows in a public repo after 60 days without a commit. If the daily refresh stops, open **Actions > Deploy to GitHub Pages** and press **Enable workflow** (or push any commit).
 
-- **Not committed yet:** in VS Code, open **Source Control** (the branch icon on the left), right-click the file and choose **Discard Changes**.
-- **Already pushed:** the quickest fix is to put the last good version back live. On GitHub, open **Actions**, click the last run that worked, and press **Re-run all jobs**. That republishes the older version. Then fix the files and push again.
-- **Undo the last commit for good:**
+### Hosting on Vercel instead
 
-  ```
-  git revert HEAD
-  git push
-  ```
+Import the repo at https://vercel.com/new. It detects Vite: build command `npm run build`, output folder `dist`. `vercel.json` adds security headers that GitHub Pages can't send (`X-Frame-Options`, `Permissions-Policy` and others).
 
-  This adds a new commit that cancels the last one, so nothing is lost.
+## 9. Undo a bad change
 
-## What's in this folder
+Before you commit: in VS Code's **Source Control** panel, right-click the file and choose **Discard Changes**.
 
-| Path | What it is |
-| --- | --- |
-| `src/content/` | Your words, links, games and work |
-| `src/styles/tokens.css` | Colours, fonts, spacing |
-| `public/` | Files served as they are: photo, thumbnails, work, sounds, share image |
-| `src/components/` | How the page is built (you don't need to touch this) |
-| `scripts/` | The check, test and download helpers behind the `npm run` commands |
-| `.github/workflows/deploy.yml` | The automatic publish |
+After you pushed: find the commit on GitHub (**Commits**), then run
 
-## Credits
+```
+git revert <commit id>
+git push
+```
 
-- Fonts: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Figtree](https://github.com/erikdkennedy/figtree), both under the SIL Open Font License (copies in `public/fonts/`).
-- Platform icons: [Simple Icons](https://simpleicons.org), CC0. The brand names and logos belong to their owners.
-- 3D: [three.js](https://threejs.org) with [React Three Fiber](https://r3f.docs.pmnd.rs).
+This adds a new commit that undoes it, and the site republishes.
+
+---
+
+## How it's built
+
+- **Vite + React 19 + TypeScript**, plain CSS Modules. No UI or animation library: springs are a 60-line damped spring (`src/lib/spring.ts`), CSS uses a `linear()` spring curve (`--spring`).
+- **three.js** only in Zero gravity, loaded after the page has painted and the browser is idle. Shaders compile in the background where the browser supports it; frames are drawn only when something moves.
+- Each view is its own chunk, so visitors download only the view they open.
+- **Accessibility**: real links and buttons everywhere, a skip link, visible focus (graphite ring with a marigold halo), sheets built on `<dialog>` (focus stays inside, Escape closes, focus returns), the hand's sections are an ARIA tablist with arrow keys, the gallery's repeated copies are hidden from screen readers and tab order, the 3D canvas is hidden from screen readers with every project also listed as a button. `prefers-reduced-motion` starts everything paused and makes springs snap; a pause button sits in every moving view.
+- **Security**: a Content-Security-Policy `<meta>` tag in the built site (only the site's own scripts; frames only from YouTube's privacy-enhanced player), every new-tab link has `rel="noopener noreferrer"`, no API keys, no tracking, no forms. Roblox numbers are fetched at build time, never from visitors' browsers.
+- Browsers without WebGL (or when the graphics driver drops it) get a designed fallback in Zero gravity with every project listed.
+
+### Folder map
+
+```
+src/
+  content/         profile.ts, games.ts, projects.ts, work.ts, links.ts, stats.json (generated)
+  styles/          tokens.css (all design values), global.css, not-found.css
+  lib/             modes.ts (views, addresses, remembering), spring.ts, motion.tsx, projects.ts
+  components/      Loader, Marigold (the logo), Sheet, Switcher, picker/, content/ (shared blocks), craft/
+  modes/
+    gallery/       Gallery.tsx: the endless wall
+    hand/          Hand.tsx (the glove and its springs), HandView.tsx (gestures, tabs, panels)
+    space/         SpaceView.tsx (page), scene.ts (three.js), webgl.ts
+    classic/       Classic.tsx
+public/            fonts, games/ thumbnails, projects/, favicon, share image
+scripts/           check, fetch-stats, test-ui, shots, share-image, favicon, verify-links
+```

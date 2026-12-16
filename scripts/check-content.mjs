@@ -6,6 +6,7 @@ import { links } from '../src/content/links.ts'
 import { profile } from '../src/content/profile.ts'
 import { games } from '../src/content/games.ts'
 import { crafts, work } from '../src/content/work.ts'
+import { extraProjects } from '../src/content/projects.ts'
 
 const problems = []
 const notes = []
@@ -46,9 +47,7 @@ function checkUrl(url, where) {
 }
 
 // Profile
-checkFile(profile.photo.src, 'Your photo (profile.ts, photo.src)')
-checkFile(profile.photo.cutout, 'Your cut-out photo (profile.ts, photo.cutout)')
-checkAlt(profile.photo.alt, 'Your photo (profile.ts, photo.alt)')
+if (profile.space.characterModel) checkFile(profile.space.characterModel, 'Your 3D model (profile.ts, space.characterModel)')
 checkUrl(profile.siteUrl, 'Site address (profile.ts, siteUrl)')
 if (!profile.siteUrl.endsWith('/')) problems.push('Site address (profile.ts, siteUrl): end it with a / so share images load.')
 if (!existsSync(pub('og.png'))) problems.push('The share image public/og.png is missing. Run: npm run share-image')
@@ -63,7 +62,6 @@ links.forEach((l, i) => {
   if (!l.handle) problems.push(`${where}: the handle is empty.`)
   checkUrl(l.url, where)
   if (!/^#[0-9a-f]{6}$/i.test(l.color)) problems.push(`${where}: the colour "${l.color}" should look like #1a2b3c.`)
-  if (![1, 2, 3].includes(l.ring)) problems.push(`${where}: ring must be 1, 2 or 3.`)
   if (!/^M[\d\s.,MmLlHhVvCcSsQqTtAaZz-]+$/.test(l.icon || '')) problems.push(`${where}: the icon is not an SVG path (it should start with M).`)
 })
 
@@ -75,6 +73,24 @@ games.forEach((g, i) => {
   if (g.thumbnail) {
     checkFile(g.thumbnail, `${where}, thumbnail`)
     checkAlt(g.thumbnailAlt, `${where}, thumbnail`)
+  }
+})
+
+// Other projects
+const ids = new Set()
+extraProjects.forEach((p, i) => {
+  const where = `Project ${i + 1} (${p.title || 'no title'}) in projects.ts`
+  if (!p.id || ids.has(p.id)) problems.push(`${where}: give it an id that no other project uses.`)
+  ids.add(p.id)
+  if (!p.title) problems.push(`${where}: the title is empty.`)
+  if (!p.summary) problems.push(`${where}: the summary is empty.`)
+  if (p.image) {
+    checkFile(p.image, `${where}, image`)
+    checkAlt(p.imageAlt, `${where}, image`)
+  }
+  for (const l of p.links) {
+    if (!l.label) problems.push(`${where}: a link has no label.`)
+    checkUrl(l.url, where)
   }
 })
 
@@ -106,7 +122,7 @@ work.forEach((w, i) => {
   }
 })
 
-console.log(`Checked: photo, ${links.length} links, ${games.length} games, ${work.length} work items.`)
+console.log(`Checked: ${links.length} links, ${games.length} games, ${extraProjects.length} other projects, ${work.length} work items.`)
 if (notes.length) {
   console.log('\nWorth a look:')
   for (const n of notes) console.log(' - ' + n)
