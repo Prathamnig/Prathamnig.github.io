@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T20:30:53.070Z",
+  "updated": "2026-12-16T12:10:36.359Z",
   "games": {
     "109080781775824": {
       "studio": "Bhondu Community",
@@ -11,16 +11,16 @@
       "maxPlayers": 40,
       "created": "2026-04-13T19:14:38.866Z",
       "updated": "2026-11-26T04:43:29.322Z",
-      "visits": 1990006,
-      "playing": 18,
-      "favorites": 81036,
+      "visits": 2045903,
+      "playing": 25,
+      "favorites": 83205,
       "likes": {
-        "up": 791,
-        "down": 179
+        "up": 801,
+        "down": 182
       }
     },
     "80968788477163": {
-      "studio": "Bhondu Community",
+      "studio": "alish4_19",
       "studioType": "Group",
       "genre": [
         "Entertainment",
@@ -28,13 +28,13 @@
       ],
       "maxPlayers": 60,
       "created": "2026-05-30T18:39:39.649Z",
-      "updated": "2026-11-29T16:29:32.477Z",
-      "visits": 898858,
-      "playing": 19,
-      "favorites": 39494,
+      "updated": "2026-12-12T14:17:41.134Z",
+      "visits": 970666,
+      "playing": 41,
+      "favorites": 42488,
       "likes": {
-        "up": 393,
-        "down": 44
+        "up": 402,
+        "down": 45
       }
     },
     "80079030804356": {
@@ -46,9 +46,9 @@
       "maxPlayers": 49,
       "created": "2025-09-10T07:50:18.677Z",
       "updated": "2026-10-29T13:55:51.126Z",
-      "visits": 214574,
+      "visits": 214644,
       "playing": 0,
-      "favorites": 4864,
+      "favorites": 4856,
       "likes": {
         "up": 398,
         "down": 69
@@ -61,7 +61,7 @@
       "maxPlayers": 50,
       "created": "2026-08-10T14:34:46.177Z",
       "updated": "2026-11-17T01:44:05.432Z",
-      "visits": 11314,
+      "visits": 11377,
       "playing": 0,
       "favorites": 62,
       "likes": {
@@ -76,9 +76,9 @@
       "maxPlayers": 20,
       "created": "2026-06-16T10:46:52.343Z",
       "updated": "2026-11-14T10:55:22.218Z",
-      "visits": 4821,
+      "visits": 4923,
       "playing": 0,
-      "favorites": 12,
+      "favorites": 13,
       "likes": {
         "up": 3,
         "down": 1
@@ -91,9 +91,9 @@
       "maxPlayers": 50,
       "created": "2026-02-21T10:12:01.423Z",
       "updated": "2026-05-01T23:45:45.966Z",
-      "visits": 2420,
+      "visits": 2421,
       "playing": 0,
-      "favorites": 258,
+      "favorites": 257,
       "likes": {
         "up": 9,
         "down": 7

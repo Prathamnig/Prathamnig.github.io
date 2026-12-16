@@ -1,11 +1,9 @@
-// Everything written about you on the site. Change the words here; the page
+// Everything written about you on the site. Change the words here; every view
 // updates when you save. Only write things that are true.
 
 export const profile = {
   // Your name as it appears on the site.
   name: 'Pratham',
-  // The small logo text in the top-left corner.
-  logo: 'PRATHAM',
 
   // The site's public address. Used for share previews.
   siteUrl: 'https://prathamnig.github.io/',
@@ -15,27 +13,42 @@ export const profile = {
   description:
     'Roblox developer for 4+ years. I make games, game UI, VFX and SFX, edit video and build websites.',
 
-  // Loading screen. The words cycle while the page gets ready.
+  // One line under your name on the view picker and the classic page.
+  intro: 'I make Roblox games, and the UI, effects, sound and video around them.',
+
+  // Loading screen. The words change as the flower fills in.
   loader: {
-    words: ['Loading worlds', 'Placing parts', 'Tuning sounds', 'Ready'],
+    words: ['Placing parts', 'Loading thumbnails', 'Tuning sounds', 'Ready'],
   },
 
-  hero: {
-    // The giant headline. Line two fades out like in the reference post.
-    lineOne: 'Explore my',
-    lineTwo: 'Worlds',
-    // Bottom-left corner.
-    cornerTop: 'Roblox developer',
-    cornerBottom: '4+ years',
-    // Bottom-right corner: one short sentence, then a short list.
-    blurb: 'I make Roblox games and the things around them: the UI, the effects, the sound, the video and the website.',
-    list: ['Game UI', 'VFX and SFX', 'Video editing', 'Websites'],
-    // Hints next to the 3D orbit.
-    orbitHintPointer: 'Drag to spin. Point at an icon to see the account.',
-    orbitHintTouch: 'Tap an icon once to see the account, again to open it.',
+  // The view picker shown after the loading screen.
+  picker: {
+    heading: 'How do you want to look around?',
+    note: 'You can switch views any time from the button at the bottom of the screen.',
+    lastUsed: 'Last time',
   },
 
-  // Big numbers in the band under the hero. Keep them true: no rounding up.
+  // The four views. Change the names and one-line descriptions here.
+  modes: {
+    gallery: {
+      name: 'Infinite gallery',
+      text: 'Drag around an endless wall of my games and work.',
+    },
+    hand: {
+      name: 'Dynamic hand',
+      text: 'Each gesture opens a part of the site. Point at one.',
+    },
+    space: {
+      name: 'Zero gravity',
+      text: 'A builder floats in space with my projects in orbit.',
+    },
+    classic: {
+      name: 'Classic',
+      text: 'One page to scroll and read. Best with a screen reader.',
+    },
+  },
+
+  // Big numbers. Keep them true: no rounding up.
   figures: [
     { figure: '4+', text: 'years making Roblox games' },
     { figure: '1,000+', text: 'players at once on games I made' },
@@ -43,12 +56,12 @@ export const profile = {
     { figure: '1+', text: 'year building websites' },
   ],
 
-  games: {
-    heading: 'Games',
+  projects: {
+    heading: 'Projects',
     intro:
-      'Games from my own account and from the studios I work in. Visits and favourites come straight from Roblox and refresh every day.',
+      'Games from my own Roblox account and from the groups I work in, plus this website. Visits and favourites come straight from Roblox.',
     // Small print under the list.
-    footnote: 'Studio role is the role Roblox shows for me in that group.',
+    footnote: 'For group games, the role is the one Roblox shows for me in that group.',
   },
 
   craft: {
@@ -56,27 +69,38 @@ export const profile = {
     intro: 'Four years on Roblox taught me every part of shipping a game. These are the parts I am best at.',
   },
 
-  // The experience rows. years is shown huge, so keep it short.
+  // The experience timeline. years: how long, counted back from today.
+  // atLeast: true draws a fading tail, because the real start is earlier
+  // than the bar shows ("4+ years").
   experience: {
     heading: 'Experience',
-    rows: [
+    intro: 'How long I have been doing each thing, counted back from today.',
+    lanes: [
       {
-        years: '4+',
-        unit: 'years',
         title: 'Roblox development',
+        years: 4,
+        atLeast: true,
+        label: '4+ years',
         text: 'Games across many genres. UI design, game design and planning, VFX and SFX.',
+        // true puts a dot on this lane for each game, on the date Roblox
+        // says it was created.
+        showGames: true,
       },
       {
-        years: '2',
-        unit: 'years',
         title: 'Video editing',
+        years: 2,
+        atLeast: false,
+        label: '2 years',
         text: 'Cutting, pacing and sound for video.',
+        showGames: false,
       },
       {
-        years: '1+',
-        unit: 'year',
         title: 'Website development',
-        text: 'Building and publishing websites.',
+        years: 1,
+        atLeast: true,
+        label: '1+ year',
+        text: 'Building and publishing websites, including this one.',
+        showGames: false,
       },
     ],
   },
@@ -102,13 +126,12 @@ export const profile = {
     closedText: 'Not taking commissions right now',
   },
 
-  // Your photos. Put the files in public/media/.
-  // src: the original photo (used in the share image and as a fallback).
-  // cutout: the same photo with the background removed (a .webp or .png with
-  //         transparency), shown in front of the headline.
-  photo: {
-    src: 'media/portrait.jpg',
-    cutout: 'media/portrait-cut.webp',
-    alt: 'Pratham, wearing glasses and a black hoodie.',
+  // Zero gravity. The character is an original blocky astronaut drawn in
+  // code. To use your own 3D model instead, put a .glb file in public/models/
+  // and write its path here, e.g. 'models/me.glb'. Leave it empty for the
+  // astronaut.
+  space: {
+    characterModel: '',
+    characterName: 'a blocky astronaut',
   },
 }

@@ -1,0 +1,151 @@
+.preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--porcelain-2);
+}
+.preview[data-mode='space'] {
+  background: radial-gradient(circle at 50% 135%, #2a3550 0 40%, transparent 40.5%), var(--void);
+}
+
+/* Gallery: a wall of tiles sliding diagonally, forever. */
+.wall {
+  position: absolute;
+  inset: -30%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  rotate: -8deg;
+  animation: drift 7s linear infinite;
+}
+.cell {
+  border-radius: 5px;
+  background: var(--white);
+  box-shadow: 0 1px 0 rgb(21 25 27 / 0.08);
+}
+.cell[data-warm='true'] {
+  background: var(--marigold);
+}
+@keyframes drift {
+  to {
+    translate: -25% -25%;
+  }
+}
+
+/* Hand: fingers dip one after another, like counting. */
+.hand {
+  position: absolute;
+  inset: 8% 14%;
+  width: 72%;
+  height: 84%;
+}
+.palm,
+.finger,
+.thumb {
+  fill: var(--white);
+  stroke: var(--graphite);
+  stroke-width: 2;
+}
+.finger {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: count 2.4s var(--ease-out) infinite;
+}
+.finger:nth-of-type(2) {
+  fill: var(--marigold);
+}
+@keyframes count {
+  0%,
+  55%,
+  100% {
+    scale: 1 1;
+  }
+  25% {
+    scale: 1 0.45;
+  }
+}
+
+/* Zero gravity: a little astronaut bobbing with a moon in orbit. */
+.space {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.astro {
+  position: relative;
+  width: 22%;
+  aspect-ratio: 0.8;
+  border-radius: 6px;
+  background: var(--scene-suit);
+  animation: bob 3.2s ease-in-out infinite;
+}
+.visor {
+  position: absolute;
+  inset: 16% 16% 48%;
+  border-radius: 3px;
+  background: var(--scene-visor);
+  box-shadow: inset -3px 0 0 var(--marigold);
+}
+@keyframes bob {
+  50% {
+    translate: 0 -12%;
+    rotate: 8deg;
+  }
+}
+.orbit {
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 2.4;
+  border: 1px solid rgb(233 238 240 / 0.28);
+  border-radius: 50%;
+  rotate: -12deg;
+  animation: spin 5s linear infinite;
+}
+.moon {
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--marigold);
+}
+@keyframes spin {
+  to {
+    rotate: 348deg;
+  }
+}
+
+/* Classic: a plain page. */
+.page {
+  position: absolute;
+  inset: 16% 18%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.page span {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--porcelain-3);
+}
+.page .lineBig {
+  height: 10px;
+  width: 80%;
+  background: var(--graphite);
+  margin-bottom: 3px;
+}
+.page .lineShort {
+  width: 55%;
+}
+.page .block {
+  flex: 1;
+  margin-top: 4px;
+  border-radius: 5px;
+  background: var(--white);
+}

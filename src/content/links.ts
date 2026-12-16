@@ -1,12 +1,13 @@
-// Your social links. This list drives the orbit, the contact list and the
-// link check (npm run verify:links).
+// Your social links. This list drives the contact list in every view, the
+// text shown to visitors without JavaScript, and the link check
+// (npm run verify:links).
 //
 // name: shown on hover and in the contact list
 // handle: your username on that platform
 // url: where the link goes (must start with https://)
 // color: the platform colour, used only on hover and keyboard focus
-// ring: which orbit ring the node sits on (1 = inner, 3 = outer)
-// startAngle: where on its ring the node starts, in degrees
+// ring, startAngle: copied from the brief's link list so the link check can
+//   compare them; the site itself doesn't use them any more
 // icon: an SVG path drawn in a 24 x 24 box (from Simple Icons, CC0)
 
 export type SocialLink = {

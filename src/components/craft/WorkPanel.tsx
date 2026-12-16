@@ -20,7 +20,7 @@ export function WorkPanel({ id, title, items, onClose }: Props) {
       <div className={styles.top}>
         <h3 className={styles.title}>{title}</h3>
         <button type="button" className={styles.close} onClick={onClose}>
-          Close door
+          Close
         </button>
       </div>
 

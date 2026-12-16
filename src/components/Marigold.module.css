@@ -1,0 +1,21 @@
+.flower {
+  overflow: visible;
+}
+
+.floret {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 520ms var(--spring);
+}
+.floret[data-band='deep'] {
+  fill: var(--marigold-deep);
+}
+.floret[data-band='mid'] {
+  fill: var(--marigold);
+}
+.floret[data-band='rim'] {
+  fill: var(--marigold-light);
+}
+.floret[data-on='false'] {
+  transform: scale(0);
+}

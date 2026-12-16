@@ -3,7 +3,7 @@
   gap: var(--space-6);
   margin-top: var(--space-7);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--gray-800);
+  border-top: 1px solid var(--porcelain-3);
 }
 
 .top {
@@ -21,16 +21,16 @@
 .close {
   min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1.5px solid var(--gray-500);
+  border: 1.5px solid var(--muted);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--white);
+  color: var(--graphite);
   font-weight: 600;
   cursor: pointer;
 }
 
 .close:hover {
-  border-color: var(--white);
+  border-color: var(--graphite);
 }
 
 .grid {
@@ -59,7 +59,7 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--radius-sm);
-  outline: 1px solid var(--gray-800);
+  outline: 1px solid var(--porcelain-3);
 }
 
 .thumbTitle {
@@ -68,7 +68,7 @@
 
 .thumb:hover .thumbTitle {
   text-decoration: underline;
-  text-decoration-color: var(--silver-300);
+  text-decoration-color: var(--graphite-2);
 }
 
 .piece {
@@ -79,11 +79,11 @@
 }
 
 .caption {
-  color: var(--gray-500);
+  color: var(--muted);
 }
 
 .caption strong {
-  color: var(--white);
+  color: var(--graphite);
   font-weight: 650;
 }
 
@@ -91,7 +91,7 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-sm);
-  background: var(--gray-950);
+  background: var(--porcelain-2);
   aspect-ratio: 16 / 9;
 }
 
@@ -112,7 +112,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: rgb(5 5 5 / 0.82);
-  color: var(--white);
+  color: var(--graphite);
   font-size: var(--text-sm);
   font-weight: 600;
   cursor: pointer;
@@ -126,8 +126,8 @@
   width: 100%;
   height: 100%;
   border: 0;
-  background: var(--gray-950);
-  color: var(--white);
+  background: var(--porcelain-2);
+  color: var(--graphite);
   font-weight: 650;
   cursor: pointer;
 }
@@ -138,12 +138,12 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: var(--silver-300);
-  color: var(--black);
+  background: var(--graphite-2);
+  color: var(--white);
 }
 
 .youtubeNote {
-  color: var(--gray-500);
+  color: var(--muted);
   font-size: var(--text-sm);
   font-weight: 400;
 }

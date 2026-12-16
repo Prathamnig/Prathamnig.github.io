@@ -3,7 +3,7 @@
   overflow: hidden;
   border-radius: var(--radius-sm);
   aspect-ratio: 16 / 9;
-  background: var(--gray-950);
+  background: var(--porcelain-2);
 }
 
 .img {
@@ -25,7 +25,7 @@
   left: var(--pos);
   width: 2px;
   margin-left: -1px;
-  background: var(--white);
+  background: var(--graphite);
   pointer-events: none;
 }
 
@@ -37,9 +37,9 @@
   width: 28px;
   height: 28px;
   margin: -14px 0 0 -14px;
-  border: 2px solid var(--white);
+  border: 2px solid var(--graphite);
   border-radius: 50%;
-  background: var(--black);
+  background: var(--white);
 }
 
 .tag {
@@ -48,7 +48,7 @@
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   background: rgb(5 5 5 / 0.82);
-  color: var(--white);
+  color: var(--graphite);
   font-size: var(--text-sm);
   font-weight: 600;
   pointer-events: none;
@@ -75,6 +75,6 @@
 }
 
 .wrap:has(.range:focus-visible) {
-  outline: 2px solid var(--white);
+  outline: 2px solid var(--graphite);
   outline-offset: 3px;
 }

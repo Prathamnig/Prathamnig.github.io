@@ -4,47 +4,29 @@
   display: grid;
   align-content: center;
   justify-items: center;
-  gap: var(--space-6);
+  gap: var(--space-5);
   min-height: 100svh;
   padding: var(--space-7) var(--gutter);
   text-align: center;
 }
 
-.nf-logo {
-  position: absolute;
-  top: var(--space-5);
-  left: var(--gutter);
-  font-family: var(--font-display);
-  font-weight: 700;
+.nf-mark {
+  width: 64px;
+  height: 64px;
 }
 
 .nf-big {
-  display: grid;
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(4rem, 1rem + 15vw, 14rem);
-  line-height: 0.84;
+  font-weight: 750;
+  font-size: clamp(3rem, 1rem + 9vw, 8rem);
+  line-height: 0.9;
   letter-spacing: -0.05em;
-  text-transform: uppercase;
-}
-
-.nf-fade {
-  font-size: 0.42em;
-  background: linear-gradient(to bottom, var(--ink) 8%, #8a8986 52%, var(--fade-to) 96%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  max-width: 10ch;
 }
 
 .nf-text {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-4);
-}
-
-.nf-text p {
   max-width: 36ch;
-  color: var(--ink-2);
+  color: var(--graphite-2);
   font-size: var(--text-lg);
 }
 
@@ -54,8 +36,8 @@
   min-height: 48px;
   padding: 0 var(--space-5);
   border-radius: var(--radius-pill);
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 700;
+  background: var(--marigold);
+  color: var(--on-marigold);
+  font-weight: 650;
   text-decoration: none;
 }

@@ -1,0 +1,452 @@
+/* Shared content blocks. They read --muted, --hair and --surface, which
+   switch for the night (zero gravity) sheet in global.css. */
+
+.small {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- Project detail ---------- */
+.detail {
+  display: grid;
+  gap: var(--space-4);
+}
+.detailHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.detailTitle {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.tags {
+  display: flex;
+  gap: var(--space-2);
+}
+.tag {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+}
+.tagWarm {
+  background: var(--marigold);
+  border-color: transparent;
+  color: var(--on-marigold);
+}
+.summary {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--hair);
+  border: 1px solid var(--hair);
+}
+.fact {
+  flex: 1 1 118px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+}
+.fact dt {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.fact dd {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.stackRow {
+  display: grid;
+  gap: var(--space-2);
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.stack li {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  border: 1px solid var(--hair);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    scale var(--dur-quick) var(--spring),
+    background var(--dur-quick) var(--ease-out);
+}
+.primary {
+  background: var(--marigold);
+  color: var(--on-marigold);
+}
+.primary:hover {
+  background: var(--marigold-light);
+}
+.secondary {
+  border: 1px solid var(--hair);
+  background: var(--surface);
+}
+.secondary:hover {
+  border-color: var(--muted);
+}
+.primary:active,
+.secondary:active {
+  scale: 0.96;
+}
+.footnote {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+  --label-w: minmax(0, 15rem);
+  position: relative;
+}
+.lanes {
+  display: grid;
+  gap: var(--space-5);
+}
+.lane {
+  display: grid;
+  gap: var(--space-3);
+}
+.laneTitle {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  line-height: 1.2;
+}
+.laneLabel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h3);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.laneBody {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 44ch;
+}
+.track {
+  position: relative;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--hair);
+}
+.bar {
+  position: absolute;
+  inset: 4px 4px 4px var(--from);
+  border-radius: var(--radius-pill);
+  background: var(--marigold);
+}
+/* "At least": a tail that fades out before the bar starts. */
+.bar[data-at-least='true']::before {
+  content: '';
+  position: absolute;
+  inset: 0 100% 0 auto;
+  width: 14%;
+  min-width: 36px;
+  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
+  background: linear-gradient(to left, var(--marigold), transparent);
+}
+.dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 3px;
+  background: var(--graphite);
+  box-shadow: 0 0 0 2px var(--marigold);
+  rotate: 45deg;
+}
+.dot:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 160%;
+  left: 50%;
+  rotate: -45deg;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--graphite);
+  color: var(--white);
+  font-size: var(--text-xs);
+  pointer-events: none;
+}
+.axis {
+  position: relative;
+  height: 1.5rem;
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.axis span {
+  position: absolute;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+.axis span:first-child {
+  translate: 0 0;
+}
+.axis span:last-child {
+  translate: -100% 0;
+}
+
+@media (min-width: 900px) {
+  .lane {
+    grid-template-columns: var(--label-w) 1fr;
+    align-items: center;
+    gap: var(--space-6);
+  }
+  .axis {
+    margin-left: calc(15rem + var(--space-6));
+  }
+}
+
+/* ---------- About ---------- */
+.about {
+  display: grid;
+  gap: var(--space-5);
+}
+.aboutLead {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+.aboutBody {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-4) var(--space-5);
+}
+.figureItem {
+  display: grid;
+  gap: var(--space-1);
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--marigold);
+}
+.figure {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.figureText {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 20ch;
+}
+
+/* ---------- Crafts ---------- */
+.crafts {
+  display: grid;
+  border-top: 1px solid var(--hair);
+}
+.craft {
+  border-bottom: 1px solid var(--hair);
+}
+.craftRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-4);
+  width: 100%;
+  padding: var(--space-4) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.craftName {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.craftText {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.craftMore {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--marigold);
+  color: var(--on-marigold);
+  font-size: var(--text-xs);
+  font-weight: 650;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  gap: var(--space-5);
+}
+.lede {
+  font-size: var(--text-lg);
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.commission {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.commissionDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.commission[data-open='true'] .commissionDot {
+  background: var(--leaf);
+}
+.discord {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hair);
+}
+.discordId {
+  font-size: var(--text-lg);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+.copy {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--graphite);
+  color: var(--white);
+  font-weight: 650;
+  transition:
+    scale var(--dur-quick) var(--spring),
+    background var(--dur-quick) var(--ease-out);
+}
+[data-night] .copy {
+  background: var(--night-text);
+  color: var(--void);
+}
+.copy:active {
+  scale: 0.95;
+}
+.copy[data-status='copied'] {
+  background: var(--leaf);
+  color: var(--white);
+}
+.copyStatus {
+  flex-basis: 100%;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.copyStatus:empty {
+  display: none;
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--space-2);
+}
+.link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-3);
+  align-items: center;
+  min-height: 60px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-quick) var(--ease-out),
+    scale var(--dur-quick) var(--spring);
+}
+.link:active {
+  scale: 0.97;
+}
+.chip {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--hair);
+  transition:
+    background var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out);
+}
+/* The platform colour shows only on hover and focus, with an outline so
+   pale brand colours (Snapchat, X) never vanish. */
+.link:hover .chip,
+.link:focus-visible .chip {
+  background: var(--platform);
+  color: var(--on-platform);
+  box-shadow: inset 0 0 0 1px rgb(21 25 27 / 0.25);
+}
+.link:hover,
+.link:focus-visible {
+  border-color: var(--muted);
+}
+.linkName {
+  font-weight: 650;
+  line-height: 1.2;
+}
+.linkHandle {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
