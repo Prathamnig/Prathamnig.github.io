@@ -10,16 +10,18 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   color-scheme: light;
-  background: var(--porcelain);
+  background: var(--fog);
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--porcelain);
-  color: var(--graphite);
-  font-family: var(--font-body);
+  /* Mist: lighter at the top, deeper toward the floor. */
+  background: linear-gradient(180deg, var(--fog-hi) 0%, var(--fog) 42%, var(--fog-lo) 100%) fixed;
+  color: var(--ink);
+  font-family: var(--font);
   font-size: var(--text-base);
+  font-weight: 420;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -45,6 +47,14 @@ dd {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+
 a {
   color: inherit;
 }
@@ -64,31 +74,38 @@ ol {
 }
 
 ::selection {
-  background: var(--marigold);
-  color: var(--on-marigold);
+  background: var(--ink);
+  color: var(--on-ink);
 }
 
-/* Focus: a graphite ring with a marigold halo, visible on light and dark. */
+/* Focus: an ink ring with a light halo, visible on fog and on dusk. */
 :focus-visible {
-  outline: 2px solid var(--graphite);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px var(--marigold);
-  border-radius: 6px;
+  box-shadow: 0 0 0 5px rgb(255 255 255 / 0.7);
+  border-radius: 8px;
 }
 [data-night] :focus-visible {
-  outline-color: var(--night-text);
+  outline-color: var(--dusk-text);
+  box-shadow: 0 0 0 5px rgb(14 18 21 / 0.7);
 }
 
-/* Local colour roles used by the shared content blocks. */
+/* Colour roles used by the shared content blocks. */
 :root {
-  --muted: var(--slate);
-  --hair: var(--line);
-  --surface: var(--white);
+  --c-text: var(--ink);
+  --c-muted: var(--muted);
+  --c-hair: var(--line);
+  --c-surface: rgb(226 231 233 / 0.55);
+  --c-solid: var(--ink);
+  --c-on-solid: var(--on-ink);
 }
 [data-night] {
-  --muted: var(--night-muted);
-  --hair: var(--glass-night-edge);
-  --surface: rgb(233 238 240 / 0.06);
+  --c-text: var(--dusk-text);
+  --c-muted: var(--dusk-muted);
+  --c-hair: var(--dusk-line);
+  --c-surface: rgb(233 237 239 / 0.07);
+  --c-solid: var(--dusk-text);
+  --c-on-solid: var(--dusk-2);
 }
 
 /* Headings that receive focus from script (so a screen reader starts in the
@@ -116,8 +133,8 @@ ol {
   left: var(--space-3);
   z-index: 300;
   padding: var(--space-3) var(--space-4);
-  background: var(--graphite);
-  color: var(--white);
+  background: var(--ink);
+  color: var(--on-ink);
   border-radius: var(--radius-pill);
   text-decoration: none;
   transform: translateY(-200%);
@@ -137,6 +154,58 @@ main:focus {
   outline: none;
 }
 
+/* A full-screen 3D canvas behind a view's interface. */
+.stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* The one primary control style: an ink pill with a chrome rim. */
+.btn-chrome {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 560;
+  text-decoration: none;
+  isolation: isolate;
+  transition:
+    scale var(--dur-quick) var(--spring),
+    translate var(--dur-quick) var(--ease-out);
+}
+.btn-chrome::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--chrome-ring);
+}
+.btn-chrome::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #2b3237, var(--ink) 60%);
+}
+.btn-chrome:hover {
+  translate: 0 -1px;
+}
+.btn-chrome:active {
+  scale: 0.96;
+}
+
 /* While a sheet is open the page behind it does not scroll. */
 html:has(dialog[open]) {
   overflow: hidden;
@@ -153,7 +222,6 @@ html:has(dialog[open]) {
   }
 }
 
-/* The visitor's own "pause motion" switch stops decorative loops too. */
 [data-motion='paused'] [data-loop] {
   animation-play-state: paused !important;
 }
