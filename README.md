@@ -1,13 +1,13 @@
 # Pratham's portfolio
 
-My personal site. A marigold fills in while it loads, then you pick how to look around:
+My personal site, built in 3D: misty fog-grey ground, graphite type, and real chrome, foil and glazed-porcelain objects lit like a studio. A chrome spiral winds up while it loads, then you pick how to look around:
 
 | View | What it is |
 | --- | --- |
-| **Infinite gallery** | An endless wall of my games, numbers and crafts. Drag, scroll or use the arrow keys; it wraps forever in every direction. |
-| **Dynamic hand** | A blocky glove. Each section is a gesture: thumbs up for About, pointing at Projects, an open hand for Craft, four fingers for 4+ years of Experience, "call me" for Contact. |
-| **Zero gravity** | A blocky astronaut floats in space on a spiral tether while my projects orbit it. Drag to spin the orbit, tap a card to open it. |
-| **Classic** | One calm page to scroll and read. The best view for screen readers and keyboard users. |
+| **Infinite gallery** | An endless WebGL wall of my games, numbers and crafts, bent like a lens. Drag, scroll or use the arrow keys; it wraps forever. Every tile is also in the Index. |
+| **Dynamic hand** | A jointed 3D glove in glazed porcelain. Each section is a gesture: thumbs up for About, pointing at Projects, an open hand for Craft, four fingers for 4+ years of Experience, "call me" for Contact. |
+| **Zero gravity** | A porcelain astronaut floats in a dusk fog on a chrome spiral tether while my projects orbit it. Drag to spin the orbit, tap a card to open it. |
+| **Classic** | One calm page to scroll and read, with a foil marigold emblem. The best view for screen readers and keyboard users. |
 
 The site remembers the last view you picked, and the button at the bottom of every view switches to another. Each view has its own address, so you can link straight to one: `/#/gallery`, `/#/hand`, `/#/space`, `/#/classic` (`/#/` is the picker).
 
@@ -57,7 +57,7 @@ Only write things that are true. The numbers in `figures` and the experience lan
 
 Open `src/styles/tokens.css`. Every colour has a name and a comment. Change a hex value, save, and every view follows, including the 3D scene (`--scene-*`).
 
-Marigold is only ever a fill behind dark text. Don't use it for text on the light background: it fails contrast.
+There is no flat accent colour on purpose: shine comes from the 3D materials in src/three/materials.ts (chrome, foil, porcelain). Keep text graphite on the fog ground so it passes contrast.
 
 ## 4. Add or change projects
 
@@ -140,7 +140,7 @@ This adds a new commit that undoes it, and the site republishes.
 - **Vite + React 19 + TypeScript**, plain CSS Modules. No UI or animation library: springs are a 60-line damped spring (`src/lib/spring.ts`), CSS uses a `linear()` spring curve (`--spring`).
 - **three.js** only in Zero gravity, loaded after the page has painted and the browser is idle. Shaders compile in the background where the browser supports it; frames are drawn only when something moves.
 - Each view is its own chunk, so visitors download only the view they open.
-- **Accessibility**: real links and buttons everywhere, a skip link, visible focus (graphite ring with a marigold halo), sheets built on `<dialog>` (focus stays inside, Escape closes, focus returns), the hand's sections are an ARIA tablist with arrow keys, the gallery's repeated copies are hidden from screen readers and tab order, the 3D canvas is hidden from screen readers with every project also listed as a button. `prefers-reduced-motion` starts everything paused and makes springs snap; a pause button sits in every moving view.
+- **Accessibility**: real links and buttons everywhere, a skip link, visible focus (an ink ring with a light halo), sheets built on `<dialog>` (focus stays inside, Escape closes, focus returns), the hand's sections are an ARIA tablist with arrow keys, the gallery's repeated copies are hidden from screen readers and tab order, the 3D canvas is hidden from screen readers with every project also listed as a button. `prefers-reduced-motion` starts everything paused and makes springs snap; a pause button sits in every moving view.
 - **Security**: a Content-Security-Policy `<meta>` tag in the built site (only the site's own scripts; frames only from YouTube's privacy-enhanced player), every new-tab link has `rel="noopener noreferrer"`, no API keys, no tracking, no forms. Roblox numbers are fetched at build time, never from visitors' browsers.
 - Browsers without WebGL (or when the graphics driver drops it) get a designed fallback in Zero gravity with every project listed.
 
@@ -150,8 +150,9 @@ This adds a new commit that undoes it, and the site republishes.
 src/
   content/         profile.ts, games.ts, projects.ts, work.ts, links.ts, stats.json (generated)
   styles/          tokens.css (all design values), global.css, not-found.css
+  three/           stage.ts (renderer, studio lighting), materials.ts, hand.ts, astronaut.ts, objects.ts, one scene file per view
   lib/             modes.ts (views, addresses, remembering), spring.ts, motion.tsx, projects.ts
-  components/      Loader, Marigold (the logo), Sheet, Switcher, picker/, content/ (shared blocks), craft/
+  components/      Loader, Emblem, Marigold (the small mark), Sheet, Switcher, picker/, content/ (shared blocks), craft/
   modes/
     gallery/       Gallery.tsx: the endless wall
     hand/          Hand.tsx (the glove and its springs), HandView.tsx (gestures, tabs, panels)

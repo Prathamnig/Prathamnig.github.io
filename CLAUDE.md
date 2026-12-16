@@ -19,13 +19,13 @@ The original brief is `reference/brief.json` (private, git-ignored). On 2026-12-
 4. frontend-design
 5. ui-ux-pro-max: use it for UX, accessibility and responsive checks; ignore any palette it suggests
 
-## Design (porcelain and marigold)
+## Design (fog and foil), revised 2026-12-16 after Pratham rejected the first rebuild
 
-- Tokens in `src/styles/tokens.css`. Porcelain surfaces, graphite text, one accent: marigold, only ever as a fill behind dark text. Zero gravity uses the night colours (deep navy, never purple).
-- Display face Bricolage Grotesque (self-hosted); body text is the system face (San Francisco on Apple devices).
-- The marigold (golden-angle spiral of square "parts") is the mark, the loader and the spiral motif. The astronaut's tether is the same spiral.
-- Frosted glass only on floating chrome (switcher pill, sheets, zero gravity panels), never on content cards.
-- Motion that runs by itself must stop with the pause button and with reduced motion.
+- He wants every view 3D with realistic, shiny materials; a mid-tone palette (not bright, not dark); nothing that reads as AI-generated. References he named: an @bendoescareer reel (Instagram, login-walled), Dribbble "Ottografie 2025 Dynamic UI" and "Salomon", unhued.4wide.jp, a Pinterest pin; the Dribbble and Pinterest pages could not be fetched.
+- Tokens in `src/styles/tokens.css`: fog ground (#abb3b7 family), graphite ink, no flat accent colour. Shine comes from real PBR materials in `src/three/materials.ts` (chrome, foil with thin-film iridescence, glazed porcelain, lacquer) lit by RoomEnvironment in `src/three/stage.ts`, and from the chrome rim on `.btn-chrome` and the glyph wells.
+- One typeface: Hanken Grotesk (self-hosted, OFL), display sizes light (300 to 480) and tight.
+- Every view has a live 3D piece: loader (chrome helix), picker (object per view), gallery (WebGL wall), hand (jointed glove), zero gravity (astronaut), classic (foil marigold emblem). All load three.js after first paint and stop drawing when idle.
+- Never violet: keep foil iridescence subtle (thickness 260 to 420 nm).
 
 ## Repo hygiene
 
