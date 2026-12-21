@@ -3,41 +3,42 @@
 .nf {
   display: grid;
   align-content: center;
-  justify-items: center;
+  justify-items: start;
   gap: var(--space-5);
   min-height: 100svh;
-  padding: var(--space-7) var(--gutter);
-  text-align: center;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: var(--space-8) var(--gutter);
 }
 
 .nf-mark {
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
 }
 
 .nf-big {
   font-family: var(--font);
-  font-weight: 560;
-  font-size: clamp(3rem, 1rem + 9vw, 8rem);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  max-width: 10ch;
+  font-weight: 220;
+  font-size: var(--text-mega);
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+  max-width: 8ch;
 }
 
 .nf-text {
   max-width: 36ch;
-  color: var(--ink-2);
+  color: var(--fg-2);
   font-size: var(--text-lg);
 }
 
 .nf-home {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 var(--space-5);
+  min-height: 52px;
+  padding: 0 var(--space-6);
   border-radius: var(--radius-pill);
-  background: var(--ink);
-  color: var(--on-ink);
-  font-weight: 560;
+  background: var(--solid);
+  color: var(--on-solid);
+  font-weight: 500;
   text-decoration: none;
 }

@@ -1,11 +1,11 @@
 /* Every colour, font, size, radius and motion curve on the site lives here.
-   Change a value and every view (and the 3D scenes) follows.
+   Change a value and the whole page (and the 3D planet) follows.
 
-   Palette: "fog and foil". A colour-drained mid-tone ground, like walking
-   through mist at dusk: not bright, not dark. Graphite text. The only shine
-   comes from real materials in the 3D scenes (chrome, foil with a thin-film
-   sheen, satin porcelain) and from one chrome edge on floating controls.
-   There is no flat accent colour on purpose. */
+   Palette: "parts in orbit". Space is true black, not a tinted near-black:
+   the stars and the porcelain planet need the full range. The lower half of
+   the page lands on regolith, the pale grey of lunar dust. The only colour is
+   marigold, the site's flower, and it appears only when a visitor does
+   something: shortlists a game, finishes a hold, copies the Discord ID. */
 
 @font-face {
   font-family: 'Hanken Grotesk';
@@ -15,62 +15,44 @@
 }
 
 :root {
-  /* Ground (light to deep) */
-  --fog-hi: #c9cfd2; /* highlights, raised controls */
-  --fog: #abb3b7; /* page ground */
-  --fog-lo: #949da2; /* sunken areas */
-  --fog-deep: #7b858b; /* the bottom of the gradient */
+  /* Space */
+  --vacuum: #000000; /* page ground in the dark chapters */
+  --basalt: #141518; /* raised surfaces on black (sheets, menu) */
+  --basalt-2: #1d1f23; /* hover on basalt */
+  --bone: #eeeeea; /* text on black */
+  --ash: #9a9da1; /* secondary text on black: 7.6:1 */
+  --hair-dark: rgb(238 238 234 / 0.14);
+  --hair-dark-strong: rgb(238 238 234 / 0.32);
 
-  /* Ink */
-  --ink: #0e1215; /* headings and body */
-  --ink-2: #252c31; /* secondary text */
-  --muted: #353d43; /* small print: 5:1 on --fog */
-  --line: rgb(14 18 21 / 0.14);
-  --line-strong: rgb(14 18 21 / 0.3);
-  --on-ink: #e9edef; /* text on an ink fill */
-  --ok: #1d5a45; /* success ("Copied"), always beside text */
+  /* Regolith */
+  --regolith: #d5d6d2; /* page ground in the light chapters */
+  --regolith-hi: #e4e5e1; /* raised on regolith */
+  --graphite: #17181a; /* text on regolith */
+  --slate: #45484c; /* secondary text on regolith: 6.9:1 */
+  --hair-light: rgb(23 24 26 / 0.16);
+  --hair-light-strong: rgb(23 24 26 / 0.36);
 
-  /* Dusk (zero gravity): deep slate, still lifted off black */
-  --dusk: #384249;
-  --dusk-2: #262d33;
-  --dusk-text: #e9edef;
-  --dusk-muted: #b4bec4; /* 6:1 on --dusk-2 */
-  --dusk-line: rgb(233 237 239 / 0.16);
+  /* The flower */
+  --marigold: #f2a516;
+  --marigold-deep: #c97f05;
 
-  /* Frosted glass, for floating chrome only (switcher, sheets, panels) */
-  --glass: rgb(214 220 223 / 0.5);
-  --glass-strong: rgb(220 225 228 / 0.86);
-  --glass-edge: rgb(255 255 255 / 0.55);
-  --glass-dusk: rgb(38 45 51 / 0.6);
-  --blur: blur(24px) saturate(1.4);
+  /* 3D scene (read by the canvas when it starts) */
+  --scene-porcelain: #d9dbd9;
+  --scene-chrome: #e9ebec;
+  --scene-core: #050506;
 
-  /* Chrome: the brushed-metal edge on primary controls */
-  --chrome: linear-gradient(180deg, #f6f8f9 0%, #d2d8db 30%, #98a2a7 50%, #e3e8ea 72%, #a7b0b5 100%);
-  --chrome-ring: conic-gradient(from 210deg, #f7f9fa, #a3acb1, #eef1f2, #8b959a, #f7f9fa);
-
-  /* Elevation: tinted with the fog, never flat grey */
-  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 8px 22px -12px rgb(28 36 41 / 0.45);
-  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.55) inset, 0 28px 60px -24px rgb(22 29 33 / 0.55);
-
-  /* 3D scene colours (read by the canvases when they start) */
-  --scene-fog: #abb3b7;
-  --scene-porcelain: #dfe4e6;
-  --scene-chrome: #e8ecee;
-  --scene-ink: #1a2024;
-  --scene-dusk-fog: #313a40;
-  --scene-dust: #f2f4f5;
-
-  /* Type: one family. Display sizes run light and tight. */
+  /* Type: one family, used across its whole weight range. */
   --font: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
-  --text-lg: 1.25rem;
-  --text-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
-  --text-h2: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
-  --text-display: clamp(3rem, 1.2rem + 7vw, 8.5rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --text-h3: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  --text-h2: clamp(2.75rem, 1rem + 6.4vw, 7.5rem);
+  --text-display: clamp(3.25rem, 0.6rem + 9.6vw, 12.5rem);
+  --text-mega: clamp(4rem, -0.5rem + 17vw, 22rem);
 
-  /* Spacing (4 / 8 point rhythm) */
+  /* Spacing: 4 / 8 rhythm */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -80,21 +62,24 @@
   --space-7: 3rem;
   --space-8: 4.5rem;
   --space-9: 7rem;
-  --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.75rem);
-  --page-max: 1320px;
+  --space-10: 11rem;
+  --gutter: clamp(1.125rem, 0.3rem + 3vw, 3.5rem);
+  --page-max: 1560px;
 
-  /* Radii: tight on controls, generous on things that float */
+  /* Radii: controls are pills, things that hold content are barely rounded,
+     so the two never read as the same kind of object. */
+  --radius-xs: 4px;
   --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 30px;
+  --radius-md: 16px;
   --radius-pill: 999px;
 
-  /* Motion. --spring is a CSS spring curve (slight overshoot), used for
-     anything that answers a press. */
+  /* Motion */
   --spring: linear(0, 0.06 3%, 0.22 7%, 0.45 12%, 0.69 18%, 0.86 24%, 0.96 30%, 1.01 36%, 1.025 42%, 1.02 50%, 1.008 60%, 1 75%, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.55, 0, 0.75, 0.2);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-quick: 160ms;
   --dur-base: 320ms;
-  --dur-slow: 620ms;
+  --dur-slow: 700ms;
+  --dur-reveal: 1100ms;
 }

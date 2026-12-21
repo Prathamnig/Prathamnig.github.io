@@ -1,0 +1,63 @@
+.decode {
+  font-variant-numeric: tabular-nums;
+}
+
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ch {
+  position: relative;
+  display: inline-block;
+}
+
+/* Waiting: not painted yet, but already taking its space. */
+.ch[data-s='h'] {
+  color: transparent;
+}
+
+/* A part holds the letter's place. Four shapes, so a word reads as a row
+   of different blocks, not a barcode. */
+.ch[data-s='b'] {
+  color: transparent;
+}
+.ch[data-s='b']::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0.2em;
+  width: 0.38em;
+  height: 0.38em;
+  translate: -50% 0;
+  background: var(--fg);
+  opacity: 0.32;
+  border-radius: 0.04em;
+}
+.ch[data-q='1']::after {
+  height: 0.62em;
+  width: 0.22em;
+}
+.ch[data-q='2']::after {
+  width: 0.5em;
+  height: 0.2em;
+}
+.ch[data-q='3']::after {
+  width: 0.26em;
+  height: 0.26em;
+  bottom: 0.48em;
+}
+
+/* Flickering through letters on its way to the real one. */
+.ch[data-s='g'] {
+  color: transparent;
+}
+.ch[data-s='g']::after {
+  content: attr(data-g);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  color: var(--fg);
+  opacity: 0.6;
+}

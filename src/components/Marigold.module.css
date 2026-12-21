@@ -5,17 +5,23 @@
 .floret {
   transform-box: fill-box;
   transform-origin: center;
-  transition: transform 520ms var(--spring);
+  transition:
+    transform 620ms var(--spring),
+    fill var(--dur-slow) var(--ease-in-out);
 }
 .floret[data-band='deep'] {
-  fill: var(--ink-2);
+  fill: var(--marigold-deep);
 }
 .floret[data-band='mid'] {
-  fill: var(--ink);
+  fill: var(--marigold);
 }
 .floret[data-band='rim'] {
-  fill: var(--ink-2);
+  fill: var(--fg);
 }
 .floret[data-on='false'] {
   transform: scale(0);
+}
+/* The mark blooms a little when its link is hovered or focused. */
+:is(a, button):is(:hover, :focus-visible) .floret {
+  transform: rotate(45deg) scale(1.08);
 }
