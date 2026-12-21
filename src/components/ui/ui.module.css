@@ -1,0 +1,660 @@
+/* ---------------------------------------------------------------- buttons */
+
+.btn,
+.btnGhost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    scale var(--dur-quick) var(--spring);
+}
+.btn {
+  border: 1px solid var(--solid);
+  background: var(--solid);
+  color: var(--on-solid);
+}
+.btnGhost {
+  border: 1px solid var(--hair-strong);
+  background: transparent;
+  color: var(--fg);
+}
+.btn:active,
+.btnGhost:active {
+  scale: 0.96;
+}
+@media (hover: hover) {
+  .btnGhost:hover {
+    border-color: var(--fg);
+  }
+}
+.btn [data-magnetic-label],
+.btnGhost [data-magnetic-label] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.btn:disabled,
+.btnGhost:disabled,
+.hold:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.btn[data-status='copied'] {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--vacuum);
+}
+
+/* Magnetic wrapper: the field around a control. */
+.magnetic {
+  display: inline-flex;
+}
+.magnetic > * {
+  will-change: translate;
+}
+
+/* ----------------------------------------------------------- toggle squash */
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+  color: var(--fg);
+}
+.track {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--hair-strong);
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+.knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  transition:
+    translate 460ms var(--spring),
+    background-color var(--dur-base) var(--ease-out);
+}
+.toggle[aria-checked='true'] .track {
+  background: var(--solid);
+  border-color: var(--solid);
+}
+.toggle[aria-checked='true'] .knob {
+  translate: 18px 0;
+  background: var(--on-solid);
+}
+/* Stretch along the track on take-off, squash on landing, settle. */
+.toggle[data-flip='0'] .knob {
+  animation: squash-a 520ms var(--ease-out);
+}
+.toggle[data-flip='1'] .knob {
+  animation: squash-b 520ms var(--ease-out);
+}
+@keyframes squash-a {
+  0% { scale: 1 1; }
+  28% { scale: 1.55 0.74; }
+  58% { scale: 0.8 1.16; }
+  78% { scale: 1.06 0.95; }
+  100% { scale: 1 1; }
+}
+@keyframes squash-b {
+  0% { scale: 1 1; }
+  28% { scale: 1.55 0.74; }
+  58% { scale: 0.8 1.16; }
+  78% { scale: 1.06 0.95; }
+  100% { scale: 1 1; }
+}
+.toggleLabel {
+  color: var(--fg);
+}
+
+/* --------------------------------------------------------- hold to confirm */
+
+.hold {
+  --hold: 0;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-height: 52px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition:
+    scale 260ms var(--spring),
+    border-color var(--dur-base) var(--ease-out);
+}
+.hold > * {
+  grid-area: 1 / 1;
+}
+.hold[data-state='holding'] {
+  scale: 0.97;
+  border-color: var(--fg);
+}
+.holdFill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fg);
+  transform-origin: left center;
+  scale: var(--hold) 1;
+}
+.holdLabel {
+  color: var(--fg);
+}
+/* The same label in the fill's colour, clipped to the filled part. */
+.holdLabelInk {
+  color: var(--bg);
+  clip-path: inset(0 calc((1 - var(--hold)) * 100%) 0 0);
+}
+.hold[data-state='done'] {
+  border-color: var(--marigold);
+  animation: pop 420ms var(--spring);
+}
+.hold[data-state='done'] .holdFill {
+  background: var(--marigold);
+}
+.hold[data-state='done'] .holdLabelInk {
+  color: var(--vacuum);
+}
+@keyframes pop {
+  0% { scale: 0.94; }
+  100% { scale: 1; }
+}
+
+/* -------------------------------------------------------- button to progress */
+
+.progress {
+  display: inline-block;
+}
+.progressButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  min-width: 15rem;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    min-height 520ms var(--ease-expo),
+    min-width 520ms var(--ease-expo),
+    border-radius 520ms var(--ease-expo),
+    border-color var(--dur-base) var(--ease-out);
+}
+.progressFill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fg);
+  opacity: 0;
+  transform-origin: left center;
+  scale: var(--p, 0) 1;
+  transition:
+    scale 420ms var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+.progressLabel {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-weight: 500;
+}
+.progressPct {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-2);
+}
+/* Working: the button thins into a track that fills. */
+.progress[data-state='working'] .progressButton {
+  min-width: 18rem;
+  border-radius: var(--radius-xs);
+  cursor: progress;
+}
+.progress[data-state='working'] .progressFill {
+  opacity: 0.16;
+}
+.progress[data-state='working'] .progressButton::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--fg);
+  transform-origin: left;
+  scale: var(--p, 0) 1;
+  transition: scale 420ms var(--ease-out);
+}
+.progress[data-state='done'] .progressButton {
+  border-color: var(--marigold);
+  color: var(--marigold);
+  cursor: default;
+}
+.progress[data-state='done'] .progressFill {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------- tab pill glide */
+
+.tabs {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--hair);
+  border-radius: var(--radius-pill);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tabPill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--solid);
+}
+/* Inchworm: the leading edge leaves first, the trailing edge follows. */
+.tabPill[data-dir='1'] {
+  transition:
+    right 380ms var(--ease-expo),
+    left 520ms var(--ease-expo) 70ms;
+}
+.tabPill[data-dir='-1'] {
+  transition:
+    left 380ms var(--ease-expo),
+    right 520ms var(--ease-expo) 70ms;
+}
+.tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--dur-base) var(--ease-out);
+}
+.tab[aria-selected='true'] {
+  color: var(--on-solid);
+}
+@media (hover: hover) {
+  .tab[aria-selected='false']:hover {
+    color: var(--fg);
+  }
+}
+.tabCount {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+  font-size: var(--text-xs);
+}
+
+/* --------------------------------------------------------- skeleton handoff */
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+}
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.08;
+  transition: scale 1600ms var(--ease-expo);
+}
+.frame[data-loaded='true'] img {
+  scale: 1;
+}
+/* The skeleton sits over the picture (never masking the picture itself,
+   which would stop the browser lazy-loading it) and wipes up and away once
+   the picture has decoded. */
+.skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(100deg, transparent 30%, var(--skeleton-shine) 50%, transparent 70%) 0 0 / 260% 100%,
+    linear-gradient(var(--skeleton), var(--skeleton)),
+    var(--surface);
+  animation: sheen 1.9s linear infinite;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1000ms var(--ease-expo);
+}
+.frame[data-loaded='true'] .skeleton {
+  clip-path: inset(0 0 100% 0);
+  animation-play-state: paused;
+}
+@keyframes sheen {
+  from { background-position: 130% 0; }
+  to { background-position: -30% 0; }
+}
+
+/* A type poster for projects without a picture: a star-chart grid. */
+.poster {
+  display: grid;
+  align-content: end;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  background:
+    linear-gradient(var(--hair) 1px, transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(90deg, var(--hair) 1px, transparent 1px) 0 0 / 12.5% 100%,
+    var(--surface);
+}
+.posterTitle {
+  font-size: clamp(1.25rem, 0.8rem + 1.6vw, 2.25rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.posterNote {
+  font-size: var(--text-xs);
+  color: var(--fg-2);
+}
+
+/* ------------------------------------------------------------ liquid heart */
+
+.heart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--fg);
+  transition:
+    scale 280ms var(--spring),
+    border-color var(--dur-base) var(--ease-out);
+}
+.heart[data-size='lg'] {
+  width: 56px;
+  height: 56px;
+}
+.heart:active {
+  scale: 0.88;
+}
+.heart svg {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+.heartLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transition: stroke var(--dur-base) var(--ease-out);
+}
+.heartLevel {
+  translate: 0 30px;
+  transition: translate 820ms var(--ease-expo);
+}
+.heartWave {
+  fill: var(--marigold);
+}
+.heart[data-on='true'] {
+  border-color: var(--marigold);
+}
+.heart[data-on='true'] .heartLine {
+  stroke: var(--marigold);
+}
+.heart[data-on='true'] .heartLevel {
+  translate: 0 2px;
+}
+.heart[data-pour='true'] .heartWave {
+  animation: slosh 1100ms var(--ease-out);
+}
+@keyframes slosh {
+  from { translate: 0 0; }
+  to { translate: -64px 0; }
+}
+.sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sparks span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 1px;
+  background: var(--marigold);
+  opacity: 0;
+}
+.heart[data-on='true'][data-pour='true'] .sparks span {
+  animation: spark 640ms var(--ease-out) 120ms;
+}
+@keyframes spark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(10px) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(30px) scale(0.2); }
+}
+
+/* -------------------------------------------------------- origin-aware menu */
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: 0 var(--space-4) 0 var(--space-5);
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) {
+  .menuButton:hover {
+    border-color: var(--fg);
+  }
+}
+.menuPanel {
+  position: fixed;
+  z-index: 250;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+  border: 1px solid var(--hair);
+  border-radius: 22px;
+  background: var(--basalt);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+  opacity: 0;
+  scale: 0.35;
+  filter: blur(6px);
+  transition:
+    scale 560ms var(--ease-expo),
+    opacity 240ms var(--ease-out),
+    filter 400ms var(--ease-out);
+}
+.menuPanel[data-state='open'] {
+  opacity: 1;
+  scale: 1;
+  filter: none;
+}
+.menuPanel[data-state='closing'] {
+  opacity: 0;
+  scale: 0.35;
+  filter: blur(6px);
+  transition:
+    scale 360ms var(--ease-in-out),
+    opacity 300ms var(--ease-in-out) 60ms,
+    filter 300ms var(--ease-out);
+}
+
+/* ------------------------------------------------------------ search expand */
+
+.search {
+  position: relative;
+  display: inline-flex;
+  justify-content: flex-end;
+}
+.searchField {
+  display: flex;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--hair-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  transition:
+    width 560ms var(--ease-expo),
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+.search[data-open='true'] .searchField {
+  width: min(22rem, calc(100vw - 2 * var(--gutter)));
+  border-color: var(--fg);
+}
+.searchButton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-4) 0 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-base);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out);
+}
+.searchInput:focus,
+.searchInput:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+.searchInput::placeholder {
+  color: var(--fg-2);
+}
+.search[data-open='true'] .searchInput {
+  opacity: 1;
+  transition-delay: 160ms;
+}
+.search[data-open='true']:focus-within .searchField {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+.searchResults {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 250;
+  width: min(24rem, calc(100vw - 2 * var(--gutter)));
+  padding: var(--space-2);
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  background: var(--basalt);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+  animation: drop 420ms var(--ease-expo);
+  transform-origin: top right;
+}
+@keyframes drop {
+  from { opacity: 0; scale: 0.96; translate: 0 -6px; }
+}
+.searchOption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.searchOption[aria-selected='true'] {
+  background: var(--basalt-2);
+}
+.searchTitle {
+  font-weight: 500;
+}
+.searchMeta {
+  flex: none;
+  font-size: var(--text-xs);
+  color: var(--fg-2);
+}
+.searchEmpty {
+  padding: var(--space-4);
+  color: var(--fg-2);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 640px) {
+  /* On phones the open field covers the brand rather than squeezing it. */
+  .search[data-open='true'] {
+    position: absolute;
+    right: 0;
+    z-index: 5;
+  }
+  .search[data-open='true'] .searchField {
+    background: var(--bg);
+  }
+}

@@ -9,7 +9,6 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ink);
   display: none;
   overscroll-behavior: contain;
 }
@@ -20,29 +19,29 @@
 }
 
 .dialog::backdrop {
-  background: rgb(38 46 51 / 0.38);
+  background: rgb(0 0 0 / 0.62);
   opacity: 0;
-  transition: opacity var(--dur-base) var(--ease-out);
+  transition: opacity 420ms var(--ease-out);
 }
 .dialog[data-state='open']::backdrop {
   opacity: 1;
+}
+.dialog[data-state='closing']::backdrop {
+  opacity: 0;
 }
 
 .panel {
   position: relative;
   width: 100%;
-  max-height: min(88dvh, 900px);
+  max-height: 92dvh;
   display: flex;
   flex-direction: column;
-  background: var(--glass-strong);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-edge);
+  background: var(--basalt);
+  border: 1px solid var(--hair-dark);
   border-bottom: 0;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  box-shadow: var(--shadow-2);
+  border-radius: 22px 22px 0 0;
   translate: 0 100%;
-  transition: translate 460ms var(--spring);
+  transition: translate 620ms var(--ease-expo);
   padding-bottom: env(safe-area-inset-bottom);
 }
 .dialog[data-state='open'] .panel {
@@ -50,21 +49,21 @@
 }
 .dialog[data-state='closing'] .panel {
   translate: 0 100%;
-  transition: translate 240ms var(--ease-in);
+  transition: translate 320ms var(--ease-in-out);
 }
 
 .grab {
   display: grid;
   place-items: center;
-  height: 22px;
+  height: 24px;
   cursor: grab;
   touch-action: none;
 }
 .handle {
-  width: 38px;
-  height: 5px;
+  width: 40px;
+  height: 4px;
   border-radius: var(--radius-pill);
-  background: var(--line-strong);
+  background: var(--hair-dark-strong);
 }
 
 .top {
@@ -76,10 +75,9 @@
 }
 
 .title {
-  font-family: var(--font);
   font-size: var(--text-h3);
-  font-weight: 560;
-  letter-spacing: -0.025em;
+  font-weight: 300;
+  letter-spacing: -0.03em;
   line-height: 1.1;
 }
 
@@ -89,77 +87,54 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 0;
+  border: 1px solid var(--hair-dark-strong);
   border-radius: 50%;
-  background: rgb(21 25 27 / 0.07);
+  background: transparent;
+  color: var(--bone);
   transition:
-    background var(--dur-quick) var(--ease-out),
-    scale var(--dur-quick) var(--spring);
+    border-color var(--dur-quick) var(--ease-out),
+    rotate 420ms var(--spring);
 }
-.close:hover {
-  background: rgb(21 25 27 / 0.12);
-}
-.close:active {
-  scale: 0.92;
+@media (hover: hover) {
+  .close:hover {
+    border-color: var(--bone);
+    rotate: 90deg;
+  }
 }
 
 .body {
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: var(--space-2) var(--space-5) var(--space-6);
+  padding: var(--space-2) var(--space-5) var(--space-7);
 }
 
-/* Night tone (zero gravity) */
-.dialog[data-tone='night'] {
-  color: var(--dusk-text);
-}
-.dialog[data-tone='night'] .panel {
-  background: rgb(38 45 51 / 0.9);
-  border-color: var(--dusk-line);
-}
-.dialog[data-tone='night'] .handle {
-  background: rgb(233 238 240 / 0.3);
-}
-.dialog[data-tone='night'] .close {
-  background: rgb(233 238 240 / 0.1);
-}
-
-/* Wider screens: a floating card in the middle instead of a bottom sheet. */
+/* Wider screens: a tall panel that slides in from the right edge. */
 @media (min-width: 760px) {
   .dialog[open] {
-    align-items: center;
-    padding: var(--space-6);
+    align-items: stretch;
+    justify-items: end;
+    padding: var(--space-3);
   }
   .panel {
-    width: min(720px, 100%);
-    border-bottom: 1px solid var(--glass-edge);
-    border-radius: var(--radius-lg);
-    translate: 0 24px;
-    scale: 0.96;
-    opacity: 0;
-    transition:
-      translate 460ms var(--spring),
-      scale 460ms var(--spring),
-      opacity 200ms var(--ease-out);
+    width: min(640px, 100%);
+    max-height: none;
+    border: 1px solid var(--hair-dark);
+    border-radius: 18px;
+    translate: calc(100% + 24px) 0;
   }
   .dialog[data-state='open'] .panel {
     translate: 0 0;
-    scale: 1;
-    opacity: 1;
   }
   .dialog[data-state='closing'] .panel {
-    translate: 0 12px;
-    scale: 0.97;
-    opacity: 0;
-    transition:
-      translate 200ms var(--ease-in),
-      scale 200ms var(--ease-in),
-      opacity 200ms var(--ease-in);
+    translate: calc(100% + 24px) 0;
   }
   .grab {
     display: none;
   }
   .top {
-    padding-top: var(--space-5);
+    padding: var(--space-4) var(--space-5) var(--space-3);
+  }
+  .body {
+    padding-inline: var(--space-6);
   }
 }

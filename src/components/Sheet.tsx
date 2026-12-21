@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { play } from '../lib/sound'
 import styles from './Sheet.module.css'
 
 type Props = {
@@ -9,14 +10,12 @@ type Props = {
   /** Show the title as a heading at the top. */
   showTitle?: boolean
   children: ReactNode
-  /** 'night' for the zero gravity view. */
-  tone?: 'day' | 'night'
 }
 
-/** An iOS-style sheet: slides up from the bottom on phones, floats in the
- * middle on wider screens. Built on <dialog>, so focus stays inside, Escape
+/** A sheet: rises from the bottom on phones, and on wider screens slides in
+ * from the right as a tall panel beside the page. Built on <dialog>, so focus stays inside, Escape
  * closes it and the page behind is inert. Drag the handle down to dismiss. */
-export function Sheet({ open, onClose, title, showTitle = true, children, tone = 'day' }: Props) {
+export function Sheet({ open, onClose, title, showTitle = true, children }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
@@ -31,16 +30,18 @@ export function Sheet({ open, onClose, title, showTitle = true, children, tone =
     if (!d) return
     if (open && !d.open) {
       d.dataset.state = 'opening'
+      play('open')
       setMounted(true)
       d.showModal()
       // Next frame: let the closed styles apply first so the spring plays.
       requestAnimationFrame(() => requestAnimationFrame(() => (d.dataset.state = 'open')))
     } else if (!open && d.open) {
       d.dataset.state = 'closing'
+      play('close')
       const t = window.setTimeout(() => {
         d.close()
         setMounted(false)
-      }, 240)
+      }, 320)
       return () => clearTimeout(t)
     }
   }, [open])
@@ -85,8 +86,7 @@ export function Sheet({ open, onClose, title, showTitle = true, children, tone =
       ref={ref}
       className={styles.dialog}
       aria-label={title}
-      data-tone={tone}
-      {...(tone === 'night' ? { 'data-night': '' } : {})}
+      data-surface="night"
       onClick={(e) => {
         // A click on the dimmed backdrop (the dialog element itself) closes.
         if (e.target === ref.current) onClose()
