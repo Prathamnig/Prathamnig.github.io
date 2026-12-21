@@ -1,0 +1,173 @@
+.hero {
+  --hp: 0;
+  position: relative;
+  height: 180svh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  transition: opacity 1200ms var(--ease-out);
+}
+.canvas[data-ready='true'] {
+  opacity: 1;
+}
+.canvas[data-dragging] {
+  cursor: grabbing;
+}
+
+/* The line drawing holds the planet's place, at the planet's size and
+   position, and fades out under the first 3D frame. */
+.plate {
+  position: absolute;
+  left: 71%;
+  top: 44%;
+  width: min(100vh, 84vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1;
+  opacity: 0.5;
+  pointer-events: none;
+  transition:
+    opacity 1000ms var(--ease-out),
+    scale 1400ms var(--ease-expo);
+}
+.plate * {
+  vector-effect: non-scaling-stroke;
+}
+.plate > :not([stroke-dasharray]) {
+  stroke-dasharray: 1;
+  animation: draw 2400ms var(--ease-in-out) both;
+}
+.plate > :nth-child(2n) {
+  animation-delay: 160ms;
+}
+.plate > :nth-child(3n) {
+  animation-delay: 320ms;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hero[data-phase='ready'] .plate {
+  opacity: 0;
+  scale: 1.06;
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  height: 100%;
+  padding-top: 6rem;
+  padding-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+  pointer-events: none;
+}
+.inner > * {
+  pointer-events: auto;
+}
+
+/* The headline inverts against whatever is behind it, so where it crosses
+   the porcelain planet it turns dark instead of disappearing. */
+.title {
+  grid-row: 2;
+  margin-bottom: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
+  /* Capped by height too, so short landscape screens keep the planet. */
+  font-size: min(var(--text-display), 17svh);
+  font-weight: 240;
+  line-height: 0.86;
+  letter-spacing: -0.058em;
+  color: #fff;
+  mix-blend-mode: difference;
+  translate: 0 calc(var(--hp) * -16vh);
+  opacity: calc(1 - var(--hp) * 1.5);
+  pointer-events: none;
+}
+.title > span:nth-child(2) {
+  padding-left: 0.72em;
+}
+
+.side {
+  grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-5) var(--space-7);
+  translate: 0 calc(var(--hp) * -10vh);
+  opacity: calc(1 - var(--hp) * 2.2);
+}
+
+.lede {
+  max-width: 24ch;
+  font-size: var(--text-h3);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.cue {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+  max-width: 16ch;
+  font-size: var(--text-sm);
+  color: var(--fg-2);
+  text-align: right;
+  opacity: calc(1 - var(--hp) * 3);
+}
+
+@media (max-width: 899px) {
+  .hero {
+    height: 160svh;
+  }
+  .plate {
+    left: 50%;
+    top: 33%;
+    width: 118vw;
+  }
+  .inner {
+    padding-bottom: var(--space-6);
+  }
+  .title > span:nth-child(2) {
+    padding-left: 0;
+  }
+  .cue {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) and (min-aspect-ratio: 4/5) {
+  .plate {
+    top: 42%;
+    width: 80vh;
+  }
+}
