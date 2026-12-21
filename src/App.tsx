@@ -1,126 +1,86 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { Loader } from './components/Loader'
-import { Marigold } from './components/Marigold'
-import { Picker } from './components/picker/Picker'
-import { Switcher } from './components/Switcher'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Nav } from './components/Nav'
+import { ProjectSheet } from './components/ProjectSheet'
 import { profile } from './content/profile'
-import { asset } from './lib/media'
-import { hasSeenIntro, hashFor, markIntroSeen, savedMode, saveMode, viewFromHash, type Mode, type View } from './lib/modes'
-import { projects } from './lib/projects'
+import { startScrollEffects } from './lib/scrollEffects'
+import { SiteContext } from './lib/site'
+import { startSmoothScroll } from './lib/smoothScroll'
+import { About } from './sections/About'
+import { Contact } from './sections/Contact'
+import { Crafts } from './sections/Crafts'
+import { Experience } from './sections/Experience'
+import { Games } from './sections/Games'
+import { Hero } from './sections/Hero'
+import { ProjectIndex } from './sections/ProjectIndex'
 
-// Each view is its own chunk, so visitors only download the one they use.
-// The zero gravity view pulls in three.js, which nothing else needs.
-const importers = {
-  gallery: () => import('./modes/gallery/Gallery'),
-  hand: () => import('./modes/hand/HandView'),
-  space: () => import('./modes/space/SpaceView'),
-  classic: () => import('./modes/classic/Classic'),
-} satisfies Record<Mode, () => Promise<{ default: React.ComponentType }>>
+/* One page, in chapters: space (the planet and the games), then regolith
+   (crafts, experience, about), then space again to say hi.
 
-const views = {
-  gallery: lazy(importers.gallery),
-  hand: lazy(importers.hand),
-  space: lazy(importers.space),
-  classic: lazy(importers.classic),
-}
+   Addresses from the old four-view site (#/gallery, #/hand, #/space,
+   #/classic, #/) still land here, at the top. A #project-<id> address opens
+   that project's details, so a single game can be linked to. */
 
-function preloadImage(src: string) {
-  return new Promise<void>((resolve) => {
-    const img = new Image()
-    img.onload = img.onerror = () => resolve()
-    img.src = src
-  })
-}
+const LEGACY = /^#\/(gallery|hand|space|classic|picker)?\/?$/
 
 export default function App() {
-  // Where to start: the address wins, then the last view used, then the picker.
-  const [view, setView] = useState<View>(() => viewFromHash() ?? savedMode() ?? 'picker')
-  const [lastUsed] = useState(savedMode)
-  const [intro, setIntro] = useState(() => !hasSeenIntro())
-  const [entrance, setEntrance] = useState(false)
+  const [sheet, setSheet] = useState<{ id: string | null; open: boolean }>({ id: null, open: false })
 
-  // Work the loading screen waits for: the display font, the first project
-  // pictures and the code for the first view.
-  const tasks = useMemo(() => {
-    if (!intro) return []
-    const list: Promise<unknown>[] = [document.fonts?.ready ?? Promise.resolve()]
-    projects
-      .filter((p) => p.image)
-      .slice(0, 6)
-      .forEach((p) => list.push(preloadImage(asset(p.image!))))
-    if (view !== 'picker') list.push(importers[view]())
-    return list
-    // Only for the first paint.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  const openProject = useCallback((id: string) => {
+    setSheet({ id, open: true })
+    history.replaceState(null, '', `#${id}`)
   }, [])
-
-  // Keep the address in step with the view, and remember a picked view.
-  useEffect(() => {
-    if (viewFromHash() !== view) history.replaceState(null, '', hashFor(view))
-    if (view !== 'picker') saveMode(view)
-    document.title = view === 'picker' ? profile.pageTitle : `${profile.modes[view].name} | ${profile.name}`
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', view === 'space' ? '#384249' : '#abb3b7')
-    document.documentElement.dataset.view = view
-  }, [view])
+  const closeProject = useCallback(() => {
+    setSheet((s) => ({ ...s, open: false }))
+    history.replaceState(null, '', location.pathname + location.search)
+  }, [])
+  const site = useMemo(() => ({ openProject }), [openProject])
 
   useEffect(() => {
-    const onHash = () => {
-      const v = viewFromHash()
-      if (v) {
-        setEntrance(false)
-        setView(v)
-        window.scrollTo(0, 0)
-      }
+    const main = document.getElementById('main')!
+    const stopEffects = startScrollEffects(main)
+    const stopScroll = startSmoothScroll()
+    return () => {
+      stopEffects()
+      stopScroll()
     }
-    window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  const ViewComponent = view === 'picker' ? null : views[view]
+  // Old view addresses → the top of this page; #game-… → open that project.
+  useEffect(() => {
+    const route = () => {
+      const h = location.hash
+      if (LEGACY.test(h)) {
+        history.replaceState(null, '', location.pathname + location.search)
+        return
+      }
+      const id = h.slice(1)
+      if (/^(game-\d+|portfolio)$/.test(id)) setSheet({ id, open: true })
+    }
+    route()
+    addEventListener('hashchange', route)
+    return () => removeEventListener('hashchange', route)
+  }, [])
+
+  useEffect(() => {
+    document.title = profile.pageTitle
+  }, [])
 
   return (
-    <>
+    <SiteContext value={site}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      {view === 'picker' ? (
-        <Picker lastUsed={lastUsed} entrance={entrance || intro} />
-      ) : (
-        ViewComponent && (
-          <Suspense fallback={<ViewFallback night={view === 'space'} />}>
-            <ViewComponent />
-          </Suspense>
-        )
-      )}
-      {view !== 'picker' && <Switcher mode={view} tone={view === 'space' ? 'night' : 'day'} />}
-      {intro && (
-        <Loader
-          tasks={tasks}
-          onDone={() => {
-            markIntroSeen()
-            setEntrance(true)
-            setIntro(false)
-          }}
-        />
-      )}
-    </>
-  )
-}
-
-/** Shown for the moment a view's code is still downloading. */
-function ViewFallback({ night }: { night: boolean }) {
-  return (
-    <div
-      role="status"
-      style={{
-        minHeight: '100dvh',
-        display: 'grid',
-        placeItems: 'center',
-        background: night ? 'var(--dusk-2)' : 'transparent',
-      }}
-    >
-      <Marigold size={40} />
-      <span className="visually-hidden">Loading this view</span>
-    </div>
+      <Nav />
+      <main id="main" tabIndex={-1}>
+        <Hero />
+        <Games />
+        <ProjectIndex />
+        <Crafts />
+        <Experience />
+        <About />
+        <Contact />
+      </main>
+      <ProjectSheet id={sheet.id} open={sheet.open} onClose={closeProject} />
+    </SiteContext>
   )
 }

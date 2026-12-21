@@ -1,4 +1,4 @@
-// Everything written about you on the site. Change the words here; every view
+// Everything written about you on the site. Change the words here; the page
 // updates when you save. Only write things that are true.
 
 export const profile = {
@@ -13,40 +13,9 @@ export const profile = {
   description:
     'Roblox developer for 4+ years. I make games, game UI, VFX and SFX, edit video and build websites.',
 
-  // One line under your name on the view picker and the classic page.
+  // The opening line, set huge at the top of the page. Everything up to the
+  // first comma is the headline; the rest sits underneath.
   intro: 'I make Roblox games, and the UI, effects, sound and video around them.',
-
-  // Loading screen. The words change as the flower fills in.
-  loader: {
-    words: ['Placing parts', 'Loading thumbnails', 'Tuning sounds', 'Ready'],
-  },
-
-  // The view picker shown after the loading screen.
-  picker: {
-    heading: 'How do you want to look around?',
-    note: 'You can switch views any time from the button at the bottom of the screen.',
-    lastUsed: 'Last time',
-  },
-
-  // The four views. Change the names and one-line descriptions here.
-  modes: {
-    gallery: {
-      name: 'Infinite gallery',
-      text: 'Drag around an endless wall of my games and work.',
-    },
-    hand: {
-      name: 'Dynamic hand',
-      text: 'Each gesture opens a part of the site. Point at one.',
-    },
-    space: {
-      name: 'Zero gravity',
-      text: 'A builder floats in space with my projects in orbit.',
-    },
-    classic: {
-      name: 'Classic',
-      text: 'One page to scroll and read. Best with a screen reader.',
-    },
-  },
 
   // Big numbers. Keep them true: no rounding up.
   figures: [
@@ -124,14 +93,5 @@ export const profile = {
     open: true,
     openText: 'Open for commissions',
     closedText: 'Not taking commissions right now',
-  },
-
-  // Zero gravity. The character is an original blocky astronaut drawn in
-  // code. To use your own 3D model instead, put a .glb file in public/models/
-  // and write its path here, e.g. 'models/me.glb'. Leave it empty for the
-  // astronaut.
-  space: {
-    characterModel: '',
-    characterName: 'a blocky astronaut',
   },
 }

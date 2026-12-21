@@ -23,10 +23,10 @@ export const extraProjects: ExtraProject[] = [
     id: 'portfolio',
     title: 'This website',
     summary:
-      'My portfolio, with four ways to look around it: an endless gallery, a gesture-driven hand, a zero gravity scene and a classic page.',
+      'My portfolio: a 3D planet built from parts that comes apart as you scroll, my games with their numbers from Roblox, and a shortlist you can send me.',
     stack: ['TypeScript', 'React', 'three.js', 'Vite', 'GitHub Pages'],
     image: 'projects/portfolio.webp',
-    imageAlt: 'The view picker of this website: four rows, one for each way to look around.',
+    imageAlt: 'The top of this website: "I make Roblox games," in large white type beside a planet made of small white blocks.',
     links: [
       { label: 'Open the live site', url: 'https://prathamnig.github.io/' },
       { label: 'Read the source on GitHub', url: 'https://github.com/Prathamnig/Prathamnig.github.io' },
