@@ -1,15 +1,17 @@
 # Pratham's portfolio
 
-My personal site, built in 3D: misty fog-grey ground, graphite type, and real chrome, foil and glazed-porcelain objects lit like a studio. A chrome spiral winds up while it loads, then you pick how to look around:
+My personal site: one page that starts in space, with a planet built from small porcelain and chrome parts. It assembles when the page opens, leans toward your pointer, spins when you drag it, and comes apart as you scroll. Below it: my games with their real numbers from Roblox, every project in an index you can filter and shortlist, what I do, how long I've been doing it, and how to reach me.
 
-| View | What it is |
+A few things you can do on it:
+
+| | |
 | --- | --- |
-| **Infinite gallery** | An endless WebGL wall of my games, numbers and crafts, bent like a lens. Drag, scroll or use the arrow keys; it wraps forever. Every tile is also in the Index. |
-| **Dynamic hand** | A jointed 3D glove in glazed porcelain. Each section is a gesture: thumbs up for About, pointing at Projects, an open hand for Craft, four fingers for 4+ years of Experience, "call me" for Contact. |
-| **Zero gravity** | A porcelain astronaut floats in a dusk fog on a chrome spiral tether while my projects orbit it. Drag to spin the orbit, tap a card to open it. |
-| **Classic** | One calm page to scroll and read, with a foil marigold emblem. The best view for screen readers and keyboard users. |
+| **Search** | Press `/` (or Ctrl + K) anywhere, type a game or a craft, press Enter. |
+| **Shortlist** | Press the heart on any project. Copy the list and paste it to me on Discord. Hold "Hold to clear" to empty it. |
+| **Sound** | Off until you switch it on (top right or in the menu). Every sound is made in the browser; nothing downloads. |
+| **Motion** | The Motion switch in the menu pauses the planet's idle spin. If your system asks for reduced motion, everything starts still. |
 
-The site remembers the last view you picked, and the button at the bottom of every view switches to another. Each view has its own address, so you can link straight to one: `/#/gallery`, `/#/hand`, `/#/space`, `/#/classic` (`/#/` is the picker).
+A single project can be linked to: `/#game-<placeId>` opens its details. Old links from the four-view site (`/#/gallery` and so on) land on the page.
 
 Live at **https://prathamnig.github.io**
 
@@ -19,9 +21,9 @@ Everything you'd normally change lives in three places:
 | --- | --- |
 | Words, games, projects, work, links | `src/content/` |
 | Colours, fonts, spacing, motion | `src/styles/tokens.css` |
-| Thumbnails, screenshots, sounds, 3D model | `public/` |
+| Thumbnails, screenshots, sounds | `public/` |
 
-You never need to open `src/components/` or `src/modes/` to update the site.
+You never need to open `src/components/` or `src/sections/` to update the site.
 
 ---
 
@@ -43,13 +45,11 @@ npm run dev
 
 Open **http://localhost:5173**. The page updates when you save a file. Press `Ctrl + C` in the terminal to stop.
 
-To see the loading screen again, open the browser's developer tools, then **Application > Local storage**, and delete `pratham.seen` (or use a private window).
-
 VS Code tasks (**Terminal > Run Task**) do the same: *Run the site locally*, *Build the site*, *Check my content*.
 
 ## 2. Change text
 
-All words are in `src/content/profile.ts`: your intro line, the picker, the four view names, the big numbers, About, Experience and Contact. Each field has a comment saying where it shows.
+All words are in `src/content/profile.ts`: your intro line (everything before the first comma is the big headline), the big numbers, About, Experience and Contact. Each field has a comment saying where it shows.
 
 Only write things that are true. The numbers in `figures` and the experience lanes come from your brief: keep them as they are unless they change.
 
@@ -57,7 +57,7 @@ Only write things that are true. The numbers in `figures` and the experience lan
 
 Open `src/styles/tokens.css`. Every colour has a name and a comment. Change a hex value, save, and every view follows, including the 3D scene (`--scene-*`).
 
-There is no flat accent colour on purpose: shine comes from the 3D materials in src/three/materials.ts (chrome, foil, porcelain). Keep text graphite on the fog ground so it passes contrast.
+The page is black and white on purpose. The only colour is marigold, the site's flower: it appears in the logo and when a visitor does something (shortlists, copies, finishes a hold). Keep it that way so it keeps meaning something.
 
 ## 4. Add or change projects
 
@@ -79,11 +79,7 @@ Then run `npm run games:thumbs` to download its thumbnail into `public/games/` a
 
 `src/content/work.ts` has commented examples for screenshots, short VFX loops, YouTube videos (loaded only when someone presses play), before/after pairs and sounds. Put the files in `public/work/` or `public/sfx/`. A craft only opens to show work once it has at least one item.
 
-## 6. Use your own 3D character in Zero gravity
-
-The astronaut is drawn in code, so nothing needs downloading. To use your own model instead, export it as a `.glb` (Blender: **File > Export > glTF 2.0**, format *glTF Binary*), keep it under about 3 MB, put it in `public/models/`, and set `space.characterModel` in `profile.ts` to `'models/your-file.glb'`. It is scaled to fit automatically.
-
-## 7. Check your work
+## 6. Check your work
 
 ```
 npm run check
@@ -95,12 +91,12 @@ With `npm run dev` (or `npm run preview`) running, in a second terminal:
 
 | Command | What it does |
 | --- | --- |
-| `npm run test:ui` | Clicks through all views like a visitor: loading screen, remembering the view, gallery drag, hand keyboard tabs, zero gravity list, no-WebGL fallback, reduced motion, Discord copy, link safety. |
-| `npm run shots` | Screenshots every view at 360, 390, 844 (landscape), 768, 1440 and 1920 px wide into `test-results/shots/`, and reports any sideways scrolling or console errors. |
-| `npm run share-image` | Remakes `public/og.png` (the link preview) and `public/projects/portfolio.webp` from the view picker. |
+| `npm run test:ui` | Uses the page like a visitor (54 checks): the planet, all ten interactions, search, the sheet, the shortlist, keyboard paths, phones, reduced motion, Save-Data and no-WebGL fallbacks, Discord copy, link safety. |
+| `npm run shots` | Screenshots every chapter at 360, 390, 844 (landscape), 768, 1440 and 1920 px wide into `test-results/shots/`, and reports sideways scrolling, console errors and the hero's frame rate. |
+| `npm run share-image` | Remakes `public/og.png` (the link preview) and `public/projects/portfolio.webp` from the top of the page. |
 | `npm run verify:links` | Compares the seven links with your private brief. |
 
-## 8. Publish
+## 7. Publish
 
 Every push to `main` builds and publishes the site with GitHub Actions (`.github/workflows/deploy.yml`). It also rebuilds once a day at 03:17 UTC so the Roblox numbers stay fresh.
 
@@ -120,7 +116,7 @@ GitHub turns off scheduled workflows in a public repo after 60 days without a co
 
 Import the repo at https://vercel.com/new. It detects Vite: build command `npm run build`, output folder `dist`. `vercel.json` adds security headers that GitHub Pages can't send (`X-Frame-Options`, `Permissions-Policy` and others).
 
-## 9. Undo a bad change
+## 8. Undo a bad change
 
 Before you commit: in VS Code's **Source Control** panel, right-click the file and choose **Discard Changes**.
 
@@ -137,27 +133,23 @@ This adds a new commit that undoes it, and the site republishes.
 
 ## How it's built
 
-- **Vite + React 19 + TypeScript**, plain CSS Modules. No UI or animation library: springs are a 60-line damped spring (`src/lib/spring.ts`), CSS uses a `linear()` spring curve (`--spring`).
-- **three.js** only in Zero gravity, loaded after the page has painted and the browser is idle. Shaders compile in the background where the browser supports it; frames are drawn only when something moves.
-- Each view is its own chunk, so visitors download only the view they open.
-- **Accessibility**: real links and buttons everywhere, a skip link, visible focus (an ink ring with a light halo), sheets built on `<dialog>` (focus stays inside, Escape closes, focus returns), the hand's sections are an ARIA tablist with arrow keys, the gallery's repeated copies are hidden from screen readers and tab order, the 3D canvas is hidden from screen readers with every project also listed as a button. `prefers-reduced-motion` starts everything paused and makes springs snap; a pause button sits in every moving view.
-- **Security**: a Content-Security-Policy `<meta>` tag in the built site (only the site's own scripts; frames only from YouTube's privacy-enhanced player), every new-tab link has `rel="noopener noreferrer"`, no API keys, no tracking, no forms. Roblox numbers are fetched at build time, never from visitors' browsers.
-- Browsers without WebGL (or when the graphics driver drops it) get a designed fallback in Zero gravity with every project listed.
+- **Vite + React 19 + TypeScript**, plain CSS Modules, **three.js** for the planet. No UI, animation, scroll or sound library: springs, smooth wheel scrolling (`src/lib/smoothScroll.ts`), scroll reveals and parallax (`src/lib/scrollEffects.ts`), the decode text (`src/lib/Decode.tsx`) and the Web Audio sounds (`src/lib/sound.ts`) are small files of their own.
+- **The planet** (`src/three/planet.ts`): about 1,750 instanced blocks in two draw calls, a ring of 760 loose parts and a still star field, lit by a studio built in code (nothing downloaded). Assembly and break-apart run in the vertex shader, so scrolling costs no extra JavaScript per part. It loads after the first paint, draws only while on screen and while something moves, and holds about 60 fps on integrated graphics. Phones get fewer parts and a lower pixel ratio; with Save-Data on, it waits for a button that shows real loading steps.
+- **Accessibility**: real links and buttons, a skip link, visible focus, the sheet is a `<dialog>` (focus stays inside, Escape closes, focus returns), tabs, search (combobox) and the menu follow their ARIA patterns with full keyboard use, decoding text is read out as plain text immediately, and `prefers-reduced-motion` turns off the assembly, break-apart, decode, parallax and reveals.
+- **Security**: a Content-Security-Policy `<meta>` tag in the built site, every new-tab link has `rel="noopener noreferrer"`, no API keys, no tracking, no forms. Roblox numbers are fetched at build time; the shortlist never leaves the visitor's browser.
 
 ### Folder map
 
 ```
 src/
-  content/         profile.ts, games.ts, projects.ts, work.ts, links.ts, stats.json (generated)
-  styles/          tokens.css (all design values), global.css, not-found.css
-  three/           stage.ts (renderer, studio lighting), materials.ts, hand.ts, astronaut.ts, objects.ts, one scene file per view
-  lib/             modes.ts (views, addresses, remembering), spring.ts, motion.tsx, projects.ts
-  components/      Loader, Emblem, Marigold (the small mark), Sheet, Switcher, picker/, content/ (shared blocks), craft/
-  modes/
-    gallery/       Gallery.tsx: the endless wall
-    hand/          Hand.tsx (the glove and its springs), HandView.tsx (gestures, tabs, panels)
-    space/         SpaceView.tsx (page), scene.ts (three.js), webgl.ts
-    classic/       Classic.tsx
-public/            fonts, games/ thumbnails, projects/, favicon, share image
-scripts/           check, fetch-stats, test-ui, shots, share-image, favicon, verify-links
+  content/       profile.ts, games.ts, projects.ts, work.ts, links.ts, stats.json (generated)
+  styles/        tokens.css (all design values), global.css, not-found.css
+  sections/      Hero, Games, ProjectIndex, Crafts, Experience, About, Contact
+  components/    Nav, Sheet, ProjectSheet, Plates (line drawings), Marigold, craft/ (work viewers)
+    ui/          the ten interactions: ToggleSquash, HoldToConfirm, Magnetic, TabPills, SkeletonImage,
+                 ProgressButton, OriginMenu, SearchExpand, LiquidHeart (+ velocity tilt in ProjectIndex)
+  lib/           sound, shortlist, smoothScroll, scrollEffects, Decode, site (chapters), projects, motion
+  three/         planet.ts (the hero), stage.ts (renderer and frame loop), webgl.ts
+public/          fonts, games/ thumbnails, projects/, favicon, share image
+scripts/         check, fetch-stats, test-ui, shots, share-image, favicon, verify-links
 ```

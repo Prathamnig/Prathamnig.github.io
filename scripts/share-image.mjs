@@ -1,7 +1,7 @@
-// Makes two pictures from the running site's view picker:
+// Makes two pictures from the top of the running site (the planet hero):
 //   public/og.png                  1200 x 630, shown when someone shares the link
 //   public/projects/portfolio.webp 768 x 432, the "This website" project picture
-// Re-run after changing your name, intro line or the picker's look.
+// Re-run after changing your name, intro line or the hero's look.
 // Needs the dev or preview server running.
 // Run: npm run share-image            (uses http://localhost:5173)
 //      npm run share-image -- <url>
@@ -15,16 +15,18 @@ const url = (process.argv[2] || 'http://localhost:5173/').replace(/#.*$/, '')
 const pub = (p) => fileURLToPath(new URL(`../public/${p}`, import.meta.url))
 mkdirSync(pub('projects'), { recursive: true })
 
-const browser = await chromium.launch()
+const gpu =
+  process.platform === 'win32' ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--enable-gpu', '--ignore-gpu-blocklist']
+const browser = await chromium.launch({ args: gpu })
 
 async function capture(width, height) {
+  // Reduced motion: the planet appears already assembled and text is still.
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, reducedMotion: 'reduce' })
-  // Skip the loading screen: mark it as already seen.
-  await ctx.addInitScript(() => localStorage.setItem('pratham.seen', '1'))
   const page = await ctx.newPage()
-  await page.goto(`${url}#/`, { waitUntil: 'networkidle' })
+  await page.goto(url, { waitUntil: 'networkidle' })
   await page.evaluate(() => document.fonts.ready)
-  await page.waitForTimeout(400)
+  await page.waitForSelector('#top[data-phase="ready"]', { timeout: 20000 }).catch(() => {})
+  await page.waitForTimeout(1400)
   const png = await page.screenshot()
   await ctx.close()
   return png

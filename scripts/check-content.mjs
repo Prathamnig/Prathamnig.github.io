@@ -47,7 +47,6 @@ function checkUrl(url, where) {
 }
 
 // Profile
-if (profile.space.characterModel) checkFile(profile.space.characterModel, 'Your 3D model (profile.ts, space.characterModel)')
 checkUrl(profile.siteUrl, 'Site address (profile.ts, siteUrl)')
 if (!profile.siteUrl.endsWith('/')) problems.push('Site address (profile.ts, siteUrl): end it with a / so share images load.')
 if (!existsSync(pub('og.png'))) problems.push('The share image public/og.png is missing. Run: npm run share-image')
