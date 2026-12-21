@@ -152,7 +152,8 @@ export function Hero() {
           <h1 id="hero-title" className={styles.title} data-lines="" tabIndex={-1}>
             {lines.map((l, i) => (
               <span key={l} className="line-mask" style={{ '--l': i, '--delay': '250ms' } as CSSProperties}>
-                <span>{l}</span>
+                {/* The trailing space keeps the lines apart for screen readers. */}
+                <span>{i < lines.length - 1 ? `${l} ` : l}</span>
               </span>
             ))}
           </h1>
